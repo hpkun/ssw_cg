@@ -1,0 +1,93 @@
+"""Load the sole fixed environment and construct directed relations."""
+from __future__ import annotations
+
+import json
+from collections import Counter
+from math import dist
+from pathlib import Path
+
+from .models import NetworkCase, RelationEdge, ResourceNode, Task
+
+
+def edge_id(relation: str, source: str, target: str) -> str:
+    return f"{relation}:{source}:{target}"
+
+
+def required_edges(task: Task, resources: tuple[str, str, str]) -> tuple[str, str, str, str]:
+    s, d, i = resources
+    return (edge_id("TS", task.target_id, s), edge_id("SD", s, d),
+            edge_id("DI", d, i), edge_id("IT", i, task.target_id))
+
+
+def load_environment(path: str | Path | None = None) -> NetworkCase:
+    filename = Path(path) if path else Path(__file__).resolve().parents[2] / "data/air_defense_32.json"
+    raw = json.loads(filename.read_text(encoding="utf-8"))
+    if (raw["spatial_unit"], raw["time_unit"]) != ("km", "s"):
+        raise ValueError("units must be km and s")
+    a = raw["assumptions"]
+    for key in ("sd_link_adjustment_cost", "di_link_adjustment_cost", "link_adjustment_duration_s",
+                "task_bind_cost", "task_unbind_cost"):
+        if key not in a or a[key] < 0:
+            raise ValueError(f"missing or invalid assumption: {key}")
+    nodes = {r["id"]: ResourceNode(r["id"], r["type"], r["equipment"], tuple(r["position_km"]),
+                                  r.get("capability", 0), r.get("capacity", 0),
+                                  r.get("processing_time_s", 0), r.get("range_km", 0),
+                                  r.get("activation_cost", 0)) for r in raw["nodes"]}
+    tasks = tuple(Task(r["id"], r["target_id"], r["weight"], r["threat"], r["deadline_s"],
+                       tuple(r["min_capability"][k] for k in "SDI"), tuple(r["initial"]))
+                  for r in raw["tasks"])
+    if (len(nodes) != 32 or Counter(n.node_type for n in nodes.values()) != Counter(S=7, D=5, I=8, T=12)
+            or len(tasks) != 12 or len({t.task_id for t in tasks}) != 12):
+        raise ValueError("invalid fixed environment counts")
+    if any(x < 0 or x > raw["width_km"] or y < 0 or y > raw["height_km"]
+           for n in nodes.values() for x, y in (n.position_km,)):
+        raise ValueError("node outside region")
+    edges: dict[str, RelationEdge] = {}
+    rules = raw["relation_rules"]
+
+    def add(rel: str, source: ResourceNode, target: ResourceNode, distance: float, delay: float = 0) -> None:
+        cost = a.get(rel.lower() + "_link_adjustment_cost", 0) if rel in ("SD", "DI") else 0
+        key = edge_id(rel, source.node_id, target.node_id)
+        edges[key] = RelationEdge(key, source.node_id, target.node_id, rel, distance, delay, cost)
+
+    groups = {k: [n for n in nodes.values() if n.node_type == k] for k in "SDIT"}
+    for t in groups["T"]:
+        for s in groups["S"]:
+            d = dist(t.position_km, s.position_km)
+            if d <= s.range_km:
+                add("TS", t, s, d)
+    for s in groups["S"]:
+        for dnode in groups["D"]:
+            d = dist(s.position_km, dnode.position_km)
+            if d <= rules["SD"][s.equipment + "_km"]:
+                add("SD", s, dnode, d, rules["SD"]["latency_base_s"] + d * rules["SD"]["latency_per_km_s"])
+    for dnode in groups["D"]:
+        for i in groups["I"]:
+            d = dist(dnode.position_km, i.position_km)
+            limit = rules["DI"]["fighter_km" if i.equipment.startswith("fighter") else "sam_km"]
+            if i.node_id in raw["command_permissions"][dnode.node_id] and d <= limit:
+                add("DI", dnode, i, d, rules["DI"]["latency_base_s"] + d * rules["DI"]["latency_per_km_s"])
+    for i in groups["I"]:
+        for t in groups["T"]:
+            d = dist(i.position_km, t.position_km)
+            if d <= i.range_km:
+                add("IT", i, t, d)
+    active = set()
+    loads = Counter()
+    for task in tasks:
+        if task.target_id not in nodes or nodes[task.target_id].node_type != "T":
+            raise ValueError(f"invalid target for {task.task_id}")
+        req = required_edges(task, task.initial_path)
+        if any(k not in edges for k in req):
+            raise ValueError(f"invalid initial path: {task.task_id}")
+        if any(nodes[v].capability < minimum for v, minimum in zip(task.initial_path, task.min_capability)):
+            raise ValueError(f"insufficient initial capability: {task.task_id}")
+        initial_time = sum(nodes[v].processing_time_s for v in task.initial_path) + sum(edges[k].delay_s for k in req[1:3])
+        if initial_time > task.deadline_s:
+            raise ValueError(f"initial deadline exceeded: {task.task_id}")
+        active.update(req[1:3])
+        loads.update(task.initial_path)
+    if any(loads[k] > nodes[k].capacity for k in loads):
+        raise ValueError("initial capacity exceeded")
+    return NetworkCase(raw["environment_id"], nodes, tasks, edges, frozenset(active), a,
+                       raw["width_km"], raw["height_km"])

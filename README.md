@@ -1,23 +1,24 @@
-# SSW：固定区域联合防空杀伤网动态重构能力评价
+# ssw-cg
 
-本项目以 350 km × 350 km 二维区域中的固定 32 节点环境为研究对象：7 个感知节点、5 个决策节点、8 个作用节点和 12 个目标任务。基础任务路径为 `T→S→D→I→T`，只使用四类必要有向关系。环境参数及来源统一保存在 [`data/air_defense_32.json`](data/air_defense_32.json)。
+固定 32 节点空战环境中的杀伤网全网联合重构研究程序。12 项任务均采用整数基因，在单次扰动后选择 `T→S→D→I→T` 路径或暂不配置。目标按最小化计算为 `(-加权任务收益, 重构成本, 加权平均完成时间)`；容量冲突采用约束支配。
 
-程序完整枚举任务路径，校验节点状态、关系、能力门槛、时限及全局容量；对同一扰动分别运行 M0、RA、Greedy、GA、ACO，记录执行事件和任务效能，计算四维 17 项原始指标、标准化值、AHP—熵权组合权重、四维得分及门槛约束综合得分 `Q*`。`P(t)` 作为独立的系统效能时间线输出。
+## 模型与数据
+
+`data/air_defense_32.json` 是唯一环境。初始活动通信关系仅从初始路径提取；事件故障标记在 `data/events/`。路径候选完整枚举，不截断。收益为 S、D、I 能力乘积；DI 与 SD 调整成本均为 1（DI 为本次明确补入的场景假设）。资源使用成本为 0。
+
+## 算法与目录
+
+`src/ssw_cg/` 包含环境、事件、候选、统一问题模型、标准 NSGA-II、可选容量引导变异、独立核验、实验、指标及绘图。`configs/` 保存运行参数，`tests/` 保存测试。改进算法仅改变变异抽样，使用同一问题模型和评价预算；其性能优势须通过正式实验判断。
 
 ## 运行
 
-所有 Python 命令都使用 `ssw` Conda 环境。在 PowerShell 中：
+在 PowerShell 中使用已有 Conda 环境：
 
 ```powershell
-conda run --no-capture-output -n ssw python -m pytest -q
-$runOutput = "outputs/capability_evaluation/run_$(Get-Date -Format yyyyMMdd_HHmmss)"
-conda run --no-capture-output -n ssw python examples/air_defense_demo.py --output $runOutput --seeds 1001 --budget 100 --horizon 30
+conda run --no-capture-output -n ssw python -m pip install -e .
+conda run --no-capture-output -n ssw python -m pytest tests/test_model.py -q
+conda run --no-capture-output -n ssw python -m ssw_cg.cli configs/experiment.json outputs/comparison
+conda run --no-capture-output -n ssw python -c "from ssw_cg.plotting import plot_results; plot_results('outputs/comparison')"
 ```
 
-示例会生成逐样本 CSV、环境与权重快照、`verification_report.json` 及六张 300 DPI PNG。输出目录必须为空；每次重跑请使用新的目录。按需增加 `--seeds`、调整 `--budget`、`--horizon` 或 `--alpha`，使用 `--svg` 同时输出矢量图。正式多种子比较应先检查预实验波动，再确定样本量。详见[新模型和实验说明](docs/air_defense_v2.md)。
-
-## 代码与历史材料
-
-`src/ssw/air_defense.py` 维护固定环境、关系、路径和统一校验；`air_simulation.py` 处理扰动与操作；`air_indicators.py` 计算指标与权重；`air_strategies.py` 提供对照方案；`air_runner.py`、`air_verification.py`、`air_plotting.py` 负责导出、复核和绘图。`src/ssw/experiments/capability_evaluation/` 提供对应公开入口。
-
-旧模型源码、测试、示例及文档已移入 [`archive_legacy/`](archive_legacy)。旧实验输出保留原位置，不能与 32 节点新版结果合并统计。
+`max_fes` 是每次运行的严格函数评价预算；相同种子和算法的已完成运行在 `runs/` 下缓存并续用。输出包含运行摘要、压缩的 Pareto 解与收敛数据、候选数和独立核验报告。HV/IGD 使用合并最终解集形成的经验参考前沿。正式长时间实验由用户本地运行。

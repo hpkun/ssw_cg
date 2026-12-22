@@ -10,7 +10,8 @@
     "link_adjustment_duration_s": 1.0,
     "task_bind_cost": 1.0,
     "task_unbind_cost": 1.0,
-    "sd_link_adjustment_cost": 1.0
+    "sd_link_adjustment_cost": 1.0,
+    "di_link_adjustment_cost": 1.0
   },
   "nodes": [
     {

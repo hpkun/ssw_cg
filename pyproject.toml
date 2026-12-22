@@ -7,10 +7,11 @@ name = "ssw-cg"
 version = "0.1.0"
 description = "固定32节点杀伤网全网联合重构多目标算法"
 requires-python = ">=3.11"
-dependencies = ["matplotlib>=3.7,<4"]
+dependencies = ["matplotlib>=3.7,<4", "scipy>=1.11,<2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["ssw_cg*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

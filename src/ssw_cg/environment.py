@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from math import dist
+from dataclasses import replace
+from math import dist, log1p
 from pathlib import Path
 
 from .models import NetworkCase, RelationEdge, ResourceNode, Task
@@ -26,7 +27,8 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
         raise ValueError("units must be km and s")
     a = raw["assumptions"]
     for key in ("sd_link_adjustment_cost", "di_link_adjustment_cost", "link_adjustment_duration_s",
-                "task_bind_cost", "task_unbind_cost"):
+                "task_bind_cost", "task_unbind_cost", "activation_duration_s", "task_bind_duration_s",
+                "link_cost_fixed", "link_cost_log_coefficient"):
         if key not in a or a[key] < 0:
             raise ValueError(f"missing or invalid assumption: {key}")
     nodes = {r["id"]: ResourceNode(r["id"], r["type"], r["equipment"], tuple(r["position_km"]),
@@ -46,7 +48,8 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
     rules = raw["relation_rules"]
 
     def add(rel: str, source: ResourceNode, target: ResourceNode, distance: float, delay: float = 0) -> None:
-        cost = a.get(rel.lower() + "_link_adjustment_cost", 0) if rel in ("SD", "DI") else 0
+        cost = (a["link_cost_fixed"] + a["link_cost_log_coefficient"] * log1p(distance)
+                if rel in ("SD", "DI") else 0)
         key = edge_id(rel, source.node_id, target.node_id)
         edges[key] = RelationEdge(key, source.node_id, target.node_id, rel, distance, delay, cost)
 
@@ -91,3 +94,26 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
         raise ValueError("initial capacity exceeded")
     return NetworkCase(raw["environment_id"], nodes, tasks, edges, frozenset(active), a,
                        raw["width_km"], raw["height_km"])
+
+
+def configure_case(case: NetworkCase, config: dict) -> NetworkCase:
+    """Apply explicitly recorded sensitivity assumptions without editing base data."""
+    mode = config.get("weight_mode", "equal")
+    if mode not in ("equal", "threat"):
+        raise ValueError("weight_mode must be equal or threat")
+    tasks = case.tasks
+    if mode == "threat":
+        low, high = min(t.threat for t in tasks), max(t.threat for t in tasks)
+        tasks = tuple(replace(t, weight=.5 + .5 * (t.threat - low) / (high - low)) for t in tasks)
+    assumptions = dict(case.assumptions)
+    for key in ("link_cost_log_coefficient", "activation_duration_s", "task_bind_duration_s",
+                "link_adjustment_duration_s"):
+        if key in config:
+            if float(config[key]) < 0:
+                raise ValueError(f"negative assumption: {key}")
+            assumptions[key] = float(config[key])
+    coefficient = assumptions["link_cost_log_coefficient"]
+    edges = {key: replace(edge, change_cost=assumptions["link_cost_fixed"] +
+                          coefficient * log1p(edge.distance_km))
+             if edge.relation in ("SD", "DI") else edge for key, edge in case.edges.items()}
+    return replace(case, tasks=tasks, assumptions=assumptions, edges=edges)

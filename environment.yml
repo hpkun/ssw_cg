@@ -3,3 +3,4 @@ dependencies:
   - python=3.11
   - pytest
   - matplotlib>=3.7,<4
+  - scipy>=1.11,<2

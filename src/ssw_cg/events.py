@@ -14,19 +14,27 @@ def apply_event(case: NetworkCase, event: dict | str | Path | None = None) -> Ev
     event = event or {}
     bad_nodes = frozenset(event.get("failed_nodes", ()))
     bad_links = frozenset(event.get("failed_links", ()))
+    blocked = frozenset(event.get("blocked_links", ()))
     if not bad_nodes <= {k for k, v in case.nodes.items() if v.node_type in "SDI"}:
         raise ValueError("failure contains invalid resource node")
-    if not bad_links <= case.initial_active_links:
+    if not bad_links <= case.initial_active_links or not blocked <= case.allowed_links:
         raise ValueError("failure contains inactive or invalid communication link")
     available = frozenset(case.nodes) - bad_nodes
-    candidate = frozenset(k for k in case.allowed_links - bad_links
+    candidate = frozenset(k for k in case.allowed_links - blocked
                           if case.edges[k].source in available and case.edges[k].target in available)
-    baseline_links = case.initial_active_links & candidate
-    assignments = {}
+    baseline_links = frozenset(k for k in case.initial_active_links - bad_links - blocked
+                               if case.edges[k].source in available and case.edges[k].target in available)
+    assignments = set()
+    paths = {}
+    affected = set()
     for task in case.tasks:
         path = TaskPath(task.task_id, *task.initial_path)
+        paths[task.task_id] = path
         req = required_edges(task, path.resources)
-        assignments[task.task_id] = path if (set(path.resources) <= available and
-                                               set(req[1:3]) <= baseline_links) else None
+        assignments.update((v, task.task_id) for v in path.resources if v in available)
+        if not (set(path.resources) <= available and set(req[1:3]) <= baseline_links):
+            affected.add(task.task_id)
     enabled = frozenset(v for task in case.tasks for v in task.initial_path if v in available)
-    return EventState(available, bad_links, candidate, baseline_links, assignments, enabled)
+    return EventState(available, bad_nodes, bad_links, bad_links - blocked,
+                      blocked, candidate, baseline_links, frozenset(assignments), paths,
+                      frozenset(affected), enabled)

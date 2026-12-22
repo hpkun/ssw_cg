@@ -32,7 +32,8 @@ def test_link_failure_keeps_resource_enabled():
     case = load_environment()
     state = apply_event(case, {"failed_links": ["SD:S01:D03"]})
     assert "SD:S01:D03" in state.failed_links
-    assert "SD:S01:D03" not in state.candidate_links
+    assert "SD:S01:D03" in state.candidate_links
+    assert "SD:S01:D03" not in state.baseline_active_links
     assert "S01" in state.baseline_enabled_resources
 
 

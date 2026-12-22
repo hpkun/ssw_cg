@@ -81,10 +81,15 @@ class NetworkCase:
 @dataclass(frozen=True)
 class EventState:
     available_nodes: frozenset[str]
+    failed_nodes: frozenset[str]
     failed_links: frozenset[str]
+    recoverable_links: frozenset[str]
+    blocked_links: frozenset[str]
     candidate_links: frozenset[str]
     baseline_active_links: frozenset[str]
-    baseline_assignments: dict[str, TaskPath | None]
+    baseline_assignments: frozenset[tuple[str, str]]
+    baseline_paths: dict[str, TaskPath]
+    affected_tasks: frozenset[str]
     baseline_enabled_resources: frozenset[str]
 
 
@@ -95,9 +100,14 @@ class DecodedSolution:
     active_links: frozenset[str]
     enabled_resources: frozenset[str]
     new_resources: frozenset[str]
+    new_assignments: frozenset[tuple[str, str]]
+    removed_assignments: frozenset[tuple[str, str]]
+    new_links: frozenset[str]
     loads: dict[str, int]
     completion: dict[str, bool]
     times: dict[str, float]
+    cost_breakdown: dict[str, float]
+    change_counts: dict[str, int]
 
 
 @dataclass

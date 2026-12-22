@@ -27,6 +27,15 @@ def igd(points, reference):
     return sum(min(dist(q, p) for p in points) for q in reference) / len(reference)
 
 
+def igd_plus(points, reference):
+    if not reference:
+        return 0.0
+    if not points:
+        return float("inf")
+    return sum(min(sum(max(a - r, 0.0) ** 2 for a, r in zip(point, ref)) ** .5
+                   for point in points) for ref in reference) / len(reference)
+
+
 def hv3(points, reference=(1.1, 1.1, 1.1)):
     """Exact 3D union of minimization boxes via axis-aligned cell sweep."""
     points = [p for p in nondominated(points) if all(p[i] < reference[i] for i in range(3))]

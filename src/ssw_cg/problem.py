@@ -12,9 +12,7 @@ class Problem:
         self.case, self.state, self.candidates = case, state, candidates
         self.tasks = case.tasks
         self.null_time = max(t.deadline_s for t in self.tasks) + 1
-        self.baseline_assignments = frozenset((v, task_id)
-                                              for task_id, path in state.baseline_assignments.items()
-                                              if path for v in path.resources)
+        self.baseline_assignments = state.baseline_assignments
 
     def decode(self, chromosome: tuple[int, ...]) -> DecodedSolution:
         if len(chromosome) != len(self.tasks):
@@ -35,24 +33,30 @@ class Problem:
                     loads[v] += 1
                 links.update(candidate.links)
         enabled = frozenset(loads)
+        selected = frozenset(assignments)
+        added = selected - self.baseline_assignments
+        removed = self.baseline_assignments - selected
+        fresh_links = frozenset(links) - self.state.baseline_active_links
+        new_resources = enabled - self.state.baseline_enabled_resources
+        a = self.case.assumptions
+        costs = {"assignment_cost": len(added) * a["task_bind_cost"] + len(removed) * a["task_unbind_cost"],
+                 "link_cost": sum(self.case.edges[k].change_cost for k in fresh_links),
+                 "resource_cost": sum(self.case.nodes[v].activation_cost for v in new_resources),
+                 "use_cost": sum(self.case.nodes[v].use_cost for v, _ in selected)}
+        costs["total_cost"] = sum(costs.values())
+        counts = {"new_assignments": len(added), "removed_assignments": len(removed),
+                  "new_links": len(fresh_links), "new_resources": len(new_resources)}
         return DecodedSolution(paths, frozenset(assignments), frozenset(links), enabled,
-                               enabled - self.state.baseline_enabled_resources, dict(loads), complete, times)
+                               new_resources, added, removed, fresh_links, dict(loads), complete, times,
+                               costs, counts)
 
     def evaluate(self, chromosome: tuple[int, ...]) -> Individual:
         decoded = self.decode(chromosome)
         benefit = sum(task.weight * self.candidates[task.task_id][gene - 1].benefit
                       for task, gene in zip(self.tasks, chromosome) if gene)
-        a = self.case.assumptions
-        added = decoded.assignments - self.baseline_assignments
-        removed = self.baseline_assignments - decoded.assignments
-        assignment_cost = len(added) * a["task_bind_cost"] + len(removed) * a["task_unbind_cost"]
-        link_cost = sum(self.case.edges[k].change_cost for k in
-                        decoded.active_links - self.state.baseline_active_links)
-        resource_cost = sum(self.case.nodes[v].activation_cost for v in decoded.new_resources)
-        use_cost = sum(self.case.nodes[v].use_cost for v, _ in decoded.assignments)
         weight = sum(t.weight for t in self.tasks if decoded.completion[t.task_id])
         time = (sum(t.weight * decoded.times[t.task_id] for t in self.tasks) / weight
                 if weight else self.null_time)
         cv = sum(max(0, load - self.case.nodes[v].capacity) / max(self.case.nodes[v].capacity, 1e-12)
                  for v, load in decoded.loads.items())
-        return Individual(tuple(chromosome), (-benefit, assignment_cost + link_cost + resource_cost + use_cost, time), cv)
+        return Individual(tuple(chromosome), (-benefit, decoded.cost_breakdown["total_cost"], time), cv)

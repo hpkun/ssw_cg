@@ -4,11 +4,11 @@
 
 ## 模型与数据
 
-`data/air_defense_32.json` 是唯一环境。初始活动通信关系仅从初始路径提取；事件故障标记在 `data/events/`。路径候选完整枚举，不截断。收益为 S、D、I 能力乘积；DI 与 SD 调整成本均为 1（DI 为本次明确补入的场景假设）。资源使用成本为 0。
+`data/air_defense_32.json` 是唯一环境。初始活动通信关系仅从初始路径提取；事件故障标记在 `data/events/`。故障链路可恢复或阻断，健康的任务绑定在原路径中断后仍保留。路径候选完整枚举，不截断。收益为 S、D、I 能力乘积；通信调整成本随距离变化。资源使用成本为 0。任务时限已按候选时间分布重新标定。
 
 ## 算法与目录
 
-`src/ssw_cg/` 包含环境、事件、候选、统一问题模型、标准 NSGA-II、可选容量引导变异、独立核验、实验、指标及绘图。`configs/` 保存运行参数，`tests/` 保存测试。改进算法仅改变变异抽样，使用同一问题模型和评价预算；其性能优势须通过正式实验判断。
+`src/ssw_cg/` 包含环境、事件、候选、统一问题模型、标准 NSGA-II、混合初始化与容量引导变异、独立核验、实验、指标及绘图。`configs/` 保存运行参数，`tests/` 保存测试。两种算法共用模型和评价预算；改进机制的性能优势须通过正式实验判断。
 
 ## 运行
 
@@ -16,9 +16,14 @@
 
 ```powershell
 conda run --no-capture-output -n ssw python -m pip install -e .
-conda run --no-capture-output -n ssw python -m pytest tests/test_model.py -q
-conda run --no-capture-output -n ssw python -m ssw_cg.cli configs/experiment.json outputs/comparison
-conda run --no-capture-output -n ssw python -c "from ssw_cg.plotting import plot_results; plot_results('outputs/comparison')"
+conda run --no-capture-output -n ssw python -m pytest -q
+conda run --no-capture-output -n ssw python -m ssw_cg.cli configs/nsga2.json outputs/pilot
+./scripts/run_reference.ps1
+./scripts/run_comparison.ps1
+./scripts/run_ablation.ps1
+./scripts/run_sensitivity.ps1
+./scripts/verify_results.ps1
+./scripts/plot_results.ps1
 ```
 
-`max_fes` 是每次运行的严格函数评价预算；相同种子和算法的已完成运行在 `runs/` 下缓存并续用。输出包含运行摘要、压缩的 Pareto 解与收敛数据、候选数和独立核验报告。HV/IGD 使用合并最终解集形成的经验参考前沿。正式长时间实验由用户本地运行。
+`max_fes` 是每次运行的严格目标函数评价预算。先构建独立高预算经验参考档案，再运行七类事件的正式对比；`outputs/reference/` 和 `outputs/comparison/` 按场景隔离。`runs/` 复用已完成运行，缓存键包含输入和代码哈希。输出保留各次运行、代表方案、成本分解、统计摘要及独立核验报告。正式长时间实验由用户本地运行；400 FEs 仅为试跑。

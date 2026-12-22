@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 import random
+from time import perf_counter
 
 from .models import Individual
 from .operators import crossover, mutate
@@ -10,11 +11,12 @@ from .problem import Problem
 
 
 def dominates(a: Individual, b: Individual) -> bool:
-    if a.cv == 0 and b.cv > 0:
+    eps = 1e-12
+    if a.cv <= eps and b.cv > eps:
         return True
-    if a.cv > 0 and b.cv == 0:
+    if a.cv > eps and b.cv <= eps:
         return False
-    if a.cv > 0 or b.cv > 0:
+    if abs(a.cv - b.cv) > eps:
         return a.cv < b.cv
     return all(x <= y for x, y in zip(a.objectives, b.objectives)) and any(
         x < y for x, y in zip(a.objectives, b.objectives))
@@ -54,9 +56,9 @@ def crowding(front: list[Individual]) -> None:
         return
     for axis in range(3):
         order = sorted(front, key=lambda p: p.objectives[axis])
-        order[0].crowding = order[-1].crowding = math.inf
         span = order[-1].objectives[axis] - order[0].objectives[axis]
         if span:
+            order[0].crowding = order[-1].crowding = math.inf
             for j in range(1, len(order) - 1):
                 order[j].crowding += (order[j + 1].objectives[axis] - order[j - 1].objectives[axis]) / span
 
@@ -74,36 +76,73 @@ def select(population: list[Individual], size: int) -> list[Individual]:
 
 
 def run(problem: Problem, seed: int, population_size: int, max_fes: int,
-        guided: bool = False, mutation_rate: float = .1) -> tuple[list[Individual], list[dict]]:
+        mutation_rate: float = .1, crossover_rate: float = .9,
+        initializer=None, mutator=None, repair=None) -> tuple[list[Individual], list[dict]]:
     if population_size < 2 or max_fes < population_size:
         raise ValueError("invalid population or evaluation budget")
+    start = perf_counter()
     rng = random.Random(seed)
-    initial = tuple(next((c.number for c in problem.candidates[t.task_id]
-                          if c.path.resources == t.initial_path), 0) for t in problem.tasks)
-    pop = [problem.evaluate(initial)]
-    while len(pop) < population_size:
-        genes = tuple(rng.randrange(len(problem.candidates[t.task_id]) + 1) for t in problem.tasks)
-        pop.append(problem.evaluate(genes))
+    pop = []
+    first_feasible_fes = None
+    first_feasible_wall_s = None
+    for index in range(population_size):
+        genes = (initializer(problem, rng, index, population_size) if initializer else
+                 tuple(rng.randrange(len(problem.candidates[t.task_id]) + 1) for t in problem.tasks))
+        member = problem.evaluate(genes)
+        pop.append(member)
+        if first_feasible_fes is None and member.cv <= 1e-12:
+            first_feasible_fes = index + 1
+            first_feasible_wall_s = perf_counter() - start
+    archive: list[Individual] = []
+
+    def archive_add(member: Individual) -> None:
+        if member.cv > 1e-12 or any(q.chromosome == member.chromosome or dominates(q, member)
+                                      for q in archive):
+            return
+        archive[:] = [q for q in archive if not dominates(member, q)]
+        archive.append(member)
+
+    for member in pop:
+        archive_add(member)
     fes = len(pop)
     history = []
     while True:
         pop = select(pop, population_size)
-        feasible = [p for p in pop if p.cv == 0]
-        front = fronts(feasible)[0] if feasible else []
+        feasible = [p for p in pop if p.cv <= 1e-12]
+        front = archive
         history.append({"fes": fes, "feasible_rate": len(feasible) / len(pop),
                         "front_size": len(front),
-                        "front_objectives": [p.objectives for p in front]})
+                        "front_objectives": [p.objectives for p in front],
+                        "first_feasible_fes": first_feasible_fes,
+                        "first_feasible_wall_s": first_feasible_wall_s})
         if fes == max_fes:
             break
         children = []
-        for _ in range(min(population_size, max_fes - fes)):
+        while len(children) < min(population_size, max_fes - fes):
             def tournament() -> Individual:
                 a, b = rng.sample(pop, 2)
                 return min((a, b), key=lambda p: (p.rank, -p.crowding))
-            genes = crossover(tournament().chromosome, tournament().chromosome, rng)
-            genes = mutate(genes, problem, rng, mutation_rate, guided)
-            children.append(problem.evaluate(genes))
+            first = tournament().chromosome
+            second = tournament().chromosome
+            genes = crossover(first, second, rng) if rng.random() < crossover_rate else first
+            genes = (mutator(genes, problem, rng, mutation_rate) if mutator else
+                     mutate(genes, problem, rng, mutation_rate))
+            child = problem.evaluate(genes)
+            children.append(child)
+            archive_add(child)
+            if first_feasible_fes is None and child.cv <= 1e-12:
+                first_feasible_fes = fes + len(children)
+                first_feasible_wall_s = perf_counter() - start
+            if repair and child.cv > 0 and len(children) < min(population_size, max_fes - fes):
+                repaired = repair(genes, problem, rng)
+                if repaired != genes:
+                    copy = problem.evaluate(repaired)
+                    children.append(copy)
+                    archive_add(copy)
+                    if first_feasible_fes is None and copy.cv <= 1e-12:
+                        first_feasible_fes = fes + len(children)
+                        first_feasible_wall_s = perf_counter() - start
         fes += len(children)
         pop += children
-    feasible = [p for p in pop if p.cv == 0]
-    return (fronts(feasible)[0] if feasible else []), history
+    unique = {p.chromosome: p for p in archive}
+    return list(unique.values()), history

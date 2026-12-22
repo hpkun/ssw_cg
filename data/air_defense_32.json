@@ -11,7 +11,9 @@
     "task_bind_cost": 1.0,
     "task_unbind_cost": 1.0,
     "sd_link_adjustment_cost": 1.0,
-    "di_link_adjustment_cost": 1.0
+    "di_link_adjustment_cost": 1.0,
+    "link_cost_fixed": 1.0,
+    "link_cost_log_coefficient": 0.02
   },
   "nodes": [
     {
@@ -1156,7 +1158,7 @@
       "target_id": "T01",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 976.014,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1175,7 +1177,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1195,7 +1197,7 @@
       "target_id": "T02",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 975.014,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1214,7 +1216,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1234,7 +1236,7 @@
       "target_id": "T03",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 928.015,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1253,7 +1255,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1273,7 +1275,7 @@
       "target_id": "T04",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 955.016,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1292,7 +1294,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1312,7 +1314,7 @@
       "target_id": "T05",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 928.018,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1331,7 +1333,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1351,7 +1353,7 @@
       "target_id": "T06",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 928.018,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1370,7 +1372,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1390,7 +1392,7 @@
       "target_id": "T07",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 975.016,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1409,7 +1411,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1429,7 +1431,7 @@
       "target_id": "T08",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 957.014,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1448,7 +1450,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1468,7 +1470,7 @@
       "target_id": "T09",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 931.016,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1487,7 +1489,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1507,7 +1509,7 @@
       "target_id": "T10",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 1200,
+      "deadline_s": 975.015,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1526,7 +1528,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1546,7 +1548,7 @@
       "target_id": "T11",
       "weight": 1,
       "threat": 4,
-      "deadline_s": 1100,
+      "deadline_s": 929.015,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1565,7 +1567,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1585,7 +1587,7 @@
       "target_id": "T12",
       "weight": 1,
       "threat": 5,
-      "deadline_s": 1000,
+      "deadline_s": 909.013,
       "min_capability": {
         "S": 0.72,
         "D": 0.727,
@@ -1604,7 +1606,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "威胁等级分档",
+          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
         "min_capability": {
@@ -1656,6 +1658,16 @@
     "sd_link_adjustment_cost": {
       "source_type": "scenario_assumption",
       "source_reference": "V1.1固定基准设定",
+      "unit": "relative_cost"
+    },
+    "link_cost_fixed": {
+      "source_type": "scenario_assumption",
+      "source_reference": "第二轮距离相关通信成本模型",
+      "unit": "relative_cost"
+    },
+    "link_cost_log_coefficient": {
+      "source_type": "scenario_assumption",
+      "source_reference": "第二轮距离相关通信成本模型",
       "unit": "relative_cost"
     }
   }

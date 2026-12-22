@@ -1,0 +1,8 @@
+{
+  "environment": "air_defense_32_v1",
+  "event": "data/events/node_failure.json",
+  "runs": [
+    "nsga2_42"
+  ],
+  "reference_front": "empirical pooled final verified solutions"
+}

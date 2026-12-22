@@ -1,0 +1,14 @@
+{
+  "scenarios": null,
+  "algorithms": [
+    "nsga2",
+    "proposed"
+  ],
+  "seeds": [
+    7
+  ],
+  "population_size": 20,
+  "max_fes": 40,
+  "event": "data/events/E4.json",
+  "reference_front": null
+}

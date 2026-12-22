@@ -1,0 +1,13 @@
+task,raw_candidates,capability_filtered,communication_filtered,deadline_filtered,final_candidates
+T01,70,0,59,4,7
+T02,80,0,69,5,6
+T03,80,0,71,5,4
+T04,80,0,71,5,4
+T05,80,0,71,5,4
+T06,80,0,71,5,4
+T07,80,0,61,7,12
+T08,70,0,54,8,8
+T09,70,0,50,8,12
+T10,70,0,59,5,6
+T11,70,0,45,14,11
+T12,80,0,52,18,10

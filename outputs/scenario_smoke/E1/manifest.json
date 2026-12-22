@@ -1,0 +1,29 @@
+{
+  "environment": "air_defense_32_v1",
+  "event": "data/events/E1.json",
+  "environment_hash": "597b803e0f803ad8fd388773b64c455fd1206a9c6db3ebb92e9af406dd1fd585",
+  "event_hash": "b12638576c2aa491ce37b277437e078f91feef550d9a1c6c1ec70b22dcb57240",
+  "config_hash": "5c6ac53e633f95ff0031688c1fb5c102ce7760b6bd2bfba970891a2a9e1436d2",
+  "catalogue_hash": "e704227a84f785244d3d3b642ae7b1a09153be8c3a46e177e094cdf9e5e01601",
+  "code_hash": "a9361459995e4ede7a373dc061b3f19dcfe914010670e7cd4755ba92cd0c1aed",
+  "algorithm_version": "second_revision_1",
+  "runs": [
+    "nsga2_7_5c6ac53e_a9361459",
+    "proposed_7_5c6ac53e_a9361459"
+  ],
+  "reference_front": "pooled evaluated solutions (pilot only)",
+  "normalization_bounds": [
+    [
+      -6.797454545454545,
+      -4.532727272727272
+    ],
+    [
+      35.49030446625103,
+      71.59353332908115
+    ],
+    [
+      804.9147437373098,
+      866.0143940622268
+    ]
+  ]
+}

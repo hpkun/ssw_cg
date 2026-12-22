@@ -1,0 +1,47 @@
+{
+  "config": {
+    "scenarios": null,
+    "algorithms": [
+      "nsga2",
+      "proposed"
+    ],
+    "seeds": [
+      7
+    ],
+    "population_size": 20,
+    "max_fes": 40,
+    "event": "data/events/E4.json",
+    "reference_front": null
+  },
+  "identity": {
+    "environment_hash": "597b803e0f803ad8fd388773b64c455fd1206a9c6db3ebb92e9af406dd1fd585",
+    "event_hash": "bc74eafbb7f5f41b3c4d3d19d72fe90f2c5ac7d0e8e3f12d12fabadf6a2694ca",
+    "config_hash": "63eab5bd80cdb350b10edb88de7ad6ef9cf9cbb7d3dc55d37ccaf533021c8492",
+    "catalogue_hash": "04e6b94e307ca3872fa09837e33e762e40d3ec3a4d813bd97f2787c5daa79055",
+    "code_hash": "a9361459995e4ede7a373dc061b3f19dcfe914010670e7cd4755ba92cd0c1aed",
+    "algorithm_version": "second_revision_1"
+  },
+  "algorithm": "nsga2",
+  "seed": 7,
+  "cpu_s": 0.0,
+  "wall_s": 0.002279300009831786,
+  "history": [
+    {
+      "fes": 20,
+      "feasible_rate": 0.0,
+      "front_size": 0,
+      "front_objectives": [],
+      "first_feasible_fes": null,
+      "first_feasible_wall_s": null
+    },
+    {
+      "fes": 40,
+      "feasible_rate": 0.0,
+      "front_size": 0,
+      "front_objectives": [],
+      "first_feasible_fes": null,
+      "first_feasible_wall_s": null
+    }
+  ],
+  "solutions": []
+}

@@ -1,0 +1,2 @@
+algorithm,seed,fes,cpu_s,pareto_size,feasible_rate,HV,IGD,IGD_plus
+nsga2,42,400,0.03125,18,1.0,0.6567667322135904,0.0,0.0

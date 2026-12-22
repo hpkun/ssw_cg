@@ -1,0 +1,15 @@
+{
+  "event": "data/events/E6.json",
+  "algorithms": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "seeds": [
+    7
+  ],
+  "population_size": 20,
+  "max_fes": 40
+}

@@ -1,0 +1,13 @@
+task,enumerated_triplets,functional_reachability_filtered,communication_filtered,deadline_filtered,final_candidates
+T01,245,185,49,4,7
+T02,245,140,78,5,22
+T03,245,140,80,10,15
+T04,245,140,80,9,16
+T05,245,140,80,10,15
+T06,245,140,80,10,15
+T07,245,140,71,7,27
+T08,245,155,62,12,16
+T09,245,155,57,13,20
+T10,245,155,65,5,20
+T11,245,155,54,19,17
+T12,245,140,64,26,15

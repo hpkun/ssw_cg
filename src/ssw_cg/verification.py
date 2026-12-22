@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from math import prod
 
 from .environment import required_edges
 from .models import EventState, NetworkCase, TaskPath
@@ -18,7 +19,8 @@ def verify(case: NetworkCase, state: EventState, catalogue: dict, chromosome: tu
     if len(chromosome) != len(case.tasks):
         return {"valid": False, "errors": ["chromosome length"]}
     baseline = state.baseline_assignments
-    selected, links, load, times = set(), set(state.baseline_active_links), Counter(), []
+    selected, links, times = set(), set(state.baseline_active_links), []
+    paths, completion = {}, {}
     benefit = 0.0
     for task, gene in zip(case.tasks, chromosome):
         choices = catalogue[task.task_id]
@@ -26,6 +28,15 @@ def verify(case: NetworkCase, state: EventState, catalogue: dict, chromosome: tu
             errors.append(f"{task.task_id}: gene outside catalogue")
             continue
         if gene == 0:
+            intact = task.task_id not in state.affected_tasks
+            paths[task.task_id] = task.initial_path if intact else None
+            completion[task.task_id] = intact
+            selected.update((v, task.task_id) for v in task.initial_path if (v, task.task_id) in baseline)
+            if intact:
+                req = required_edges(task, task.initial_path)
+                elapsed = sum(case.nodes[v].processing_time_s for v in task.initial_path) + sum(case.edges[k].delay_s for k in req[1:3])
+                benefit += task.weight * prod(case.nodes[v].capability for v in task.initial_path)
+                times.append((task.weight, elapsed))
             continue
         choice = choices[gene - 1]
         path = choice.path if hasattr(choice, "path") else choice
@@ -33,10 +44,9 @@ def verify(case: NetworkCase, state: EventState, catalogue: dict, chromosome: tu
         if path.task_id != task.task_id or any(k not in case.edges for k in req):
             errors.append(f"{task.task_id}: broken directed path")
             continue
-        if any(v not in state.available_nodes or case.nodes[v].node_type != kind or
-               case.nodes[v].capability < minimum for v, kind, minimum in
-               zip(path.resources, "SDI", task.min_capability)):
-            errors.append(f"{task.task_id}: resource unavailable or insufficient")
+        if any(v not in state.available_nodes or case.nodes[v].node_type != kind
+               for v, kind in zip(path.resources, "SDI")):
+            errors.append(f"{task.task_id}: resource unavailable")
         if any(k not in state.candidate_links for k in req[1:3]):
             errors.append(f"{task.task_id}: communication relation unavailable")
         fresh = [k for k in req[1:3] if k not in state.baseline_active_links]
@@ -49,11 +59,14 @@ def verify(case: NetworkCase, state: EventState, catalogue: dict, chromosome: tu
                    case.assumptions["task_bind_duration_s"])
         if elapsed > task.deadline_s + tolerance:
             errors.append(f"{task.task_id}: deadline exceeded")
-        benefit += task.weight * __import__("math").prod(case.nodes[v].capability for v in path.resources)
+        benefit += task.weight * prod(case.nodes[v].capability for v in path.resources)
         times.append((task.weight, elapsed))
         links.update(req[1:3])
+        paths[task.task_id] = path.resources
+        completion[task.task_id] = True
         for v in path.resources:
-            selected.add((v, task.task_id)); load[v] += 1
+            selected.add((v, task.task_id))
+    load = Counter(v for v, _ in selected)
     for v, count in load.items():
         if count > case.nodes[v].capacity:
             errors.append(f"{v}: capacity exceeded")
@@ -70,23 +83,21 @@ def verify(case: NetworkCase, state: EventState, catalogue: dict, chromosome: tu
               if times else max(t.deadline_s for t in case.tasks) + 1)
     if objectives and any(abs(x - y) > tolerance for x, y in zip(values, objectives)):
         errors.append("objective mismatch")
+    cv = sum(max(0, count - case.nodes[v].capacity) / max(case.nodes[v].capacity, 1e-12)
+             for v, count in load.items())
     changes = {"new_assignments": len(selected - baseline),
                "removed_assignments": len(baseline - selected),
                "new_links": len(links - state.baseline_active_links),
                "new_resources": len(set(load) - state.baseline_enabled_resources)}
-    return {"valid": not errors, "errors": errors, "objectives": values,
+    return {"valid": not errors, "errors": errors, "objectives": values, "cv": cv,
             "costs": costs, "loads": dict(load), "active_links": sorted(links),
             "new_resources": sorted(set(load) - state.baseline_enabled_resources),
             "new_assignments": sorted(selected - baseline),
             "new_links": sorted(links - state.baseline_active_links),
             "change_counts": changes,
-            "paths": {t.task_id: (catalogue[t.task_id][g - 1].path.resources
-                       if hasattr(catalogue[t.task_id][g - 1], "path") else
-                       catalogue[t.task_id][g - 1].resources) if g else None
-                      for t, g in zip(case.tasks, chromosome) if type(g) is int and
-                      0 <= g <= len(catalogue[t.task_id])},
+            "paths": paths,
             "assignments": sorted(selected),
-            "completion": {t.task_id: bool(g) for t, g in zip(case.tasks, chromosome)}}
+            "completion": completion}
 
 
 def verify_export(output: str | Path) -> dict:
@@ -99,12 +110,17 @@ def verify_export(output: str | Path) -> dict:
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     env_path = Path(config.get("environment", "data/air_defense_32.json"))
     digest = lambda data: hashlib.sha256(data).hexdigest()
+    root = Path(__file__).resolve().parents[2]
+    code_files = sorted([*root.glob("src/ssw_cg/*.py"), *root.glob("scripts/*.py"),
+                         *root.glob("scripts/*.ps1"), *root.glob("configs/**/*.json"),
+                         root / "pyproject.toml", root / "environment.yml"])
     expected_hashes = {"environment_hash": digest(env_path.read_bytes()),
                        "event_hash": digest(Path(config["event"]).read_bytes()) if config.get("event") else digest(b"{}"),
                        "config_hash": digest(json.dumps(config, sort_keys=True).encode()),
                        "catalogue_hash": digest((out / "candidate_catalogue.json").read_bytes()),
-                       "code_hash": digest(b"".join(p.read_bytes() for p in
-                                           sorted(Path(__file__).resolve().parent.glob("*.py"))))}
+                       "code_hash": digest(b"".join(p.read_bytes() for p in code_files))}
+    if config.get("reference_front"):
+        expected_hashes["reference_front_hash"] = digest(Path(config["reference_front"]).read_bytes())
     metadata_errors = [f"{key} mismatch" for key, value in expected_hashes.items()
                        if manifest.get(key) != value]
     case = configure_case(load_environment(env_path), config)
@@ -113,10 +129,17 @@ def verify_export(output: str | Path) -> dict:
     catalogue = {task_id: tuple(TaskPath(task_id, *resources) for resources in rows)
                  for task_id, rows in archive.items()}
     checked = 0
-    errors = metadata_errors
+    schema_errors, row_errors = [], []
+    required = {"chromosome", "paths", "assignments", "active_links", "completion", "loads",
+                "new_resources", "new_assignments", "new_links", "change_counts",
+                "cost_breakdown", "F1", "F2", "F3", "CV", "verified"}
     with gzip.open(out / "pareto_solutions.csv.gz", "rt", encoding="utf-8") as file:
-        for row in csv.DictReader(file):
+        reader = csv.DictReader(file)
+        schema_errors.extend(f"missing field: {field}" for field in sorted(required - set(reader.fieldnames or [])))
+        for row in reader:
             checked += 1
+            if schema_errors:
+                break
             result = verify(case, state, catalogue, tuple(json.loads(row["chromosome"])),
                             (-float(row["F1"]), float(row["F2"]), float(row["F3"])))
             for field, expected in (("paths", result.get("paths")),
@@ -128,20 +151,27 @@ def verify_export(output: str | Path) -> dict:
                                     ("new_assignments", result.get("new_assignments")),
                                     ("new_links", result.get("new_links")),
                                     ("change_counts", result.get("change_counts"))):
-                if field in row and json.loads(row[field]) != json.loads(json.dumps(expected)):
+                if json.loads(row[field]) != json.loads(json.dumps(expected)):
                     result["errors"].append(f"{field} mismatch")
-            if "cost_breakdown" in row:
-                exported = json.loads(row["cost_breakdown"])
-                if any(abs(exported.get(k, float("inf")) - value) > 1e-8
-                       for k, value in (("assignment_cost", result["costs"]["assignment"]),
-                                        ("link_cost", result["costs"]["link"]),
-                                        ("resource_cost", result["costs"]["activation"]),
-                                        ("use_cost", result["costs"]["use"]),
-                                        ("total_cost", sum(result["costs"].values())))):
-                    result["errors"].append("cost_breakdown mismatch")
+            exported = json.loads(row["cost_breakdown"])
+            if any(abs(exported.get(k, float("inf")) - value) > 1e-8
+                   for k, value in (("assignment_cost", result["costs"]["assignment"]),
+                                    ("link_cost", result["costs"]["link"]),
+                                    ("resource_cost", result["costs"]["activation"]),
+                                    ("use_cost", result["costs"]["use"]),
+                                    ("total_cost", sum(result["costs"].values())))):
+                result["errors"].append("cost_breakdown mismatch")
+            if abs(float(row["CV"]) - result["cv"]) > 1e-8:
+                result["errors"].append("CV mismatch")
+            if row["verified"].lower() != "true":
+                result["errors"].append("verified mismatch")
             result["valid"] = not result["errors"]
             if not result["valid"]:
-                errors.append({"row": checked, "errors": result["errors"]})
-    report = {"checked": checked, "valid": not errors, "errors": errors}
+                row_errors.append({"row": checked, "algorithm": row.get("algorithm"),
+                                   "seed": row.get("seed"), "errors": result["errors"]})
+    errors = metadata_errors + schema_errors + row_errors
+    report = {"checked": checked, "valid": not errors, "errors": errors,
+              "metadata_errors": metadata_errors, "schema_errors": schema_errors,
+              "row_errors": row_errors}
     (out / "verification_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report

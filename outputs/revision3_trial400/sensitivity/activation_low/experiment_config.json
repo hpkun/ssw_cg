@@ -1,0 +1,25 @@
+{
+  "run_role": "sensitivity",
+  "event": "data/events/E6.json",
+  "algorithms": [
+    "proposed"
+  ],
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "population_size": 40,
+  "max_fes": 400,
+  "reference_fronts": {
+    "equal": "outputs\\revision3_trial400\\reference_sensitivity\\equal\\reference_front.csv",
+    "threat": "outputs\\revision3_trial400\\reference_sensitivity\\threat\\reference_front.csv",
+    "link_low": "outputs\\revision3_trial400\\reference_sensitivity\\link_low\\reference_front.csv",
+    "link_high": "outputs\\revision3_trial400\\reference_sensitivity\\link_high\\reference_front.csv",
+    "activation_low": "outputs\\revision3_trial400\\reference_sensitivity\\activation_low\\reference_front.csv",
+    "activation_high": "outputs\\revision3_trial400\\reference_sensitivity\\activation_high\\reference_front.csv"
+  },
+  "variants": null,
+  "activation_duration_s": 1.0,
+  "reference_front": "outputs\\revision3_trial400\\reference_sensitivity\\activation_low\\reference_front.csv"
+}

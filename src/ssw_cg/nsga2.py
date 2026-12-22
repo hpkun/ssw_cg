@@ -85,14 +85,36 @@ def run(problem: Problem, seed: int, population_size: int, max_fes: int,
     pop = []
     first_feasible_fes = None
     first_feasible_wall_s = None
+    first_recovery_fes = None
+    first_recovery_wall_s = None
+    seen = set()
+    def record(member, fe):
+        nonlocal first_feasible_fes, first_feasible_wall_s, first_recovery_fes, first_recovery_wall_s
+        if member.cv <= 1e-12:
+            if first_feasible_fes is None:
+                first_feasible_fes = fe
+                first_feasible_wall_s = perf_counter() - start
+            if first_recovery_fes is None and problem.state.affected_tasks:
+                decoded = problem.decode(member.chromosome)
+                if any(decoded.completion[t] for t in problem.state.affected_tasks):
+                    first_recovery_fes = fe
+                    first_recovery_wall_s = perf_counter() - start
     for index in range(population_size):
-        genes = (initializer(problem, rng, index, population_size) if initializer else
+        genes = (problem.baseline_chromosome() if index == 0 else
+                 initializer(problem, rng, index, population_size) if initializer else
                  tuple(rng.randrange(len(problem.candidates[t.task_id]) + 1) for t in problem.tasks))
+        if index and genes in seen:
+            for _ in range(5):
+                alternative = (initializer(problem, rng, index, population_size) if initializer else
+                               tuple(rng.randrange(len(problem.candidates[t.task_id]) + 1) for t in problem.tasks))
+                if alternative not in seen:
+                    genes = alternative
+                    break
+        seen.add(genes)
         member = problem.evaluate(genes)
         pop.append(member)
-        if first_feasible_fes is None and member.cv <= 1e-12:
-            first_feasible_fes = index + 1
-            first_feasible_wall_s = perf_counter() - start
+        record(member, index + 1)
+    initial_unique_count = len(seen)
     archive: list[Individual] = []
 
     def archive_add(member: Individual) -> None:
@@ -114,7 +136,12 @@ def run(problem: Problem, seed: int, population_size: int, max_fes: int,
                         "front_size": len(front),
                         "front_objectives": [p.objectives for p in front],
                         "first_feasible_fes": first_feasible_fes,
-                        "first_feasible_wall_s": first_feasible_wall_s})
+                        "first_feasible_wall_s": first_feasible_wall_s,
+                        "first_recovery_fes": first_recovery_fes,
+                        "first_recovery_wall_s": first_recovery_wall_s,
+                        "initial_unique_count": initial_unique_count,
+                        "initial_duplicate_count": population_size - initial_unique_count,
+                        "initial_unique_ratio": initial_unique_count / population_size})
         if fes == max_fes:
             break
         children = []
@@ -130,18 +157,14 @@ def run(problem: Problem, seed: int, population_size: int, max_fes: int,
             child = problem.evaluate(genes)
             children.append(child)
             archive_add(child)
-            if first_feasible_fes is None and child.cv <= 1e-12:
-                first_feasible_fes = fes + len(children)
-                first_feasible_wall_s = perf_counter() - start
+            record(child, fes + len(children))
             if repair and child.cv > 0 and len(children) < min(population_size, max_fes - fes):
                 repaired = repair(genes, problem, rng)
                 if repaired != genes:
                     copy = problem.evaluate(repaired)
                     children.append(copy)
                     archive_add(copy)
-                    if first_feasible_fes is None and copy.cv <= 1e-12:
-                        first_feasible_fes = fes + len(children)
-                        first_feasible_wall_s = perf_counter() - start
+                    record(copy, fes + len(children))
         fes += len(children)
         pop += children
     unique = {p.chromosome: p for p in archive}

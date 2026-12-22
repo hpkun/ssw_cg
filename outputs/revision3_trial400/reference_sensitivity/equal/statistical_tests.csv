@@ -1,0 +1,9 @@
+metric,comparison,n,paired_seeds,test,statistic,p,effect_rank_biserial,difference_ci_low,difference_ci_high,p_holm,holm_family
+HV,nsga2 vs proposed,3,"[2001, 2002, 2003]",Wilcoxon,0.0,0.25,-1.0,-0.25836610833795143,-0.1225999492251646,0.25,HV:all_pairs
+IGD_plus,nsga2 vs proposed,3,"[2001, 2002, 2003]",Wilcoxon,0.0,0.25,1.0,0.1122711161650041,0.14411098822057805,0.25,IGD_plus:all_pairs
+IGD,nsga2 vs proposed,3,"[2001, 2002, 2003]",Wilcoxon,0.0,0.25,1.0,0.11779402266467043,0.16110733968454402,0.25,IGD:all_pairs
+final_population_feasible_ratio,nsga2 vs proposed,3,"[2001, 2002, 2003]",Wilcoxon,0.0,0.25,-1.0,-0.675,-0.17500000000000004,0.25,final_population_feasible_ratio:all_pairs
+runtime_wall_s,nsga2 vs proposed,3,"[2001, 2002, 2003]",Wilcoxon,0.0,0.25,-1.0,-0.04703919996973127,-0.044640599982813,0.25,runtime_wall_s:all_pairs
+first_feasible_fes,nsga2 vs proposed,3,"[2001, 2002, 2003]",Wilcoxon,0.0,1.0,0.0,0.0,0.0,1.0,first_feasible_fes:all_pairs
+first_recovery_fes,nsga2 vs proposed,3,"[2001, 2002, 2003]",Wilcoxon,0.0,0.25,1.0,155.0,189.0,0.25,first_recovery_fes:all_pairs
+recovery_success,nsga2 vs proposed,3,"[2001, 2002, 2003]",exact paired binary,0.0,1.0,0.0,0.0,0.0,1.0,recovery_success:all_pairs

@@ -5,8 +5,11 @@ import csv
 import gzip
 import hashlib
 import json
+import sys
+import importlib.metadata
 from pathlib import Path
 from time import process_time, perf_counter
+from datetime import datetime, timezone
 
 from .candidates import generate_candidates
 from .environment import configure_case, load_environment
@@ -15,7 +18,7 @@ from .metrics import bounds, hv3, igd, igd_plus, nondominated, normalize
 from .nsga2 import run as run_nsga2
 from .proposed import run as run_proposed
 from .problem import Problem
-from .statistics import summarize
+from .statistics import select_representative, summarize
 from .verification import verify
 
 
@@ -23,12 +26,21 @@ def _write_csv(path, rows):
     opener = gzip.open if str(path).endswith(".gz") else open
     with opener(path, "wt", encoding="utf-8", newline="") as file:
         if rows:
-            writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(file, fieldnames=list(dict.fromkeys(k for row in rows for k in row)))
             writer.writeheader(); writer.writerows(rows)
 
 
 def run_experiment(config: dict, output: str | Path):
+    role = config.get("run_role", "pilot")
+    if role not in ("pilot", "reference", "comparison", "ablation", "sensitivity"):
+        raise ValueError("invalid run_role")
+    if role in ("comparison", "ablation", "sensitivity") and not config.get("reference_front"):
+        raise ValueError("formal runs require an external reference front")
     out = Path(output)
+    if (out / "manifest.json").exists():
+        previous = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+        if previous.get("algorithm_version") != "third_revision_1":
+            raise ValueError("output directory contains a different algorithm version")
     out.mkdir(parents=True, exist_ok=True)
     environment_path = Path(config.get("environment", "data/air_defense_32.json"))
     case = configure_case(load_environment(environment_path), config)
@@ -39,13 +51,20 @@ def run_experiment(config: dict, output: str | Path):
     digest = lambda data: hashlib.sha256(data).hexdigest()
     archive_text = json.dumps({k: [c.path.resources for c in rows]
                                for k, rows in catalogue.items()}, sort_keys=True)
-    code_files = sorted(Path(__file__).resolve().parent.glob("*.py"))
+    root = Path(__file__).resolve().parents[2]
+    code_files = sorted([*root.glob("src/ssw_cg/*.py"), *root.glob("scripts/*.py"),
+                         *root.glob("scripts/*.ps1"), *root.glob("configs/**/*.json"),
+                         root / "pyproject.toml", root / "environment.yml"])
     identity = {"environment_hash": digest(environment_path.read_bytes()),
                 "event_hash": digest(Path(event_path).read_bytes()) if event_path else digest(b"{}"),
                 "config_hash": digest(json.dumps(config, sort_keys=True).encode()),
                 "catalogue_hash": digest(archive_text.encode()),
                 "code_hash": digest(b"".join(p.read_bytes() for p in code_files)),
-                "algorithm_version": "second_revision_1"}
+                "algorithm_version": "third_revision_1",
+                "python_version": sys.version.split()[0],
+                "dependency_versions": {name: importlib.metadata.version(name) for name in ("numpy", "scipy")}}
+    if config.get("reference_front"):
+        identity["reference_front_hash"] = digest(Path(config["reference_front"]).read_bytes())
     old = {}
     cache = out / "runs"
     cache.mkdir(exist_ok=True)
@@ -64,7 +83,11 @@ def run_experiment(config: dict, output: str | Path):
                 payload = json.loads(target.read_text(encoding="utf-8"))
                 if payload["config"] != config or payload.get("identity") != identity:
                     raise ValueError(f"run {key} uses different configuration")
-                if not all("front_objectives" in row for row in payload["history"]):
+                fes_history = [row.get("fes") for row in payload.get("history", [])]
+                if (not fes_history or fes_history[0] != int(config["population_size"]) or
+                    fes_history[-1] != int(config["max_fes"]) or
+                    any(a >= b for a, b in zip(fes_history, fes_history[1:])) or
+                    not all("front_objectives" in row for row in payload["history"])):
                     payload = None
             else:
                 payload = None
@@ -96,7 +119,7 @@ def run_experiment(config: dict, output: str | Path):
             chrom = tuple(record["chromosome"])
             result = verify(case, state, catalogue, chrom, tuple(record["objectives"]))
             reports[f"{key}:{','.join(map(str, chrom))}"] = result
-            if not result["valid"] or record["cv"] != 0:
+            if not result["valid"] or abs(record["cv"] - result.get("cv", float("inf"))) > 1e-8 or record["cv"] != 0:
                 continue
             decoded = problem.decode(chrom)
             valid.append(tuple(record["objectives"]))
@@ -117,11 +140,20 @@ def run_experiment(config: dict, output: str | Path):
         for row in payload["history"]:
             convergence.append({"algorithm": name, "seed": seed, **row})
         summary.append({"algorithm": name, "seed": seed, "fes": payload["history"][-1]["fes"],
-                        "cpu_s": payload["cpu_s"], "ATD_s": payload.get("wall_s"),
+                        "runtime_cpu_s": payload["cpu_s"], "runtime_wall_s": payload.get("wall_s"),
                         "first_feasible_fes": payload["history"][-1].get("first_feasible_fes"),
                         "first_feasible_wall_s": payload["history"][-1].get("first_feasible_wall_s"),
-                        "pareto_size": len(nondominated(valid)),
-                        "feasible_rate": payload["history"][-1]["feasible_rate"]})
+                        "first_recovery_fes": payload["history"][-1].get("first_recovery_fes"),
+                        "first_recovery_wall_s": payload["history"][-1].get("first_recovery_wall_s"),
+                        "initial_unique_count": payload["history"][0].get("initial_unique_count"),
+                        "initial_duplicate_count": payload["history"][0].get("initial_duplicate_count"),
+                        "initial_unique_ratio": payload["history"][0].get("initial_unique_ratio"),
+                        "pareto_solution_count": len(nondominated(valid)),
+                        "unique_chromosome_count": len({tuple(r["chromosome"]) for r in payload["solutions"]}),
+                        "unique_objective_count": len({tuple(r["objectives"]) for r in payload["solutions"]}),
+                        "final_population_feasible_ratio": payload["history"][-1]["feasible_rate"],
+                        "has_feasible_solution": bool(valid),
+                        "recovery_success": bool(payload["history"][-1].get("first_recovery_fes")) if state.affected_tasks else None})
     points = [(-r["F1"], r["F2"], r["F3"]) for r in solutions]
     external_reference = config.get("reference_front")
     if external_reference:
@@ -131,21 +163,37 @@ def run_experiment(config: dict, output: str | Path):
         if not reference_points:
             raise ValueError("reference front is empty")
         reference_source = "independent empirical archive"
+        metadata_path = Path(config.get("reference_metadata", Path(external_reference).with_name("reference_metadata.json")))
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        if metadata.get("environment_hash") != identity["environment_hash"] or metadata.get("event_hash") != identity["event_hash"]:
+            raise ValueError("reference metadata does not match environment or event")
+        if metadata.get("reference_front_hash") != digest(Path(external_reference).read_bytes()):
+            raise ValueError("reference front hash mismatch")
+        if set(metadata.get("seeds", [])) & set(seeds):
+            raise ValueError("reference and formal seeds overlap")
+        for setting in ("weight_mode", "link_cost_log_coefficient", "activation_duration_s",
+                        "task_bind_duration_s", "link_adjustment_duration_s"):
+            if metadata.get("case_settings", {}).get(setting) != config.get(setting):
+                raise ValueError(f"reference metadata does not match {setting}")
     else:
         reference_points = nondominated(points)
         reference_source = "pooled evaluated solutions (pilot only)"
+    if not reference_points:
+        raise ValueError("reference front is empty")
     if reference_points:
-        limits = bounds(reference_points)
+        limits = tuple(tuple(pair) for pair in metadata["normalization_bounds"]) if external_reference else bounds(reference_points)
         reference = normalize(reference_points, limits)
         for row in summary:
             subset = [(-r["F1"], r["F2"], r["F3"]) for r in solutions
                       if r["algorithm"] == row["algorithm"] and r["seed"] == row["seed"]]
             norm = normalize(subset, limits)
+            row["hv_outside_reference_count"] = sum(any(x >= 1.1 for x in p) for p in norm)
             row["HV"] = hv3(norm)
             row["IGD"] = igd(norm, reference)
             row["IGD_plus"] = igd_plus(norm, reference)
         for row in convergence:
             subset = normalize(row.pop("front_objectives", []), limits)
+            row["hv_outside_reference_count"] = sum(any(x >= 1.1 for x in p) for p in subset)
             row["HV"] = hv3(subset)
             row["IGD"] = igd(subset, reference)
             row["IGD_plus"] = igd_plus(subset, reference)
@@ -161,8 +209,7 @@ def run_experiment(config: dict, output: str | Path):
             matching = [r for r in solutions if r["algorithm"] == row["algorithm"] and r["seed"] == row["seed"]]
             if not matching:
                 continue
-            selected = min(matching, key=lambda r: sum(v * v for v in normalize(
-                [(-r["F1"], r["F2"], r["F3"])], limits)[0]))
+            selected = select_representative(matching, problem)
             decoded = problem.decode(tuple(json.loads(selected["chromosome"])))
             changed = decoded.change_counts
             operations = (changed["new_resources"] * case.assumptions["activation_duration_s"] +
@@ -172,20 +219,39 @@ def run_experiment(config: dict, output: str | Path):
                            decoded.completion[t.task_id])
             denominator = len(state.baseline_assignments) + len(state.baseline_active_links)
             representatives.append({"algorithm": row["algorithm"], "seed": row["seed"],
+                 "representative_status": "selected",
                  "chromosome": selected["chromosome"], "F1": selected["F1"], "F2": selected["F2"],
                  "F3": selected["F3"], "task_completion_rate": sum(decoded.completion.values()) / len(case.tasks),
                  "affected_recovery_rate": (sum(decoded.completion[k] for k in state.affected_tasks) /
                                             len(state.affected_tasks) if state.affected_tasks else ""),
+                 "affected_weighted_recovery_rate": (
+                     sum(t.weight * decoded.completion[t.task_id] for t in case.tasks
+                         if t.task_id in state.affected_tasks) /
+                     sum(t.weight for t in case.tasks if t.task_id in state.affected_tasks)
+                     if state.affected_tasks else ""),
                  "change_rate": (changed["new_assignments"] + changed["removed_assignments"] +
                                  changed["new_links"]) / denominator if denominator else 0.0,
-                 "operation_time_s": operations,
-                 "recovery_speed": restored / operations if operations and state.affected_tasks else "",
+                 "configuration_addition_time_s": operations,
+                 "weighted_recovery_per_config_second": restored / operations if operations and state.affected_tasks else "",
                  "max_utilization": max((load / case.nodes[v].capacity for v, load in decoded.loads.items()),
                                          default=0), **decoded.cost_breakdown})
+        for row in summary:
+            if not any(r["algorithm"] == row["algorithm"] and r["seed"] == row["seed"] for r in representatives):
+                representatives.append({"algorithm": row["algorithm"], "seed": row["seed"], "chromosome": "", "representative_status": "none"})
     descriptive, statistical_tests = summarize(summary)
     _write_csv(out / "run_summary.csv", summary)
     _write_csv(out / "reference_front.csv", [{"f0": p[0], "f1": p[1], "f2": p[2]}
                                               for p in reference_points])
+    if role == "reference":
+        ref_path = out / "reference_front.csv"
+        (out / "reference_metadata.json").write_text(json.dumps({**identity,
+            "reference_front_hash": digest(ref_path.read_bytes()), "seeds": seeds,
+            "case_settings": {k: config.get(k) for k in ("weight_mode", "link_cost_log_coefficient",
+                "activation_duration_s", "task_bind_duration_s", "link_adjustment_duration_s")},
+            "max_fes": config["max_fes"], "objective_definition": "min(-B,C,T)",
+            "normalization_bounds": limits, "hv_reference_point": [1.1, 1.1, 1.1],
+            "reference_front_count": len(reference_points),
+            "generated_at": datetime.now(timezone.utc).isoformat()}, indent=2), encoding="utf-8")
     _write_csv(out / "pareto_solutions.csv.gz", solutions)
     _write_csv(out / "convergence.csv.gz", convergence)
     _write_csv(out / "solution_metrics.csv", representatives)
@@ -198,13 +264,17 @@ def run_experiment(config: dict, output: str | Path):
     (out / "manifest.json").write_text(json.dumps({"environment": case.environment_id,
         "event": event_path, **identity, "runs": list(old),
         "reference_front": reference_source,
-        "normalization_bounds": limits if reference_points else None}, indent=2), encoding="utf-8")
+        "normalization_bounds": limits if reference_points else None,
+        "reference_front_hash": digest(Path(external_reference).read_bytes()) if external_reference else None,
+        "run_role": role}, indent=2), encoding="utf-8")
     return summary
 
 
 def run_suite(config: dict, output: str | Path):
     if "variants" in config:
-        return {name: run_experiment({**config, **settings, "variants": None},
+        return {name: run_experiment({**config, **settings, "variants": None,
+                                     "reference_front": (config.get("reference_fronts", {}).get(name)
+                                         if config.get("run_role") != "reference" else None)},
                                      Path(output) / name)
                 for name, settings in config["variants"].items()}
     if "scenarios" not in config:

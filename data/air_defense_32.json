@@ -10,8 +10,6 @@
     "link_adjustment_duration_s": 1.0,
     "task_bind_cost": 1.0,
     "task_unbind_cost": 1.0,
-    "sd_link_adjustment_cost": 1.0,
-    "di_link_adjustment_cost": 1.0,
     "link_cost_fixed": 1.0,
     "link_cost_log_coefficient": 0.02
   },
@@ -1159,11 +1157,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 976.014,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S04",
         "D04",
@@ -1180,11 +1173,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1198,11 +1186,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 975.014,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S04",
         "D04",
@@ -1219,11 +1202,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1237,11 +1215,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 928.015,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S04",
         "D04",
@@ -1258,11 +1231,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1276,11 +1244,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 955.016,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S07",
         "D02",
@@ -1297,11 +1260,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1315,11 +1273,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 928.018,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S05",
         "D05",
@@ -1336,11 +1289,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1354,11 +1302,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 928.018,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S05",
         "D05",
@@ -1375,11 +1318,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1393,11 +1331,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 975.016,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S05",
         "D05",
@@ -1414,11 +1347,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1432,11 +1360,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 957.014,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S07",
         "D01",
@@ -1453,11 +1376,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1471,11 +1389,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 931.016,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S03",
         "D02",
@@ -1492,11 +1405,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1510,11 +1418,6 @@
       "weight": 1,
       "threat": 3,
       "deadline_s": 975.015,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S03",
         "D02",
@@ -1531,11 +1434,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1549,11 +1447,6 @@
       "weight": 1,
       "threat": 4,
       "deadline_s": 929.015,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S07",
         "D03",
@@ -1570,11 +1463,6 @@
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
         },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
-        },
         "initial": {
           "source_type": "scenario_assumption",
           "source_reference": "固定初始配置附录A",
@@ -1588,11 +1476,6 @@
       "weight": 1,
       "threat": 5,
       "deadline_s": 909.013,
-      "min_capability": {
-        "S": 0.72,
-        "D": 0.727,
-        "I": 0.75
-      },
       "initial": [
         "S01",
         "D03",
@@ -1608,11 +1491,6 @@
           "source_type": "scenario_assumption",
           "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
           "unit": "s"
-        },
-        "min_capability": {
-          "source_type": "scenario_assumption",
-          "source_reference": "V1.1基准能力门槛",
-          "unit": "1"
         },
         "initial": {
           "source_type": "scenario_assumption",
@@ -1651,11 +1529,6 @@
       "unit": "relative_cost"
     },
     "task_unbind_cost": {
-      "source_type": "scenario_assumption",
-      "source_reference": "V1.1固定基准设定",
-      "unit": "relative_cost"
-    },
-    "sd_link_adjustment_cost": {
       "source_type": "scenario_assumption",
       "source_reference": "V1.1固定基准设定",
       "unit": "relative_cost"

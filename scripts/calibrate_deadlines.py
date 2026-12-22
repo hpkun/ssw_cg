@@ -1,32 +1,71 @@
-"""Recreate the scenario deadline assumptions from full static candidate times."""
+"""Recalculate fixed-case deadlines without editing the source by default."""
+from __future__ import annotations
+
+import argparse
+import csv
 import json
 from dataclasses import replace
+from math import ceil
 from pathlib import Path
 
 from ssw_cg.candidates import generate_candidates
 from ssw_cg.environment import load_environment
 from ssw_cg.events import apply_event
 
-
 ROOT = Path(__file__).resolve().parents[1]
-source = ROOT / "data/air_defense_32.json"
-config = json.loads((ROOT / "configs/time_model.json").read_text(encoding="utf-8"))
-case = load_environment(source)
-unlimited = replace(case, tasks=tuple(replace(t, deadline_s=float("inf")) for t in case.tasks))
-catalogue = generate_candidates(unlimited, apply_event(unlimited))
-raw = json.loads(source.read_text(encoding="utf-8"))
-for task in case.tasks:
-    choices = catalogue[task.task_id]
-    times = sorted(c.time_s for c in choices)
-    p = config["deadline_quantile_by_threat"][str(task.threat)]
-    threshold = times[round((len(times) - 1) * p)]
-    initial = next(c.time_s for c in choices if c.path.resources == task.initial_path)
-    deadline = round(max(threshold, initial) + config["deadline_margin_s"], 3)
-    row = next(row for row in raw["tasks"] if row["id"] == task.task_id)
-    row["deadline_s"] = deadline
-    row["parameter_sources"]["deadline_s"]["source_reference"] = "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json"
-raw["assumption_sources"]["link_cost_fixed"] = {
-    "source_type": "scenario_assumption", "source_reference": "第二轮距离相关通信成本模型", "unit": "relative_cost"}
-raw["assumption_sources"]["link_cost_log_coefficient"] = {
-    "source_type": "scenario_assumption", "source_reference": "第二轮距离相关通信成本模型", "unit": "relative_cost"}
-source.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def calibrate(source: Path, config_path: Path) -> list[dict]:
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    case = load_environment(source)
+    unlimited = replace(case, tasks=tuple(replace(t, deadline_s=float("inf")) for t in case.tasks))
+    catalogue = generate_candidates(unlimited, apply_event(unlimited))
+    rows = []
+    for task in case.tasks:
+        choices = catalogue[task.task_id]
+        times = sorted(c.time_s for c in choices)
+        if not times:
+            raise ValueError(f"no candidate paths for {task.task_id}")
+        p = config["deadline_quantile_by_threat"][str(task.threat)]
+        threshold = times[ceil(p * len(times)) - 1]
+        initial = next(c.time_s for c in choices if c.path.resources == task.initial_path)
+        rows.append({"task_id": task.task_id, "threat": task.threat,
+                     "candidate_count": len(choices), "initial_time_s": initial,
+                     "quantile": p, "quantile_time_s": threshold,
+                     "margin_s": config["deadline_margin_s"],
+                     "deadline_s": round(max(threshold, initial) + config["deadline_margin_s"], 3)})
+    return rows
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", type=Path, default=ROOT / "data/air_defense_32.json")
+    parser.add_argument("--config", type=Path, default=ROOT / "configs/time_model.json")
+    parser.add_argument("--csv", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    rows = calibrate(args.source, args.config)
+    if args.csv:
+        with args.csv.open("w", encoding="utf-8", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+            writer.writeheader(); writer.writerows(rows)
+    else:
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+    raw = json.loads(args.source.read_text(encoding="utf-8"))
+    calculated = {row["task_id"]: row["deadline_s"] for row in rows}
+    if args.check:
+        mismatches = [r["id"] for r in raw["tasks"] if r["deadline_s"] != calculated[r["id"]]]
+        if mismatches:
+            print("Deadline mismatch:", ", ".join(mismatches))
+            return 1
+    if args.write:
+        for row in raw["tasks"]:
+            row["deadline_s"] = calculated[row["id"]]
+        args.source.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

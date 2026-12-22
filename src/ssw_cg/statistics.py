@@ -6,7 +6,22 @@ from math import isfinite
 import random
 from statistics import mean, median, stdev
 
-from scipy.stats import friedmanchisquare, rankdata, wilcoxon
+from scipy.stats import binomtest, friedmanchisquare, rankdata, wilcoxon
+import json
+
+
+def select_representative(solutions, problem):
+    """Choose a feasible display solution by recovery, cost, time, then genes."""
+    if not solutions:
+        return None
+    affected = problem.state.affected_tasks
+    def key(row):
+        genes = tuple(json.loads(row["chromosome"]))
+        completed = problem.decode(genes).completion
+        recovery = (sum(completed[t] for t in affected) / len(affected) if affected else
+                    sum(completed.values()) / len(completed))
+        return (-recovery, float(row["F2"]), float(row["F3"]), genes)
+    return min(solutions, key=key)
 
 
 def percentile(values, p):
@@ -38,27 +53,40 @@ def rank_biserial(differences):
 
 def summarize(rows):
     descriptive, tests = [], []
-    for metric in ("HV", "IGD_plus", "IGD", "feasible_rate", "ATD_s", "first_feasible_fes"):
+    for metric in ("HV", "IGD_plus", "IGD", "final_population_feasible_ratio",
+                   "runtime_wall_s", "first_feasible_fes", "first_recovery_fes", "recovery_success"):
         groups = defaultdict(dict)
+        all_seeds = defaultdict(set)
+        invalid_seeds = defaultdict(set)
         for row in rows:
+            all_seeds[row["algorithm"]].add(row["seed"])
             value = row.get(metric)
-            if value is not None and isfinite(float(value)):
+            if value is not None and value != "" and isfinite(float(value)):
                 groups[row["algorithm"]][row["seed"]] = float(value)
-        for name, values_by_seed in groups.items():
+            else:
+                invalid_seeds[row["algorithm"]].add(row["seed"])
+        for name in all_seeds:
+            values_by_seed = groups[name]
             values = list(values_by_seed.values())
             low, high = bootstrap_ci(values)
-            descriptive.append({"metric": metric, "algorithm": name, "n": len(values),
-                                "mean": mean(values), "std": stdev(values) if len(values) > 1 else 0.0,
-                                "median": median(values), "q1": percentile(values, .25),
-                                "q3": percentile(values, .75), "iqr": percentile(values, .75) - percentile(values, .25),
-                                "ci95_low": low, "ci95_high": high})
+            descriptive.append({"metric": metric, "algorithm": name, "n_total": len(all_seeds[name]),
+                                "n_valid": len(values), "n_invalid": len(invalid_seeds[name]),
+                                "valid_seeds": json.dumps(sorted(values_by_seed)),
+                                "invalid_seeds": json.dumps(sorted(invalid_seeds[name])),
+                                "mean": mean(values) if values else None,
+                                "std": stdev(values) if len(values) > 1 else (0.0 if values else None),
+                                "median": median(values) if values else None,
+                                "q1": percentile(values, .25) if values else None,
+                                "q3": percentile(values, .75) if values else None,
+                                "iqr": percentile(values, .75) - percentile(values, .25) if values else None,
+                                "mean_ci95_low": low, "mean_ci95_high": high})
         if len(groups) < 2:
             continue
-        common = set.intersection(*(set(group) for group in groups.values()))
+        common = set.intersection(*(set(groups[name]) for name in all_seeds))
         if len(common) < 3:
             continue
         ordered = sorted(common)
-        names = sorted(groups)
+        names = sorted(all_seeds)
         if len(names) >= 3:
             arrays = [[groups[name][seed] for seed in ordered] for name in names]
             if all(len({groups[name][seed] for name in names}) == 1 for seed in ordered):
@@ -66,17 +94,22 @@ def summarize(rows):
             else:
                 statistic, p = friedmanchisquare(*arrays)
             tests.append({"metric": metric, "comparison": "Friedman", "n": len(ordered),
+                          "paired_seeds": json.dumps(ordered),
                           "statistic": float(statistic), "p": float(p), "p_holm": float(p),
                           "effect_rank_biserial": "", "difference_ci_low": "", "difference_ci_high": ""})
         pair_rows = []
         for i, first in enumerate(names):
             for second in names[i + 1:]:
                 diff = [groups[first][seed] - groups[second][seed] for seed in ordered]
-                result = wilcoxon(diff, zero_method="wilcox") if any(diff) else None
+                result = (None if metric == "recovery_success" or not any(diff) else
+                          wilcoxon(diff, zero_method="wilcox"))
+                binary_p = binomtest(sum(v > 0 for v in diff), sum(v != 0 for v in diff), .5).pvalue if metric == "recovery_success" and any(diff) else 1.0
                 ci_low, ci_high = bootstrap_ci(diff)
                 pair_rows.append({"metric": metric, "comparison": f"{first} vs {second}",
-                                  "n": len(ordered), "statistic": float(result.statistic) if result else 0.0,
-                                  "p": float(result.pvalue) if result else 1.0,
+                                  "n": len(ordered), "paired_seeds": json.dumps(ordered),
+                                  "test": "exact paired binary" if metric == "recovery_success" else "Wilcoxon",
+                                  "statistic": float(result.statistic) if result else 0.0,
+                                  "p": float(result.pvalue) if result else binary_p,
                                   "effect_rank_biserial": rank_biserial(diff),
                                   "difference_ci_low": ci_low, "difference_ci_high": ci_high})
         sorted_pairs = sorted(pair_rows, key=lambda row: row["p"])
@@ -84,5 +117,6 @@ def summarize(rows):
         for index, row in enumerate(sorted_pairs):
             corrected = max(corrected, min(1.0, row["p"] * (len(sorted_pairs) - index)))
             row["p_holm"] = corrected
+            row["holm_family"] = f"{metric}:all_pairs"
         tests.extend(pair_rows)
     return descriptive, tests

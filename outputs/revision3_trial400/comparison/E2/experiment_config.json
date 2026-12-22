@@ -1,0 +1,28 @@
+{
+  "run_role": "comparison",
+  "algorithms": [
+    "nsga2",
+    "proposed"
+  ],
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "population_size": 40,
+  "max_fes": 400,
+  "mutation_rate": 0.1,
+  "crossover_rate": 0.9,
+  "reference_fronts": {
+    "E0": "outputs\\revision3_trial400\\reference\\E0\\reference_front.csv",
+    "E1": "outputs\\revision3_trial400\\reference\\E1\\reference_front.csv",
+    "E2": "outputs\\revision3_trial400\\reference\\E2\\reference_front.csv",
+    "E3": "outputs\\revision3_trial400\\reference\\E3\\reference_front.csv",
+    "E4": "outputs\\revision3_trial400\\reference\\E4\\reference_front.csv",
+    "E5": "outputs\\revision3_trial400\\reference\\E5\\reference_front.csv",
+    "E6": "outputs\\revision3_trial400\\reference\\E6\\reference_front.csv"
+  },
+  "scenarios": null,
+  "event": "data/events/E2.json",
+  "reference_front": "outputs\\revision3_trial400\\reference\\E2\\reference_front.csv"
+}

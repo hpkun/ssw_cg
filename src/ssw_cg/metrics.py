@@ -1,7 +1,7 @@
 """Shared empirical reference front and normalized quality metrics."""
 from __future__ import annotations
 
-from math import dist
+from math import dist, isfinite
 
 
 def nondominated(points):
@@ -11,17 +11,23 @@ def nondominated(points):
 
 
 def bounds(points):
+    if not points:
+        raise ValueError("reference front is empty")
+    if any(len(p) != 3 or not all(isfinite(x) for x in p) for p in points):
+        raise ValueError("invalid reference front")
     return tuple((min(p[i] for p in points), max(p[i] for p in points)) for i in range(3))
 
 
 def normalize(points, limits):
-    return [tuple((p[i] - lo) / (hi - lo) if hi > lo else 0.0
+    if len(limits) != 3 or any(not isfinite(lo) or not isfinite(hi) or hi < lo for lo, hi in limits):
+        raise ValueError("invalid normalization bounds")
+    return [tuple((p[i] - lo) / (hi - lo) if hi > lo else p[i] - lo
                   for i, (lo, hi) in enumerate(limits)) for p in points]
 
 
 def igd(points, reference):
     if not reference:
-        return 0.0
+        raise ValueError("reference front is empty")
     if not points:
         return float("inf")
     return sum(min(dist(q, p) for p in points) for q in reference) / len(reference)
@@ -29,7 +35,7 @@ def igd(points, reference):
 
 def igd_plus(points, reference):
     if not reference:
-        return 0.0
+        raise ValueError("reference front is empty")
     if not points:
         return float("inf")
     return sum(min(sum(max(a - r, 0.0) ** 2 for a, r in zip(point, ref)) ** .5

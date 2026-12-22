@@ -1,0 +1,36 @@
+{
+  "environment": "air_defense_32_v1",
+  "event": "data/events/E4.json",
+  "environment_hash": "8de6dd33c682b64d043ebb782d99b01991a55b3790dd3caae8120af345a891e7",
+  "event_hash": "bc74eafbb7f5f41b3c4d3d19d72fe90f2c5ac7d0e8e3f12d12fabadf6a2694ca",
+  "config_hash": "b993405608a7517b7b76f9d0be1063051ffddc71cde4482b51e667b6785fab2c",
+  "catalogue_hash": "04e6b94e307ca3872fa09837e33e762e40d3ec3a4d813bd97f2787c5daa79055",
+  "code_hash": "3a8b30d6eac978c0e9c7f24aa63efe2f749f099af9356c672dcf30cf7c9884ca",
+  "algorithm_version": "third_revision_1",
+  "python_version": "3.11.18",
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "runs": [
+    "nsga2_7_b9934056_3a8b30d6",
+    "proposed_7_b9934056_3a8b30d6"
+  ],
+  "reference_front": "pooled evaluated solutions (pilot only)",
+  "normalization_bounds": [
+    [
+      -9.46690909090909,
+      -6.194181818181818
+    ],
+    [
+      0.0,
+      37.4851738370821
+    ],
+    [
+      825.3483474343963,
+      864.0980555365082
+    ]
+  ],
+  "reference_front_hash": null,
+  "run_role": "pilot"
+}

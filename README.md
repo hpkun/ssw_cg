@@ -1,6 +1,6 @@
 # ssw-cg
 
-固定 32 节点空战环境中的杀伤网全网联合重构研究程序。12 项任务均采用整数基因，在单次扰动后选择 `T→S→D→I→T` 路径或暂不配置。目标按最小化计算为 `(-加权任务收益, 重构成本, 加权平均完成时间)`；容量冲突采用约束支配。
+固定 32 节点空战环境中的杀伤网全网联合重构研究程序。12 项任务均采用整数基因：0 表示保留事件后健康配置，正值表示用候选路径替换原配置。全部任务均可重新配置。目标按最小化计算为 `(-加权任务收益, 重构成本, 加权平均响应时间)`；容量冲突采用约束支配。
 
 ## 模型与数据
 
@@ -19,6 +19,7 @@ conda run --no-capture-output -n ssw python -m pip install -e .
 conda run --no-capture-output -n ssw python -m pytest -q
 conda run --no-capture-output -n ssw python -m ssw_cg.cli configs/nsga2.json outputs/pilot
 ./scripts/run_reference.ps1
+./scripts/run_reference_sensitivity.ps1
 ./scripts/run_comparison.ps1
 ./scripts/run_ablation.ps1
 ./scripts/run_sensitivity.ps1
@@ -26,4 +27,4 @@ conda run --no-capture-output -n ssw python -m ssw_cg.cli configs/nsga2.json out
 ./scripts/plot_results.ps1
 ```
 
-`max_fes` 是每次运行的严格目标函数评价预算。先构建独立高预算经验参考档案，再运行七类事件的正式对比；`outputs/reference/` 和 `outputs/comparison/` 按场景隔离。`runs/` 复用已完成运行，缓存键包含输入和代码哈希。输出保留各次运行、代表方案、成本分解、统计摘要及独立核验报告。正式长时间实验由用户本地运行；400 FEs 仅为试跑。
+`max_fes` 是每次运行的严格目标函数评价预算。先构建独立参考档案，再运行七类事件的正式对比、消融和敏感性实验；敏感性变体各有独立参考档案。第三轮结果放在 `outputs/revision3/`，旧结果不能混用。`runs/` 仅复用与输入、代码和预算一致的完整运行。输出包含各次运行、代表方案、成本分解、统计摘要及独立核验报告。正式长时间实验由用户本地运行；400 FEs 仅为试跑。

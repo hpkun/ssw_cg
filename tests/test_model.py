@@ -10,8 +10,7 @@ def test_fixed_case_and_baseline():
     assert all(case.edges[k].relation in ("SD", "DI") for k in case.initial_active_links)
     assert len(case.initial_active_links) < len(case.allowed_links)
     problem = Problem(case, state, generate_candidates(case, state))
-    genes = tuple(next(c.number for c in problem.candidates[t.task_id]
-                       if c.path.resources == t.initial_path) for t in case.tasks)
+    genes = problem.baseline_chromosome()
     result = problem.evaluate(genes)
     assert result.cv == 0 and result.objectives[1] == 0
     assert verify(case, state, problem.candidates, genes, result.objectives)["valid"]
@@ -24,7 +23,7 @@ def test_failure_and_null_solution():
     problem = Problem(case, state, generate_candidates(case, state))
     assert all("S01" not in c.path.resources for choices in problem.candidates.values() for c in choices)
     null = problem.evaluate((0,) * 12)
-    assert null.objectives[0] == 0 and null.objectives[2] == problem.null_time
+    assert null.objectives[0] < 0 and null.objectives[2] < problem.null_time
     assert verify(case, state, problem.candidates, null.chromosome, null.objectives)["valid"]
 
 
@@ -53,3 +52,20 @@ def test_budget_reproducible():
     assert ah[-1]["fes"] == bh[-1]["fes"] == 24
     assert [(p.chromosome, p.objectives) for p in a] == [(p.chromosome, p.objectives) for p in b]
     assert all(verify(case, state, problem.candidates, p.chromosome, p.objectives)["valid"] for p in a)
+
+
+def test_nonfinite_parameters_rejected(tmp_path):
+    import json
+    import pytest
+    from ssw_cg.environment import configure_case
+
+    case = load_environment()
+    for value in (float("nan"), float("inf"), float("-inf"), -1):
+        with pytest.raises(ValueError):
+            configure_case(case, {"link_cost_log_coefficient": value})
+    source = json.loads(open("data/air_defense_32.json", encoding="utf-8").read())
+    source["assumptions"]["task_bind_cost"] = float("nan")
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(source))
+    with pytest.raises(ValueError):
+        load_environment(path)

@@ -1,0 +1,20 @@
+{
+  "run_role": "reference",
+  "event": "data/events/E6.json",
+  "algorithms": [
+    "nsga2",
+    "proposed"
+  ],
+  "seeds": [
+    2001,
+    2002,
+    2003
+  ],
+  "population_size": 40,
+  "max_fes": 400,
+  "mutation_rate": 0.1,
+  "crossover_rate": 0.9,
+  "variants": null,
+  "activation_duration_s": 3.0,
+  "reference_front": null
+}

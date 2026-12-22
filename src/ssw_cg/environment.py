@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from collections import Counter
 from dataclasses import replace
-from math import dist, log1p
+from math import dist, isfinite, log1p
 from pathlib import Path
 
 from .models import NetworkCase, RelationEdge, ResourceNode, Task
@@ -26,17 +26,24 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
     if (raw["spatial_unit"], raw["time_unit"]) != ("km", "s"):
         raise ValueError("units must be km and s")
     a = raw["assumptions"]
-    for key in ("sd_link_adjustment_cost", "di_link_adjustment_cost", "link_adjustment_duration_s",
+    for key in ("link_adjustment_duration_s",
                 "task_bind_cost", "task_unbind_cost", "activation_duration_s", "task_bind_duration_s",
                 "link_cost_fixed", "link_cost_log_coefficient"):
-        if key not in a or a[key] < 0:
+        if key not in a or not isinstance(a[key], (int, float)) or not isfinite(a[key]) or a[key] < 0:
             raise ValueError(f"missing or invalid assumption: {key}")
+    for value in (raw["width_km"], raw["height_km"], *[x for n in raw["nodes"] for x in
+                  (*n["position_km"], n.get("capability", 0), n.get("capacity", 0),
+                   n.get("processing_time_s", 0), n.get("range_km", 0), n.get("activation_cost", 0))],
+                  *[x for t in raw["tasks"] for x in (t["weight"], t["deadline_s"])],
+                  *[v for group in raw["relation_rules"].values() for v in group.values()]):
+        if not isinstance(value, (int, float)) or not isfinite(value) or value < 0:
+            raise ValueError("nonfinite or negative environment parameter")
     nodes = {r["id"]: ResourceNode(r["id"], r["type"], r["equipment"], tuple(r["position_km"]),
                                   r.get("capability", 0), r.get("capacity", 0),
                                   r.get("processing_time_s", 0), r.get("range_km", 0),
                                   r.get("activation_cost", 0)) for r in raw["nodes"]}
     tasks = tuple(Task(r["id"], r["target_id"], r["weight"], r["threat"], r["deadline_s"],
-                       tuple(r["min_capability"][k] for k in "SDI"), tuple(r["initial"]))
+                       tuple(r["initial"]))
                   for r in raw["tasks"])
     if (len(nodes) != 32 or Counter(n.node_type for n in nodes.values()) != Counter(S=7, D=5, I=8, T=12)
             or len(tasks) != 12 or len({t.task_id for t in tasks}) != 12):
@@ -83,8 +90,6 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
         req = required_edges(task, task.initial_path)
         if any(k not in edges for k in req):
             raise ValueError(f"invalid initial path: {task.task_id}")
-        if any(nodes[v].capability < minimum for v, minimum in zip(task.initial_path, task.min_capability)):
-            raise ValueError(f"insufficient initial capability: {task.task_id}")
         initial_time = sum(nodes[v].processing_time_s for v in task.initial_path) + sum(edges[k].delay_s for k in req[1:3])
         if initial_time > task.deadline_s:
             raise ValueError(f"initial deadline exceeded: {task.task_id}")
@@ -109,8 +114,8 @@ def configure_case(case: NetworkCase, config: dict) -> NetworkCase:
     for key in ("link_cost_log_coefficient", "activation_duration_s", "task_bind_duration_s",
                 "link_adjustment_duration_s"):
         if key in config:
-            if float(config[key]) < 0:
-                raise ValueError(f"negative assumption: {key}")
+            if not isfinite(float(config[key])) or float(config[key]) < 0:
+                raise ValueError(f"invalid assumption: {key}")
             assumptions[key] = float(config[key])
     coefficient = assumptions["link_cost_log_coefficient"]
     edges = {key: replace(edge, change_cost=assumptions["link_cost_fixed"] +

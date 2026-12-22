@@ -1,0 +1,49 @@
+{
+  "environment_hash": "8de6dd33c682b64d043ebb782d99b01991a55b3790dd3caae8120af345a891e7",
+  "event_hash": "b12638576c2aa491ce37b277437e078f91feef550d9a1c6c1ec70b22dcb57240",
+  "config_hash": "0673847377129e8077466c98ec3fd27be500e64c4bb466accf5ba490de8558a0",
+  "catalogue_hash": "e704227a84f785244d3d3b642ae7b1a09153be8c3a46e177e094cdf9e5e01601",
+  "code_hash": "3a8b30d6eac978c0e9c7f24aa63efe2f749f099af9356c672dcf30cf7c9884ca",
+  "algorithm_version": "third_revision_1",
+  "python_version": "3.11.18",
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "reference_front_hash": "07a41360929080b157ee5d3d0456ae7639931831a6cf4f0eb416e3847be38cec",
+  "seeds": [
+    2001,
+    2002,
+    2003
+  ],
+  "case_settings": {
+    "weight_mode": null,
+    "link_cost_log_coefficient": null,
+    "activation_duration_s": null,
+    "task_bind_duration_s": null,
+    "link_adjustment_duration_s": null
+  },
+  "max_fes": 400,
+  "objective_definition": "min(-B,C,T)",
+  "normalization_bounds": [
+    [
+      -6.584727272727272,
+      -5.000727272727272
+    ],
+    [
+      0.0,
+      54.80044063219441
+    ],
+    [
+      781.2874111181645,
+      905.0141970382523
+    ]
+  ],
+  "hv_reference_point": [
+    1.1,
+    1.1,
+    1.1
+  ],
+  "reference_front_count": 31,
+  "generated_at": "2026-12-22T12:29:46.127877+00:00"
+}

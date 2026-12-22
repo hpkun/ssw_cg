@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 from collections import Counter
+from math import prod
 
+from .environment import required_edges
 from .models import Candidate, DecodedSolution, EventState, Individual, NetworkCase
 
 
@@ -14,24 +16,34 @@ class Problem:
         self.null_time = max(t.deadline_s for t in self.tasks) + 1
         self.baseline_assignments = state.baseline_assignments
 
+    def baseline_chromosome(self) -> tuple[int, ...]:
+        return (0,) * len(self.tasks)
+
     def decode(self, chromosome: tuple[int, ...]) -> DecodedSolution:
         if len(chromosome) != len(self.tasks):
             raise ValueError("wrong chromosome length")
         paths, times, complete, assignments, links = {}, {}, {}, set(), set(self.state.baseline_active_links)
-        loads = Counter()
         for task, gene in zip(self.tasks, chromosome):
             choices = self.candidates[task.task_id]
             if type(gene) is not int or not 0 <= gene <= len(choices):
                 raise ValueError(f"invalid gene for {task.task_id}")
             candidate = choices[gene - 1] if gene else None
-            paths[task.task_id] = candidate.path if candidate else None
-            complete[task.task_id] = candidate is not None
-            times[task.task_id] = candidate.time_s if candidate else 0.0
+            intact = not gene and task.task_id not in self.state.affected_tasks
+            path = candidate.path if candidate else (self.state.baseline_paths[task.task_id] if intact else None)
+            paths[task.task_id] = path
+            complete[task.task_id] = candidate is not None or intact
+            times[task.task_id] = (candidate.time_s if candidate else
+                sum(self.case.nodes[v].processing_time_s for v in task.initial_path) +
+                sum(self.case.edges[k].delay_s for k in required_edges(task, task.initial_path)[1:3])
+                if intact else None)
             if candidate:
                 for v in candidate.path.resources:
                     assignments.add((v, task.task_id))
-                    loads[v] += 1
                 links.update(candidate.links)
+            else:
+                assignments.update((v, task.task_id) for v in task.initial_path
+                                   if (v, task.task_id) in self.baseline_assignments)
+        loads = Counter(v for v, _ in assignments)
         enabled = frozenset(loads)
         selected = frozenset(assignments)
         added = selected - self.baseline_assignments
@@ -52,10 +64,10 @@ class Problem:
 
     def evaluate(self, chromosome: tuple[int, ...]) -> Individual:
         decoded = self.decode(chromosome)
-        benefit = sum(task.weight * self.candidates[task.task_id][gene - 1].benefit
-                      for task, gene in zip(self.tasks, chromosome) if gene)
+        benefit = sum(task.weight * prod(self.case.nodes[v].capability for v in decoded.paths[task.task_id].resources)
+                      for task in self.tasks if decoded.completion[task.task_id])
         weight = sum(t.weight for t in self.tasks if decoded.completion[t.task_id])
-        time = (sum(t.weight * decoded.times[t.task_id] for t in self.tasks) / weight
+        time = (sum(t.weight * decoded.times[t.task_id] for t in self.tasks if decoded.completion[t.task_id]) / weight
                 if weight else self.null_time)
         cv = sum(max(0, load - self.case.nodes[v].capacity) / max(self.case.nodes[v].capacity, 1e-12)
                  for v, load in decoded.loads.items())

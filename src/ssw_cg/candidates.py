@@ -14,20 +14,17 @@ def generate_candidates(case: NetworkCase, state: EventState,
     statistics = {}
     for task in case.tasks:
         paths = []
-        stats = {"raw_candidates": 0, "capability_filtered": 0,
+        stats = {"enumerated_triplets": 0, "functional_reachability_filtered": 0,
                  "communication_filtered": 0, "deadline_filtered": 0,
                  "final_candidates": 0}
         for s in groups["S"]:
             for d in groups["D"]:
                 for i in groups["I"]:
                     path = TaskPath(task.task_id, s.node_id, d.node_id, i.node_id)
+                    stats["enumerated_triplets"] += 1
                     ts, sd, di, it = required_edges(task, path.resources)
                     if ts not in case.edges or it not in case.edges:
-                        continue
-                    stats["raw_candidates"] += 1
-                    if any(n.capability < minimum for n, minimum in
-                           zip((s, d, i), task.min_capability)):
-                        stats["capability_filtered"] += 1
+                        stats["functional_reachability_filtered"] += 1
                         continue
                     if sd not in state.candidate_links or di not in state.candidate_links:
                         stats["communication_filtered"] += 1

@@ -24,7 +24,6 @@ class Task:
     weight: float
     threat: int
     deadline_s: float
-    min_capability: tuple[float, float, float]
     initial_path: tuple[str, str, str]
 
 
@@ -105,7 +104,7 @@ class DecodedSolution:
     new_links: frozenset[str]
     loads: dict[str, int]
     completion: dict[str, bool]
-    times: dict[str, float]
+    times: dict[str, float | None]
     cost_breakdown: dict[str, float]
     change_counts: dict[str, int]
 

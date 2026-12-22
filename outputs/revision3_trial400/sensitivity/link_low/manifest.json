@@ -1,0 +1,37 @@
+{
+  "environment": "air_defense_32_v1",
+  "event": "data/events/E6.json",
+  "environment_hash": "8de6dd33c682b64d043ebb782d99b01991a55b3790dd3caae8120af345a891e7",
+  "event_hash": "7fb7f3e29754902f899ea3a10a9758da065196a14eb5704c81338e0113d50d00",
+  "config_hash": "a52836a1486491954bc38c2f931e5402a03852faacb7d79f669c303765553bcf",
+  "catalogue_hash": "e704227a84f785244d3d3b642ae7b1a09153be8c3a46e177e094cdf9e5e01601",
+  "code_hash": "3a8b30d6eac978c0e9c7f24aa63efe2f749f099af9356c672dcf30cf7c9884ca",
+  "algorithm_version": "third_revision_1",
+  "python_version": "3.11.18",
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "reference_front_hash": "8d9f09d5e25aa8c2c65ac580a162e6a1467257cd4c274b8db132fc08cc3f8a92",
+  "runs": [
+    "proposed_1001_a52836a1_3a8b30d6",
+    "proposed_1002_a52836a1_3a8b30d6",
+    "proposed_1003_a52836a1_3a8b30d6"
+  ],
+  "reference_front": "independent empirical archive",
+  "normalization_bounds": [
+    [
+      -6.800727272727272,
+      -4.608
+    ],
+    [
+      0.0,
+      66.44932575652331
+    ],
+    [
+      774.8332753808336,
+      950.0141512774939
+    ]
+  ],
+  "run_role": "sensitivity"
+}

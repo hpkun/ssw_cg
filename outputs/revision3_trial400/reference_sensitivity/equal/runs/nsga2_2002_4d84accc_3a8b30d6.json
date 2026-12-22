@@ -1,0 +1,504 @@
+{
+  "config": {
+    "run_role": "reference",
+    "event": "data/events/E6.json",
+    "algorithms": [
+      "nsga2",
+      "proposed"
+    ],
+    "seeds": [
+      2001,
+      2002,
+      2003
+    ],
+    "population_size": 40,
+    "max_fes": 400,
+    "mutation_rate": 0.1,
+    "crossover_rate": 0.9,
+    "variants": null,
+    "weight_mode": "equal",
+    "reference_front": null
+  },
+  "identity": {
+    "environment_hash": "8de6dd33c682b64d043ebb782d99b01991a55b3790dd3caae8120af345a891e7",
+    "event_hash": "7fb7f3e29754902f899ea3a10a9758da065196a14eb5704c81338e0113d50d00",
+    "config_hash": "4d84acccb3f38a64a62cfdb1ab86ad58f76f3cb8b371a84c1062b7f173011c44",
+    "catalogue_hash": "e704227a84f785244d3d3b642ae7b1a09153be8c3a46e177e094cdf9e5e01601",
+    "code_hash": "3a8b30d6eac978c0e9c7f24aa63efe2f749f099af9356c672dcf30cf7c9884ca",
+    "algorithm_version": "third_revision_1",
+    "python_version": "3.11.18",
+    "dependency_versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    }
+  },
+  "algorithm": "nsga2",
+  "seed": 2002,
+  "cpu_s": 0.03125,
+  "wall_s": 0.035363800008781254,
+  "history": [
+    {
+      "fes": 40,
+      "feasible_rate": 0.025,
+      "front_size": 1,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": null,
+      "first_recovery_wall_s": null,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    },
+    {
+      "fes": 80,
+      "feasible_rate": 0.025,
+      "front_size": 1,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": null,
+      "first_recovery_wall_s": null,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    },
+    {
+      "fes": 120,
+      "feasible_rate": 0.025,
+      "front_size": 1,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": null,
+      "first_recovery_wall_s": null,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    },
+    {
+      "fes": 160,
+      "feasible_rate": 0.025,
+      "front_size": 1,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": null,
+      "first_recovery_wall_s": null,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    },
+    {
+      "fes": 200,
+      "feasible_rate": 0.05,
+      "front_size": 2,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -6.404727272727272,
+          64.78637005079155,
+          851.9239295746157
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": 191,
+      "first_recovery_wall_s": 0.014846400008536875,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    },
+    {
+      "fes": 240,
+      "feasible_rate": 0.075,
+      "front_size": 2,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -6.404727272727272,
+          64.78637005079155,
+          851.9239295746157
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": 191,
+      "first_recovery_wall_s": 0.014846400008536875,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    },
+    {
+      "fes": 280,
+      "feasible_rate": 0.075,
+      "front_size": 2,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -6.404727272727272,
+          64.78637005079155,
+          851.9239295746157
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": 191,
+      "first_recovery_wall_s": 0.014846400008536875,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    },
+    {
+      "fes": 320,
+      "feasible_rate": 0.125,
+      "front_size": 4,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -6.404727272727272,
+          64.78637005079155,
+          851.9239295746157
+        ],
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -5.000727272727272,
+          32.29343421975031,
+          904.458804432105
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": 191,
+      "first_recovery_wall_s": 0.014846400008536875,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    },
+    {
+      "fes": 360,
+      "feasible_rate": 0.225,
+      "front_size": 7,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -6.404727272727272,
+          64.78637005079155,
+          851.9239295746157
+        ],
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -5.000727272727272,
+          32.29343421975031,
+          904.458804432105
+        ],
+        [
+          -6.224727272727272,
+          58.596523803574954,
+          814.6514661279039
+        ],
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -6.260727272727272,
+          42.38142445963665,
+          862.7417035943101
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": 191,
+      "first_recovery_wall_s": 0.014846400008536875,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    },
+    {
+      "fes": 400,
+      "feasible_rate": 0.325,
+      "front_size": 8,
+      "front_objectives": [
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -5.000727272727272,
+          32.29343421975031,
+          904.458804432105
+        ],
+        [
+          -6.224727272727272,
+          58.596523803574954,
+          814.6514661279039
+        ],
+        [
+          -4.608,
+          0.0,
+          950.0141512774939
+        ],
+        [
+          -6.260727272727272,
+          42.38142445963665,
+          862.7417035943101
+        ],
+        [
+          -5.933454545454545,
+          38.58987015846995,
+          831.2872369542728
+        ],
+        [
+          -6.404727272727272,
+          62.78637005079155,
+          851.8330906380999
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 8.830003207549453e-05,
+      "first_recovery_fes": 191,
+      "first_recovery_wall_s": 0.014846400008536875,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    }
+  ],
+  "solutions": [
+    {
+      "chromosome": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "objectives": [
+        -4.608,
+        0.0,
+        950.0141512774939
+      ],
+      "cv": 0.0
+    },
+    {
+      "chromosome": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        11,
+        0,
+        0,
+        0
+      ],
+      "objectives": [
+        -4.608,
+        0.0,
+        950.0141512774939
+      ],
+      "cv": 0.0
+    },
+    {
+      "chromosome": [
+        0,
+        0,
+        4,
+        0,
+        2,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "objectives": [
+        -5.000727272727272,
+        32.29343421975031,
+        904.458804432105
+      ],
+      "cv": 0.0
+    },
+    {
+      "chromosome": [
+        5,
+        2,
+        1,
+        0,
+        2,
+        3,
+        0,
+        6,
+        4,
+        0,
+        11,
+        7
+      ],
+      "objectives": [
+        -6.224727272727272,
+        58.596523803574954,
+        814.6514661279039
+      ],
+      "cv": 0.0
+    },
+    {
+      "chromosome": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "objectives": [
+        -4.608,
+        0.0,
+        950.0141512774939
+      ],
+      "cv": 0.0
+    },
+    {
+      "chromosome": [
+        0,
+        0,
+        4,
+        0,
+        1,
+        0,
+        0,
+        5,
+        0,
+        0,
+        11,
+        7
+      ],
+      "objectives": [
+        -6.260727272727272,
+        42.38142445963665,
+        862.7417035943101
+      ],
+      "cv": 0.0
+    },
+    {
+      "chromosome": [
+        0,
+        0,
+        2,
+        0,
+        4,
+        0,
+        4,
+        5,
+        0,
+        0,
+        11,
+        6
+      ],
+      "objectives": [
+        -5.933454545454545,
+        38.58987015846995,
+        831.2872369542728
+      ],
+      "cv": 0.0
+    },
+    {
+      "chromosome": [
+        0,
+        1,
+        4,
+        0,
+        2,
+        4,
+        0,
+        6,
+        3,
+        0,
+        11,
+        1
+      ],
+      "objectives": [
+        -6.404727272727272,
+        62.78637005079155,
+        851.8330906380999
+      ],
+      "cv": 0.0
+    }
+  ]
+}

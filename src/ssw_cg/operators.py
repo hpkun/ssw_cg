@@ -22,7 +22,8 @@ def mutate(chromosome: tuple[int, ...], problem: Problem, rng: random.Random,
             continue
         if guided:
             loads = problem.decode(tuple(genes)).loads
-            current = (problem.candidates[task.task_id][genes[j] - 1].path.resources if genes[j] else ())
+            current = tuple(v for v, task_id in problem.decode(tuple(genes)).assignments
+                            if task_id == task.task_id)
             weights = [1.0 if k == 0 else 1.0 / (1.0 + sum((loads.get(v, 0) - (v in current) + 1) /
                                       max(problem.case.nodes[v].capacity, 1)
                                       for v in problem.candidates[task.task_id][k - 1].path.resources))

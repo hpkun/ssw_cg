@@ -1,0 +1,81 @@
+{
+  "config": {
+    "run_role": "pilot",
+    "algorithms": [
+      "nsga2",
+      "proposed"
+    ],
+    "seeds": [
+      7
+    ],
+    "population_size": 40,
+    "max_fes": 40,
+    "mutation_rate": 0.1,
+    "crossover_rate": 0.9,
+    "scenarios": null,
+    "event": "data/events/E0.json",
+    "reference_front": null
+  },
+  "identity": {
+    "environment_hash": "8de6dd33c682b64d043ebb782d99b01991a55b3790dd3caae8120af345a891e7",
+    "event_hash": "9fd3598088f6800587b591be80533786e1ca030fb205be941da94950f77907b9",
+    "config_hash": "4929b599feeebe8c28a929a009b9ab640f3aa37f8d03894f767db9258e6659af",
+    "catalogue_hash": "b8f167b33589009a5e50c1d2b28ba6d0980fc67ed77b757f1b2bb49eb15d7a31",
+    "code_hash": "3a8b30d6eac978c0e9c7f24aa63efe2f749f099af9356c672dcf30cf7c9884ca",
+    "algorithm_version": "third_revision_1",
+    "python_version": "3.11.18",
+    "dependency_versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    }
+  },
+  "algorithm": "nsga2",
+  "seed": 7,
+  "cpu_s": 0.015625,
+  "wall_s": 0.0024878999684005976,
+  "history": [
+    {
+      "fes": 40,
+      "feasible_rate": 0.025,
+      "front_size": 1,
+      "front_objectives": [
+        [
+          -7.346181818181817,
+          0.0,
+          872.5144335611886
+        ]
+      ],
+      "first_feasible_fes": 1,
+      "first_feasible_wall_s": 0.00015590002294629812,
+      "first_recovery_fes": null,
+      "first_recovery_wall_s": null,
+      "initial_unique_count": 40,
+      "initial_duplicate_count": 0,
+      "initial_unique_ratio": 1.0
+    }
+  ],
+  "solutions": [
+    {
+      "chromosome": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "objectives": [
+        -7.346181818181817,
+        0.0,
+        872.5144335611886
+      ],
+      "cv": 0.0
+    }
+  ]
+}

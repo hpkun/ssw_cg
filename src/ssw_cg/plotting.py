@@ -12,7 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from .environment import load_environment
+from .environment import configure_case, load_environment
 from .events import apply_event
 from .statistics import percentile
 
@@ -32,7 +32,7 @@ def plot_results(output: str | Path) -> list[str]:
     summary = _csv(out / "run_summary.csv")
     representatives = _csv(out / "solution_metrics.csv")
     config = json.loads((out / "experiment_config.json").read_text(encoding="utf-8"))
-    case = load_environment(config.get("environment"))
+    case = configure_case(load_environment(config.get("environment")), config)
     state = apply_event(case, config.get("event"))
     files = []
 
@@ -69,9 +69,15 @@ def plot_results(output: str | Path) -> list[str]:
             axis.set_xlabel(pair[0]); axis.set_ylabel(pair[1])
         axes[0].legend(); save("03_pareto_projections")
 
-        representative = solutions[0]
-        active = set(json.loads(representative["active_links"]))
-        for title, edges in (("before", case.initial_active_links), ("after", active)):
+        chosen = next((r for r in representatives if r.get("chromosome")), None)
+        representative = next((r for r in solutions if chosen and r["algorithm"] == chosen["algorithm"]
+                               and r["seed"] == chosen["seed"] and r["chromosome"] == chosen["chromosome"]), None)
+        if representative:
+            active = set(json.loads(representative["active_links"]))
+        else:
+            active = set(state.baseline_active_links)
+        for title, edges in (("initial", case.initial_active_links),
+                             ("event", state.baseline_active_links), ("reconstructed", active)):
             for key in edges:
                 edge = case.edges[key]
                 a, b = case.nodes[edge.source], case.nodes[edge.target]
@@ -80,7 +86,8 @@ def plot_results(output: str | Path) -> list[str]:
                          color="tab:orange" if key not in state.baseline_active_links else "0.75",
                          linewidth=.7)
             for kind, marker in zip("SDI", "os^"):
-                group = [n for n in case.nodes.values() if n.node_type == kind]
+                group = [n for n in case.nodes.values() if n.node_type == kind and
+                         (title == "initial" or n.node_id in state.available_nodes)]
                 plt.scatter([n.position_km[0] for n in group], [n.position_km[1] for n in group],
                             marker=marker, s=20, label=kind)
             plt.xlabel("x (km)"); plt.ylabel("y (km)"); plt.title(title); plt.legend()
@@ -103,7 +110,7 @@ def plot_results(output: str | Path) -> list[str]:
                                  [percentile(grouped[x], .75) for x in xs], alpha=.15)
         plt.xlabel("FEs"); plt.ylabel(metric); plt.legend(); save(f"05_convergence_{metric}")
 
-    for metric in ("HV", "IGD_plus", "first_feasible_wall_s", "ATD_s"):
+    for metric in ("HV", "IGD_plus", "first_recovery_fes", "runtime_wall_s"):
         if not summary or metric not in summary[0]:
             continue
         names = sorted({r["algorithm"] for r in summary})
@@ -115,7 +122,8 @@ def plot_results(output: str | Path) -> list[str]:
             plt.ylabel(metric); save(f"06_{metric}")
 
     if representatives:
-        for metric in ("task_completion_rate", "affected_recovery_rate", "change_rate", "max_utilization"):
+        for metric in ("task_completion_rate", "affected_recovery_rate", "change_rate",
+                       "max_utilization", "configuration_addition_time_s"):
             names = sorted({r["algorithm"] for r in representatives})
             values = [[float(r[metric]) for r in representatives if r["algorithm"] == name and r[metric]]
                       for name in names]
@@ -127,8 +135,8 @@ def plot_results(output: str | Path) -> list[str]:
         names = sorted({r["algorithm"] for r in representatives})
         bottoms = [0.0] * len(names)
         for cost in costs:
-            heights = [sum(float(r[cost]) for r in representatives if r["algorithm"] == name) /
-                       sum(r["algorithm"] == name for r in representatives) for name in names]
+            heights = [sum(float(r[cost]) for r in representatives if r["algorithm"] == name and r.get(cost)) /
+                       max(1, sum(r["algorithm"] == name and bool(r.get(cost)) for r in representatives)) for name in names]
             plt.bar(names, heights, bottom=bottoms, label=cost)
             bottoms = [x + y for x, y in zip(bottoms, heights)]
         plt.ylabel("Representative cost"); plt.legend(); save("08_cost_breakdown")

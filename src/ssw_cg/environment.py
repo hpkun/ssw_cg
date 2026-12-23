@@ -53,6 +53,8 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
     tasks = tuple(Task(r["id"], r["target_id"], r["weight"], r["threat"], r["deadline_s"],
                        tuple(r["initial"]))
                   for r in raw["tasks"])
+    if any(task.weight <= 0 for task in tasks):
+        raise ValueError("task weights must be positive")
     if (len(nodes) != 32 or Counter(n.node_type for n in nodes.values()) != Counter(S=7, D=5, I=8, T=12)
             or len(tasks) != 12 or len({t.task_id for t in tasks}) != 12):
         raise ValueError("invalid fixed environment counts")

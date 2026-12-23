@@ -12,7 +12,7 @@
     "threat": {"weight_mode": "threat"},
     "link_low": {"link_cost_log_coefficient": 0.01},
     "link_high": {"link_cost_log_coefficient": 0.03},
-    "activation_low": {"activation_duration_s": 1.0},
-    "activation_high": {"activation_duration_s": 3.0}
+    "activation_duration_low": {"activation_duration_s": 1.0},
+    "activation_duration_high": {"activation_duration_s": 3.0}
   }
 }

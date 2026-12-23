@@ -130,6 +130,13 @@ def verify_export(output: str | Path) -> dict:
     archive = json.loads((out / "candidate_catalogue.json").read_text(encoding="utf-8"))
     catalogue = {task_id: tuple(TaskPath(task_id, *resources) for resources in rows)
                  for task_id, rows in archive.items()}
+    catalogue_errors = []
+    for task in case.tasks:
+        if task.task_id not in catalogue:
+            catalogue_errors.append(f"{task.task_id}: missing candidate catalogue")
+        elif task.task_id not in state.affected_tasks and any(
+                path.resources == task.initial_path for path in catalogue[task.task_id]):
+            catalogue_errors.append(f"{task.task_id}: intact baseline path duplicated in catalogue")
     checked = 0
     schema_errors, row_errors = [], []
     required = {"chromosome", "paths", "assignments", "active_links", "completion", "loads",
@@ -140,7 +147,7 @@ def verify_export(output: str | Path) -> dict:
         schema_errors.extend(f"missing field: {field}" for field in sorted(required - set(reader.fieldnames or [])))
         for row in reader:
             checked += 1
-            if schema_errors:
+            if schema_errors or catalogue_errors:
                 break
             result = verify(case, state, catalogue, tuple(json.loads(row["chromosome"])),
                             (-float(row["F1"]), float(row["F2"]), float(row["F3"])))
@@ -171,9 +178,10 @@ def verify_export(output: str | Path) -> dict:
             if not result["valid"]:
                 row_errors.append({"row": checked, "algorithm": row.get("algorithm"),
                                    "seed": row.get("seed"), "errors": result["errors"]})
-    errors = metadata_errors + schema_errors + row_errors
+    errors = metadata_errors + catalogue_errors + schema_errors + row_errors
     report = {"checked": checked, "valid": not errors, "errors": errors,
-              "metadata_errors": metadata_errors, "schema_errors": schema_errors,
+              "metadata_errors": metadata_errors, "catalogue_errors": catalogue_errors,
+              "schema_errors": schema_errors,
               "row_errors": row_errors}
     (out / "verification_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report

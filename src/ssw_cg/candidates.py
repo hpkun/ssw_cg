@@ -6,7 +6,8 @@ from .models import Candidate, EventState, NetworkCase, TaskPath
 
 
 def generate_candidates(case: NetworkCase, state: EventState,
-                        return_stats: bool = False):
+                        return_stats: bool = False,
+                        exclude_baseline_duplicates: bool = True):
     groups = {kind: sorted((n for n in case.nodes.values()
                             if n.node_type == kind and n.node_id in state.available_nodes),
                            key=lambda n: n.node_id) for kind in "SDI"}
@@ -16,6 +17,7 @@ def generate_candidates(case: NetworkCase, state: EventState,
         paths = []
         stats = {"enumerated_triplets": 0, "functional_reachability_filtered": 0,
                  "communication_filtered": 0, "deadline_filtered": 0,
+                 "baseline_duplicate_filtered": 0,
                  "final_candidates": 0}
         for s in groups["S"]:
             for d in groups["D"]:
@@ -40,6 +42,10 @@ def generate_candidates(case: NetworkCase, state: EventState,
                             new_assignments * case.assumptions["task_bind_duration_s"])
                     if time > task.deadline_s:
                         stats["deadline_filtered"] += 1
+                        continue
+                    if (exclude_baseline_duplicates and task.task_id not in state.affected_tasks
+                            and path.resources == task.initial_path):
+                        stats["baseline_duplicate_filtered"] += 1
                         continue
                     paths.append(Candidate(len(paths) + 1, path, (sd, di),
                                            detection_probability(case.edges[ts].distance_km, s.range_km), time))

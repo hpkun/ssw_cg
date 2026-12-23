@@ -56,7 +56,8 @@ def test_deadline_filters_all_tasks():
     _, stats = generate_candidates(case, apply_event(case), return_stats=True)
     assert any(row["deadline_filtered"] > 0 for row in stats.values())
     assert all(row["enumerated_triplets"] == sum(row[k] for k in
-               ("functional_reachability_filtered", "communication_filtered", "deadline_filtered", "final_candidates"))
+               ("functional_reachability_filtered", "communication_filtered", "deadline_filtered",
+                "baseline_duplicate_filtered", "final_candidates"))
                for row in stats.values())
 
 

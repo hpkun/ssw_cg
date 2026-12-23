@@ -4,7 +4,7 @@ foreach ($scenario in @('E0','E1','E2','E3','E4','E5','E6')) {
     $targets += "outputs/environment_revision_2/comparison/$scenario"
 }
 $targets += 'outputs/environment_revision_2/ablation'
-foreach ($variant in @('equal','threat','link_low','link_high','activation_low','activation_high')) {
+foreach ($variant in @('equal','threat','link_low','link_high','activation_duration_low','activation_duration_high')) {
     $targets += "outputs/environment_revision_2/sensitivity/$variant"
 }
 foreach ($target in $targets) {

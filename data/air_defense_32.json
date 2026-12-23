@@ -1011,7 +1011,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1040,7 +1040,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1069,7 +1069,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1098,7 +1098,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1127,7 +1127,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1156,7 +1156,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1185,7 +1185,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1214,7 +1214,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1243,7 +1243,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1272,7 +1272,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1301,7 +1301,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1330,7 +1330,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {

@@ -1,6 +1,10 @@
 from collections import Counter
 from dataclasses import replace
 from math import exp, isclose
+import json
+from pathlib import Path
+
+import pytest
 
 from ssw_cg import Problem, apply_event, generate_candidates, load_environment
 from ssw_cg.environment import detection_probability
@@ -18,6 +22,16 @@ def test_relation_schema_and_detection_probability():
     assert isclose(detection_probability(180, 180), exp(-.69))
     assert detection_probability(0, 180) > detection_probability(90, 180) > detection_probability(180, 180)
     assert detection_probability(181, 180) == 0
+
+
+def test_zero_task_weight_is_rejected(tmp_path):
+    source = Path(__file__).resolve().parents[1] / "data/air_defense_32.json"
+    raw = json.loads(source.read_text(encoding="utf-8"))
+    raw["tasks"][0]["weight"] = 0
+    changed = tmp_path / "zero_weight.json"
+    changed.write_text(json.dumps(raw), encoding="utf-8")
+    with pytest.raises(ValueError, match="task weights must be positive"):
+        load_environment(changed)
 
 
 def test_zero_genes_preserve_intact_baseline_and_event_loss_is_free():

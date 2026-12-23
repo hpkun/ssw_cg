@@ -9,15 +9,15 @@
     "threat": "outputs/environment_revision_2/reference_sensitivity/threat/reference_front.csv",
     "link_low": "outputs/environment_revision_2/reference_sensitivity/link_low/reference_front.csv",
     "link_high": "outputs/environment_revision_2/reference_sensitivity/link_high/reference_front.csv",
-    "activation_low": "outputs/environment_revision_2/reference_sensitivity/activation_low/reference_front.csv",
-    "activation_high": "outputs/environment_revision_2/reference_sensitivity/activation_high/reference_front.csv"
+    "activation_duration_low": "outputs/environment_revision_2/reference_sensitivity/activation_duration_low/reference_front.csv",
+    "activation_duration_high": "outputs/environment_revision_2/reference_sensitivity/activation_duration_high/reference_front.csv"
   },
   "variants": {
     "equal": {"weight_mode": "equal"},
     "threat": {"weight_mode": "threat"},
     "link_low": {"link_cost_log_coefficient": 0.01},
     "link_high": {"link_cost_log_coefficient": 0.03},
-    "activation_low": {"activation_duration_s": 1.0},
-    "activation_high": {"activation_duration_s": 3.0}
+    "activation_duration_low": {"activation_duration_s": 1.0},
+    "activation_duration_high": {"activation_duration_s": 3.0}
   }
 }

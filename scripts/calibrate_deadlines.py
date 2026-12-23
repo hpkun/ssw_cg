@@ -9,7 +9,7 @@ from math import ceil
 from pathlib import Path
 
 from ssw_cg.candidates import generate_candidates
-from ssw_cg.environment import load_environment
+from ssw_cg.environment import load_environment, required_edges
 from ssw_cg.events import apply_event
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,8 +21,11 @@ def calibrate(source: Path, config_path: Path) -> list[dict]:
     allowance = (3 * case.assumptions["activation_duration_s"] +
                  3 * case.assumptions["task_bind_duration_s"] +
                  2 * case.assumptions["link_adjustment_duration_s"])
+    if "path_configuration_allowance_s" in config and allowance != config["path_configuration_allowance_s"]:
+        raise ValueError("configured path configuration allowance differs from environment assumptions")
     unlimited = replace(case, tasks=tuple(replace(t, deadline_s=float("inf")) for t in case.tasks))
-    catalogue = generate_candidates(unlimited, apply_event(unlimited))
+    catalogue = generate_candidates(unlimited, apply_event(unlimited),
+                                    exclude_baseline_duplicates=False)
     rows = []
     for task in case.tasks:
         choices = catalogue[task.task_id]
@@ -31,11 +34,13 @@ def calibrate(source: Path, config_path: Path) -> list[dict]:
             raise ValueError(f"no candidate paths for {task.task_id}")
         p = config["deadline_quantile_by_threat"][str(task.threat)]
         threshold = times[ceil(p * len(times)) - 1]
-        initial = next(c.time_s for c in choices if c.path.resources == task.initial_path)
+        edges = required_edges(task, task.initial_path)
+        initial = (sum(case.nodes[node].response_time_s for node in task.initial_path) +
+                   sum(case.edges[edge].delay_s for edge in edges[1:3]))
         rows.append({"task_id": task.task_id, "threat": task.threat,
                      "candidate_count": len(choices), "initial_time_s": initial,
                      "quantile": p, "quantile_time_s": threshold,
-                     "reconfiguration_allowance_s": allowance,
+                     "path_configuration_allowance_s": allowance,
                      "deadline_s": round(max(threshold, initial + allowance), 3)})
     return rows
 
@@ -67,7 +72,7 @@ def main() -> int:
         for row in raw["tasks"]:
             row["deadline_s"] = calculated[row["id"]]
             row["parameter_sources"]["deadline_s"]["source_reference"] = (
-                "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json")
+                "环境模型v2：威胁分位数与初始路径时间加单任务路径最大配置时间裕量，configs/time_model.json")
         args.source.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0
 

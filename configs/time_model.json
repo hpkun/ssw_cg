@@ -1,4 +1,6 @@
 {
   "deadline_quantile_by_threat": {"3": 0.60, "4": 0.50, "5": 0.40},
-  "method": "max(initial-path-time + 3*activation + 3*bind + 2*link, nearest-rank candidate-time quantile)"
+  "method": "max(initial-path-time + path-configuration-allowance, nearest-rank full-candidate-time quantile)",
+  "path_configuration_allowance_s": 11,
+  "path_configuration_allowance_definition": "Single-task path maximum: 3 resource activations, 3 task bindings, and 2 communication links (3*2 + 3*1 + 2*1 seconds)."
 }

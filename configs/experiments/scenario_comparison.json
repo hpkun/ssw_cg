@@ -7,10 +7,10 @@
   "mutation_rate": 0.1,
   "crossover_rate": 0.9,
   "reference_fronts": {
-    "E0": "outputs/revision3/reference/E0/reference_front.csv", "E1": "outputs/revision3/reference/E1/reference_front.csv",
-    "E2": "outputs/revision3/reference/E2/reference_front.csv", "E3": "outputs/revision3/reference/E3/reference_front.csv",
-    "E4": "outputs/revision3/reference/E4/reference_front.csv", "E5": "outputs/revision3/reference/E5/reference_front.csv",
-    "E6": "outputs/revision3/reference/E6/reference_front.csv"
+    "E0": "outputs/environment_revision_2/reference/E0/reference_front.csv", "E1": "outputs/environment_revision_2/reference/E1/reference_front.csv",
+    "E2": "outputs/environment_revision_2/reference/E2/reference_front.csv", "E3": "outputs/environment_revision_2/reference/E3/reference_front.csv",
+    "E4": "outputs/environment_revision_2/reference/E4/reference_front.csv", "E5": "outputs/environment_revision_2/reference/E5/reference_front.csv",
+    "E6": "outputs/environment_revision_2/reference/E6/reference_front.csv"
   },
   "scenarios": {
     "E0": "data/events/E0.json", "E1": "data/events/E1.json",

@@ -1,10 +1,10 @@
 $targets = @()
 foreach ($scenario in @('E0','E1','E2','E3','E4','E5','E6')) {
-    $targets += "outputs/revision3/comparison/$scenario"
+    $targets += "outputs/environment_revision_2/comparison/$scenario"
 }
-$targets += 'outputs/revision3/ablation'
+$targets += 'outputs/environment_revision_2/ablation'
 foreach ($variant in @('equal','threat','link_low','link_high','activation_low','activation_high')) {
-    $targets += "outputs/revision3/sensitivity/$variant"
+    $targets += "outputs/environment_revision_2/sensitivity/$variant"
 }
 foreach ($target in $targets) {
     if (-not (Test-Path -LiteralPath $target)) { throw "Missing results: $target" }

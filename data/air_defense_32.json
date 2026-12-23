@@ -1,5 +1,5 @@
 {
-  "environment_id": "air_defense_32_v1",
+  "environment_id": "air_defense_32_v2",
   "spatial_unit": "km",
   "time_unit": "s",
   "width_km": 350,
@@ -24,8 +24,6 @@
       ],
       "range_km": 180,
       "capacity": 8,
-      "processing_time_s": 75,
-      "capability": 0.72,
       "activation_cost": 6,
       "parameter_sources": {
         "position_km": {
@@ -43,22 +41,18 @@
           "source_reference": "姜九瑶（2022）表5.3，跟踪通道",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 75
     },
     {
       "id": "S02",
@@ -70,8 +64,6 @@
       ],
       "range_km": 180,
       "capacity": 8,
-      "processing_time_s": 75,
-      "capability": 0.72,
       "activation_cost": 6,
       "parameter_sources": {
         "position_km": {
@@ -89,22 +81,18 @@
           "source_reference": "姜九瑶（2022）表5.3，跟踪通道",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 75
     },
     {
       "id": "S03",
@@ -116,8 +104,6 @@
       ],
       "range_km": 180,
       "capacity": 8,
-      "processing_time_s": 75,
-      "capability": 0.72,
       "activation_cost": 6,
       "parameter_sources": {
         "position_km": {
@@ -135,22 +121,18 @@
           "source_reference": "姜九瑶（2022）表5.3，跟踪通道",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 75
     },
     {
       "id": "S04",
@@ -162,8 +144,6 @@
       ],
       "range_km": 180,
       "capacity": 8,
-      "processing_time_s": 75,
-      "capability": 0.72,
       "activation_cost": 6,
       "parameter_sources": {
         "position_km": {
@@ -181,22 +161,18 @@
           "source_reference": "姜九瑶（2022）表5.3，跟踪通道",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 75
     },
     {
       "id": "S05",
@@ -208,8 +184,6 @@
       ],
       "range_km": 180,
       "capacity": 8,
-      "processing_time_s": 75,
-      "capability": 0.72,
       "activation_cost": 6,
       "parameter_sources": {
         "position_km": {
@@ -227,22 +201,18 @@
           "source_reference": "姜九瑶（2022）表5.3，跟踪通道",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 75
     },
     {
       "id": "S06",
@@ -254,8 +224,6 @@
       ],
       "range_km": 180,
       "capacity": 8,
-      "processing_time_s": 75,
-      "capability": 0.72,
       "activation_cost": 6,
       "parameter_sources": {
         "position_km": {
@@ -273,22 +241,18 @@
           "source_reference": "姜九瑶（2022）表5.3，跟踪通道",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 75
     },
     {
       "id": "S07",
@@ -300,8 +264,6 @@
       ],
       "range_km": 250,
       "capacity": 15,
-      "processing_time_s": 55,
-      "capability": 1.0,
       "activation_cost": 9,
       "parameter_sources": {
         "position_km": {
@@ -319,22 +281,18 @@
           "source_reference": "姜九瑶（2022）表5.3，跟踪通道",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 55
     },
     {
       "id": "D01",
@@ -345,8 +303,6 @@
         175
       ],
       "capacity": 3,
-      "processing_time_s": 240,
-      "capability": 1.0,
       "activation_cost": 10,
       "parameter_sources": {
         "position_km": {
@@ -359,22 +315,18 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 240
     },
     {
       "id": "D02",
@@ -385,8 +337,6 @@
         218
       ],
       "capacity": 3,
-      "processing_time_s": 300,
-      "capability": 0.8,
       "activation_cost": 10,
       "parameter_sources": {
         "position_km": {
@@ -399,22 +349,18 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 300
     },
     {
       "id": "D03",
@@ -425,8 +371,6 @@
         69
       ],
       "capacity": 3,
-      "processing_time_s": 330,
-      "capability": 0.7272727272727273,
       "activation_cost": 10,
       "parameter_sources": {
         "position_km": {
@@ -439,22 +383,18 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 330
     },
     {
       "id": "D04",
@@ -465,8 +405,6 @@
         220
       ],
       "capacity": 3,
-      "processing_time_s": 300,
-      "capability": 0.8,
       "activation_cost": 10,
       "parameter_sources": {
         "position_km": {
@@ -479,22 +417,18 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "scenario_assumption",
-          "source_reference": "机动指挥代理值",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "scenario_assumption",
+          "source_reference": "机动指挥代理值；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 300
     },
     {
       "id": "D05",
@@ -505,8 +439,6 @@
         90
       ],
       "capacity": 3,
-      "processing_time_s": 300,
-      "capability": 0.8,
       "activation_cost": 10,
       "parameter_sources": {
         "position_km": {
@@ -519,22 +451,18 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "scenario_assumption",
-          "source_reference": "机动指挥代理值",
-          "unit": "s"
-        },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "scenario_assumption",
+          "source_reference": "机动指挥代理值；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 300
     },
     {
       "id": "I01",
@@ -546,8 +474,6 @@
       ],
       "range_km": 400,
       "capacity": 2,
-      "processing_time_s": 600,
-      "capability": 1.0,
       "activation_cost": 8,
       "parameter_sources": {
         "position_km": {
@@ -560,27 +486,23 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
         "range_km": {
           "source_type": "literature",
           "source_reference": "李亚雄等（2026）表4，作用范围",
           "unit": "km"
         },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 600
     },
     {
       "id": "I02",
@@ -592,8 +514,6 @@
       ],
       "range_km": 400,
       "capacity": 2,
-      "processing_time_s": 550,
-      "capability": 1.0,
       "activation_cost": 8,
       "parameter_sources": {
         "position_km": {
@@ -606,27 +526,23 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
         "range_km": {
           "source_type": "literature",
           "source_reference": "李亚雄等（2026）表4，作用范围",
           "unit": "km"
         },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 550
     },
     {
       "id": "I03",
@@ -638,8 +554,6 @@
       ],
       "range_km": 400,
       "capacity": 2,
-      "processing_time_s": 600,
-      "capability": 1.0,
       "activation_cost": 8,
       "parameter_sources": {
         "position_km": {
@@ -652,27 +566,23 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
         "range_km": {
           "source_type": "literature",
           "source_reference": "李亚雄等（2026）表4，作用范围",
           "unit": "km"
         },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 600
     },
     {
       "id": "I04",
@@ -684,8 +594,6 @@
       ],
       "range_km": 400,
       "capacity": 2,
-      "processing_time_s": 550,
-      "capability": 1.0,
       "activation_cost": 8,
       "parameter_sources": {
         "position_km": {
@@ -698,27 +606,23 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
         "range_km": {
           "source_type": "literature",
           "source_reference": "李亚雄等（2026）表4，作用范围",
           "unit": "km"
         },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 550
     },
     {
       "id": "I05",
@@ -730,8 +634,6 @@
       ],
       "range_km": 400,
       "capacity": 2,
-      "processing_time_s": 600,
-      "capability": 1.0,
       "activation_cost": 8,
       "parameter_sources": {
         "position_km": {
@@ -744,27 +646,23 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
         "range_km": {
           "source_type": "literature",
           "source_reference": "李亚雄等（2026）表4，作用范围",
           "unit": "km"
         },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 600
     },
     {
       "id": "I06",
@@ -776,8 +674,6 @@
       ],
       "range_km": 400,
       "capacity": 2,
-      "processing_time_s": 550,
-      "capability": 1.0,
       "activation_cost": 8,
       "parameter_sources": {
         "position_km": {
@@ -790,27 +686,23 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
         "range_km": {
           "source_type": "literature",
           "source_reference": "李亚雄等（2026）表4，作用范围",
           "unit": "km"
         },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 550
     },
     {
       "id": "I07",
@@ -822,8 +714,6 @@
       ],
       "range_km": 300,
       "capacity": 2,
-      "processing_time_s": 140,
-      "capability": 0.75,
       "activation_cost": 8,
       "parameter_sources": {
         "position_km": {
@@ -836,27 +726,23 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
         "range_km": {
           "source_type": "literature",
           "source_reference": "李亚雄等（2026）表4，作用范围",
           "unit": "km"
         },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 140
     },
     {
       "id": "I08",
@@ -868,8 +754,6 @@
       ],
       "range_km": 300,
       "capacity": 2,
-      "processing_time_s": 120,
-      "capability": 0.75,
       "activation_cost": 8,
       "parameter_sources": {
         "position_km": {
@@ -882,27 +766,23 @@
           "source_reference": "丁伟等（2026）表2，多任务能力映射",
           "unit": "tasks"
         },
-        "processing_time_s": {
-          "source_type": "literature",
-          "source_reference": "李亚雄等（2026）表4",
-          "unit": "s"
-        },
         "range_km": {
           "source_type": "literature",
           "source_reference": "李亚雄等（2026）表4，作用范围",
           "unit": "km"
         },
-        "capability": {
-          "source_type": "derived",
-          "source_reference": "相应范围/最大范围或240秒/响应时间归一化",
-          "unit": "1"
-        },
         "activation_cost": {
           "source_type": "literature",
           "source_reference": "丁伟等（2026）表2，相对成本",
           "unit": "relative_cost"
+        },
+        "response_time_s": {
+          "source_type": "literature",
+          "source_reference": "李亚雄等（2026）表4；作为作战响应时间代理",
+          "unit": "s"
         }
-      }
+      },
+      "response_time_s": 120
     },
     {
       "id": "T01",
@@ -1097,42 +977,7 @@
       }
     }
   ],
-  "command_permissions": {
-    "D01": [
-      "I01",
-      "I02",
-      "I06",
-      "I07",
-      "I08"
-    ],
-    "D02": [
-      "I01",
-      "I02",
-      "I03",
-      "I04",
-      "I05",
-      "I06"
-    ],
-    "D03": [
-      "I07",
-      "I08"
-    ],
-    "D04": [
-      "I01",
-      "I03",
-      "I06"
-    ],
-    "D05": [
-      "I02",
-      "I04",
-      "I05"
-    ]
-  },
   "relation_rules": {
-    "TS": {
-      "ground_radar_km": 180,
-      "airborne_early_warning_km": 250
-    },
     "SD": {
       "ground_radar_km": 200,
       "airborne_early_warning_km": 500,
@@ -1144,10 +989,6 @@
       "fighter_km": 300,
       "latency_base_s": 0.005,
       "latency_per_km_s": 2e-05
-    },
-    "IT": {
-      "sam_km": 400,
-      "fighter_km": 300
     }
   },
   "tasks": [
@@ -1156,7 +997,7 @@
       "target_id": "T01",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 976.014,
+      "deadline_s": 986.014,
       "initial": [
         "S04",
         "D04",
@@ -1170,7 +1011,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1185,7 +1026,7 @@
       "target_id": "T02",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 975.014,
+      "deadline_s": 986.013,
       "initial": [
         "S04",
         "D04",
@@ -1199,7 +1040,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1214,7 +1055,7 @@
       "target_id": "T03",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 928.015,
+      "deadline_s": 936.016,
       "initial": [
         "S04",
         "D04",
@@ -1228,7 +1069,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1243,7 +1084,7 @@
       "target_id": "T04",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 955.016,
+      "deadline_s": 966.015,
       "initial": [
         "S07",
         "D02",
@@ -1257,7 +1098,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1272,7 +1113,7 @@
       "target_id": "T05",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 928.018,
+      "deadline_s": 936.014,
       "initial": [
         "S05",
         "D05",
@@ -1286,7 +1127,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1301,7 +1142,7 @@
       "target_id": "T06",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 928.018,
+      "deadline_s": 936.013,
       "initial": [
         "S05",
         "D05",
@@ -1315,7 +1156,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1330,7 +1171,7 @@
       "target_id": "T07",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 975.016,
+      "deadline_s": 986.015,
       "initial": [
         "S05",
         "D05",
@@ -1344,7 +1185,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1359,7 +1200,7 @@
       "target_id": "T08",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 957.014,
+      "deadline_s": 937.013,
       "initial": [
         "S07",
         "D01",
@@ -1373,7 +1214,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1388,7 +1229,7 @@
       "target_id": "T09",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 931.016,
+      "deadline_s": 936.014,
       "initial": [
         "S03",
         "D02",
@@ -1402,7 +1243,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1417,7 +1258,7 @@
       "target_id": "T10",
       "weight": 1,
       "threat": 3,
-      "deadline_s": 975.015,
+      "deadline_s": 986.014,
       "initial": [
         "S03",
         "D02",
@@ -1431,7 +1272,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1460,7 +1301,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1475,7 +1316,7 @@
       "target_id": "T12",
       "weight": 1,
       "threat": 5,
-      "deadline_s": 909.013,
+      "deadline_s": 899.015,
       "initial": [
         "S01",
         "D03",
@@ -1489,7 +1330,7 @@
         },
         "deadline_s": {
           "source_type": "scenario_assumption",
-          "source_reference": "第二轮时间模型：初始路径与威胁分位数，configs/time_model.json",
+          "source_reference": "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json",
           "unit": "s"
         },
         "initial": {
@@ -1502,7 +1343,6 @@
   ],
   "parameter_sources": {
     "coordinates": "literature anchors and explicit scenario assumptions; see simulation-environment design, sections 4-6",
-    "capabilities": "derived from detection/strike range and command response times",
     "capacities": "literature tracking channels or scenario mapping",
     "task_deadlines": "scenario_assumption",
     "operation_durations": "scenario_assumption"

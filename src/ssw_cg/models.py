@@ -9,12 +9,10 @@ class ResourceNode:
     node_type: str
     equipment: str
     position_km: tuple[float, float]
-    capability: float
-    capacity: float
-    processing_time_s: float
+    capacity: int
+    response_time_s: float
     range_km: float
     activation_cost: float
-    use_cost: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -55,10 +53,8 @@ class Candidate:
     number: int
     path: TaskPath
     links: tuple[str, str]
-    benefit: float
+    detection_probability: float
     time_s: float
-    new_links: tuple[str, ...]
-    link_cost: float
 
 
 @dataclass(frozen=True)
@@ -105,6 +101,7 @@ class DecodedSolution:
     loads: dict[str, int]
     completion: dict[str, bool]
     times: dict[str, float | None]
+    detection_probabilities: dict[str, float | None]
     cost_breakdown: dict[str, float]
     change_counts: dict[str, int]
 

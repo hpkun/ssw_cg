@@ -39,7 +39,7 @@ def run_experiment(config: dict, output: str | Path):
     out = Path(output)
     if (out / "manifest.json").exists():
         previous = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-        if previous.get("algorithm_version") != "third_revision_1":
+        if previous.get("algorithm_version") != "environment_model_revision_2":
             raise ValueError("output directory contains a different algorithm version")
     out.mkdir(parents=True, exist_ok=True)
     environment_path = Path(config.get("environment", "data/air_defense_32.json"))
@@ -60,7 +60,7 @@ def run_experiment(config: dict, output: str | Path):
                 "config_hash": digest(json.dumps(config, sort_keys=True).encode()),
                 "catalogue_hash": digest(archive_text.encode()),
                 "code_hash": digest(b"".join(p.read_bytes() for p in code_files)),
-                "algorithm_version": "third_revision_1",
+                "algorithm_version": "environment_model_revision_2",
                 "python_version": sys.version.split()[0],
                 "dependency_versions": {name: importlib.metadata.version(name) for name in ("numpy", "scipy")}}
     if config.get("reference_front"):
@@ -129,6 +129,7 @@ def run_experiment(config: dict, output: str | Path):
                               "assignments": json.dumps(sorted(decoded.assignments)),
                               "active_links": json.dumps(sorted(decoded.active_links)),
                               "completion": json.dumps(decoded.completion),
+                              "detection_probabilities": json.dumps(decoded.detection_probabilities),
                               "loads": json.dumps(decoded.loads),
                               "new_resources": json.dumps(sorted(decoded.new_resources)),
                               "new_assignments": json.dumps(sorted(decoded.new_assignments)),
@@ -222,6 +223,10 @@ def run_experiment(config: dict, output: str | Path):
                  "representative_status": "selected",
                  "chromosome": selected["chromosome"], "F1": selected["F1"], "F2": selected["F2"],
                  "F3": selected["F3"], "task_completion_rate": sum(decoded.completion.values()) / len(case.tasks),
+                 "mean_detection_probability": (sum(p for p in decoded.detection_probabilities.values() if p is not None) /
+                      sum(p is not None for p in decoded.detection_probabilities.values())
+                      if any(p is not None for p in decoded.detection_probabilities.values()) else ""),
+                 "min_detection_probability": min((p for p in decoded.detection_probabilities.values() if p is not None), default=""),
                  "affected_recovery_rate": (sum(decoded.completion[k] for k in state.affected_tasks) /
                                             len(state.affected_tasks) if state.affected_tasks else ""),
                  "affected_weighted_recovery_rate": (

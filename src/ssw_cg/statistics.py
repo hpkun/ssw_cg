@@ -18,8 +18,11 @@ def select_representative(solutions, problem):
     def key(row):
         genes = tuple(json.loads(row["chromosome"]))
         completed = problem.decode(genes).completion
-        recovery = (sum(completed[t] for t in affected) / len(affected) if affected else
-                    sum(completed.values()) / len(completed))
+        recovery = (sum(t.weight * completed[t.task_id] for t in problem.tasks
+                        if t.task_id in affected) /
+                    sum(t.weight for t in problem.tasks if t.task_id in affected) if affected else
+                    sum(t.weight * completed[t.task_id] for t in problem.tasks) /
+                    sum(t.weight for t in problem.tasks))
         return (-recovery, float(row["F2"]), float(row["F3"]), genes)
     return min(solutions, key=key)
 

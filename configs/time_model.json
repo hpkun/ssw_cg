@@ -1,5 +1,4 @@
 {
   "deadline_quantile_by_threat": {"3": 0.60, "4": 0.50, "5": 0.40},
-  "deadline_margin_s": 0.001,
-  "method": "max(initial-path-time, nearest-rank candidate-time quantile)"
+  "method": "max(initial-path-time + 3*activation + 3*bind + 2*link, nearest-rank candidate-time quantile)"
 }

@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from collections import Counter
 from dataclasses import replace
-from math import dist, isfinite, log1p
+from math import dist, exp, isfinite, log1p
 from pathlib import Path
 
 from .models import NetworkCase, RelationEdge, ResourceNode, Task
@@ -20,6 +20,14 @@ def required_edges(task: Task, resources: tuple[str, str, str]) -> tuple[str, st
             edge_id("DI", d, i), edge_id("IT", i, task.target_id))
 
 
+def detection_probability(distance_km: float, max_range_km: float) -> float:
+    if not isfinite(distance_km) or not isfinite(max_range_km) or distance_km < 0 or max_range_km <= 0:
+        raise ValueError("invalid detection distance or range")
+    if distance_km > max_range_km:
+        return 0.0
+    return exp(-0.69 * (distance_km / max_range_km) ** 4)
+
+
 def load_environment(path: str | Path | None = None) -> NetworkCase:
     filename = Path(path) if path else Path(__file__).resolve().parents[2] / "data/air_defense_32.json"
     raw = json.loads(filename.read_text(encoding="utf-8"))
@@ -32,15 +40,15 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
         if key not in a or not isinstance(a[key], (int, float)) or not isfinite(a[key]) or a[key] < 0:
             raise ValueError(f"missing or invalid assumption: {key}")
     for value in (raw["width_km"], raw["height_km"], *[x for n in raw["nodes"] for x in
-                  (*n["position_km"], n.get("capability", 0), n.get("capacity", 0),
-                   n.get("processing_time_s", 0), n.get("range_km", 0), n.get("activation_cost", 0))],
+                  (*n["position_km"], n.get("capacity", 0),
+                   n.get("response_time_s", 0), n.get("range_km", 0), n.get("activation_cost", 0))],
                   *[x for t in raw["tasks"] for x in (t["weight"], t["deadline_s"])],
                   *[v for group in raw["relation_rules"].values() for v in group.values()]):
         if not isinstance(value, (int, float)) or not isfinite(value) or value < 0:
             raise ValueError("nonfinite or negative environment parameter")
     nodes = {r["id"]: ResourceNode(r["id"], r["type"], r["equipment"], tuple(r["position_km"]),
-                                  r.get("capability", 0), r.get("capacity", 0),
-                                  r.get("processing_time_s", 0), r.get("range_km", 0),
+                                  r.get("capacity", 0),
+                                  r.get("response_time_s", 0), r.get("range_km", 0),
                                   r.get("activation_cost", 0)) for r in raw["nodes"]}
     tasks = tuple(Task(r["id"], r["target_id"], r["weight"], r["threat"], r["deadline_s"],
                        tuple(r["initial"]))
@@ -51,6 +59,9 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
     if any(x < 0 or x > raw["width_km"] or y < 0 or y > raw["height_km"]
            for n in nodes.values() for x, y in (n.position_km,)):
         raise ValueError("node outside region")
+    if any(type(n.capacity) is not int or n.capacity <= 0 or n.response_time_s <= 0 or
+           (n.node_type in "SI" and n.range_km <= 0) for n in nodes.values() if n.node_type in "SDI"):
+        raise ValueError("invalid resource capacity, response time or range")
     edges: dict[str, RelationEdge] = {}
     rules = raw["relation_rules"]
 
@@ -75,7 +86,7 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
         for i in groups["I"]:
             d = dist(dnode.position_km, i.position_km)
             limit = rules["DI"]["fighter_km" if i.equipment.startswith("fighter") else "sam_km"]
-            if i.node_id in raw["command_permissions"][dnode.node_id] and d <= limit:
+            if d <= limit:
                 add("DI", dnode, i, d, rules["DI"]["latency_base_s"] + d * rules["DI"]["latency_per_km_s"])
     for i in groups["I"]:
         for t in groups["T"]:
@@ -90,7 +101,7 @@ def load_environment(path: str | Path | None = None) -> NetworkCase:
         req = required_edges(task, task.initial_path)
         if any(k not in edges for k in req):
             raise ValueError(f"invalid initial path: {task.task_id}")
-        initial_time = sum(nodes[v].processing_time_s for v in task.initial_path) + sum(edges[k].delay_s for k in req[1:3])
+        initial_time = sum(nodes[v].response_time_s for v in task.initial_path) + sum(edges[k].delay_s for k in req[1:3])
         if initial_time > task.deadline_s:
             raise ValueError(f"initial deadline exceeded: {task.task_id}")
         active.update(req[1:3])

@@ -18,6 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def calibrate(source: Path, config_path: Path) -> list[dict]:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     case = load_environment(source)
+    allowance = (3 * case.assumptions["activation_duration_s"] +
+                 3 * case.assumptions["task_bind_duration_s"] +
+                 2 * case.assumptions["link_adjustment_duration_s"])
     unlimited = replace(case, tasks=tuple(replace(t, deadline_s=float("inf")) for t in case.tasks))
     catalogue = generate_candidates(unlimited, apply_event(unlimited))
     rows = []
@@ -32,8 +35,8 @@ def calibrate(source: Path, config_path: Path) -> list[dict]:
         rows.append({"task_id": task.task_id, "threat": task.threat,
                      "candidate_count": len(choices), "initial_time_s": initial,
                      "quantile": p, "quantile_time_s": threshold,
-                     "margin_s": config["deadline_margin_s"],
-                     "deadline_s": round(max(threshold, initial) + config["deadline_margin_s"], 3)})
+                     "reconfiguration_allowance_s": allowance,
+                     "deadline_s": round(max(threshold, initial + allowance), 3)})
     return rows
 
 
@@ -63,6 +66,8 @@ def main() -> int:
     if args.write:
         for row in raw["tasks"]:
             row["deadline_s"] = calculated[row["id"]]
+            row["parameter_sources"]["deadline_s"]["source_reference"] = (
+                "环境模型v2：威胁分位数与初始响应时间加完整重构裕量，configs/time_model.json")
         args.source.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0
 

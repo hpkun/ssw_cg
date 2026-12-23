@@ -1,1 +1,1 @@
-conda run --no-capture-output -n ssw python -m ssw_cg.cli configs/experiments/reference.json outputs/revision3/reference
+conda run --no-capture-output -n ssw python -m ssw_cg.cli configs/experiments/reference.json outputs/environment_revision_2/reference

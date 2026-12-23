@@ -40,7 +40,7 @@ def hybrid_initialization(problem: Problem, rng: random.Random, index: int,
                 loads[v] -= 1
         options = list(problem.candidates[task.task_id])
         rng.shuffle(options)
-        options.sort(key=lambda c: (-c.benefit, c.time_s))
+        options.sort(key=lambda c: (c.time_s, c.number))
         for candidate in options:
             if all(loads.get(v, 0) < problem.case.nodes[v].capacity for v in candidate.path.resources):
                 genes[j] = candidate.number

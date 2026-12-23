@@ -58,7 +58,7 @@ def plot_results(output: str | Path) -> list[str]:
             rows = [r for r in solutions if r["algorithm"] == name]
             ax.scatter([float(r["F1"]) for r in rows], [float(r["F2"]) for r in rows],
                        [float(r["F3"]) for r in rows], label=name)
-        ax.set_xlabel("F1"); ax.set_ylabel("F2"); ax.set_zlabel("F3")
+        ax.set_xlabel("B: completed task benefit"); ax.set_ylabel("C: reconstruction cost"); ax.set_zlabel("T: cumulative task delay")
         ax.legend(); save("02_pareto_3d")
         fig, axes = plt.subplots(1, 3, figsize=(12, 4))
         for axis, pair in zip(axes, (("F1", "F2"), ("F1", "F3"), ("F2", "F3"))):
@@ -66,8 +66,17 @@ def plot_results(output: str | Path) -> list[str]:
                 rows = [r for r in solutions if r["algorithm"] == name]
                 axis.scatter([float(r[pair[0]]) for r in rows], [float(r[pair[1]]) for r in rows],
                              s=12, alpha=.5, label=name)
-            axis.set_xlabel(pair[0]); axis.set_ylabel(pair[1])
+            labels = {"F1": "B: completed task benefit", "F2": "C: reconstruction cost",
+                      "F3": "T: cumulative task delay"}
+            axis.set_xlabel(labels[pair[0]]); axis.set_ylabel(labels[pair[1]])
         axes[0].legend(); save("03_pareto_projections")
+
+        probabilities = [p for row in solutions for p in json.loads(row["detection_probabilities"]).values()
+                         if p is not None]
+        if probabilities:
+            plt.hist(probabilities, bins=12)
+            plt.xlabel("S-T detection probability"); plt.ylabel("Selected task paths")
+            save("03_detection_probability")
 
         chosen = next((r for r in representatives if r.get("chromosome")), None)
         representative = next((r for r in solutions if chosen and r["algorithm"] == chosen["algorithm"]
@@ -131,7 +140,7 @@ def plot_results(output: str | Path) -> list[str]:
                 plt.boxplot(values)
                 plt.xticks(range(1, len(names) + 1), names)
                 plt.ylabel(metric); save(f"07_{metric}")
-        costs = ("assignment_cost", "link_cost", "resource_cost", "use_cost")
+        costs = ("assignment_cost", "link_cost", "resource_cost")
         names = sorted({r["algorithm"] for r in representatives})
         bottoms = [0.0] * len(names)
         for cost in costs:

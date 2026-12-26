@@ -1,0 +1,19 @@
+{
+  "schema_version": "synthetic_case_v1",
+  "model_version": "construction_v1",
+  "preset": "base",
+  "counts": {"S": 10, "D": 4, "A": 12, "T": 20},
+  "seeds": [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010],
+  "max_attempts_per_seed": 100,
+  "feasibility_restarts": 50,
+  "relation": {"sensor_command_degree": 2, "attacker_command_degree": 2},
+  "ranges": {
+    "probability": [0.8, 0.9],
+    "target_value": [600, 800],
+    "damage_threshold": [0.4, 0.6],
+    "call_cost": [100, 800],
+    "capacity": [2, 10],
+    "exposure_risk": [0, 1]
+  },
+  "mu": 1.0
+}

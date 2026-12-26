@@ -9,8 +9,7 @@ Do not use the base environment or a system Python for this workspace.
 
 # Research conventions
 
-- Study only full-network joint reconstruction in the fixed 32-node air-defense case.
-- Preserve the stated mathematical model; all algorithms use the same `Problem`.
-- Do not reintroduce CL1-CL7, local repair, or unexplained candidate truncation.
-- New operators need a problem-specific reason and independent result verification.
-- Keep the implementation simple; users run long experiments locally.
+- This workspace now contains only the first stage of the static 10S/4D/12A/20T construction study: synthetic instance generation, export, and layered validation.
+- All generated instances use the same `SyntheticCase` schema and the authoritative `validate_case` checker. A locally feasible task is not proof of global feasibility; a rechecked full certificate is required.
+- Do not reintroduce the old 32-node SDIT event reconstruction, old Pareto algorithms, or a compatibility layer. MOSA, comparisons and formal optimization experiments belong to later phases.
+- Keep `configs/default.json` as the single user-facing generation configuration. Generated `outputs/` are ignored by Git, and existing different instance data must never be silently overwritten.

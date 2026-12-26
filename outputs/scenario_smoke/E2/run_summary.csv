@@ -1,3 +1,0 @@
-algorithm,seed,fes,cpu_s,ATD_s,first_feasible_fes,first_feasible_wall_s,pareto_size,feasible_rate,HV,IGD,IGD_plus
-nsga2,7,40,0.0,0.0021256000036373734,,,0,0.0,0.0,inf,inf
-proposed,7,40,0.0,0.004153300018515438,1,0.0018149000243283808,3,0.8,0.19411065618943923,0.0,0.0

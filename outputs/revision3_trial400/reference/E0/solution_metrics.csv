@@ -1,7 +1,0 @@
-algorithm,seed,representative_status,chromosome,F1,F2,F3,task_completion_rate,affected_recovery_rate,affected_weighted_recovery_rate,change_rate,configuration_addition_time_s,weighted_recovery_per_config_second,max_utilization,assignment_cost,link_cost,resource_cost,use_cost,total_cost
-nsga2,2001,selected,"[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",7.346181818181817,0.0,872.5144335611886,1.0,,,0.0,0.0,,1.0,0.0,0,0,0.0,0.0
-nsga2,2002,selected,"[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",7.346181818181817,0.0,872.5144335611886,1.0,,,0.0,0.0,,1.0,0.0,0,0,0.0,0.0
-nsga2,2003,selected,"[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",7.346181818181817,0.0,872.5144335611886,1.0,,,0.0,0.0,,1.0,0.0,0,0,0.0,0.0
-proposed,2001,selected,"[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",7.346181818181817,0.0,872.5144335611886,1.0,,,0.0,0.0,,1.0,0.0,0,0,0.0,0.0
-proposed,2002,selected,"[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",7.346181818181817,0.0,872.5144335611886,1.0,,,0.0,0.0,,1.0,0.0,0,0,0.0,0.0
-proposed,2003,selected,"[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",7.346181818181817,0.0,872.5144335611886,1.0,,,0.0,0.0,,1.0,0.0,0,0,0.0,0.0

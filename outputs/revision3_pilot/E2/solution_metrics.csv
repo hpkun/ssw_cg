@@ -1,3 +1,0 @@
-algorithm,seed,representative_status,chromosome,F1,F2,F3,task_completion_rate,affected_recovery_rate,affected_weighted_recovery_rate,change_rate,configuration_addition_time_s,weighted_recovery_per_config_second,max_utilization,assignment_cost,link_cost,resource_cost,use_cost,total_cost
-nsga2,7,selected,"[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",5.618181818181817,0.0,843.903352373783,0.75,0.0,0.0,0.0,0.0,,1.0,0.0,0,0,0.0,0.0
-proposed,7,selected,"[0, 18, 5, 10, 14, 4, 25, 10, 17, 9, 19, 18]",8.89090909090909,38.39780112179709,833.3783270508901,0.9166666666666666,0.6666666666666666,0.6666666666666666,0.6382978723404256,20.0,0.1,1.0,26.0,4.397801121797087,8,0.0,38.39780112179709

@@ -1,115 +1,56 @@
+"""新模型的唯一实例结构；不包含旧事件、路径或时间字段。"""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, fields
 
 
 @dataclass(frozen=True)
-class ResourceNode:
-    node_id: str
-    node_type: str
-    equipment: str
-    position_km: tuple[float, float]
+class Resource:
+    resource_id: str
+    resource_type: str
     capacity: int
-    response_time_s: float
-    range_km: float
-    activation_cost: float
+    call_cost: float
+    exposure_risk: float
 
 
 @dataclass(frozen=True)
-class Task:
-    task_id: str
+class Target:
     target_id: str
-    weight: float
-    threat: int
-    deadline_s: float
-    initial_path: tuple[str, str, str]
+    value: float
+    damage_threshold: float
 
 
 @dataclass(frozen=True)
-class RelationEdge:
-    edge_id: str
-    source: str
-    target: str
-    relation: str
-    distance_km: float
-    delay_s: float
-    change_cost: float
+class SyntheticCase:
+    schema_version: str
+    model_version: str
+    instance_id: str
+    seed: int
+    preset: str
+    config_hash: str
+    resources: tuple[Resource, ...]
+    targets: tuple[Target, ...]
+    p_S: tuple[tuple[float, ...], ...]
+    p_D: tuple[tuple[float, ...], ...]
+    p_A: tuple[tuple[float, ...], ...]
+    R: tuple[tuple[int, ...], ...]
+    C: tuple[tuple[int, ...], ...]
+    mu: float
 
+    def to_dict(self) -> dict:
+        return asdict(self)
 
-@dataclass(frozen=True)
-class TaskPath:
-    task_id: str
-    sensor_id: str
-    decision_id: str
-    influencer_id: str
-
-    @property
-    def resources(self) -> tuple[str, str, str]:
-        return self.sensor_id, self.decision_id, self.influencer_id
-
-
-@dataclass(frozen=True)
-class Candidate:
-    number: int
-    path: TaskPath
-    links: tuple[str, str]
-    detection_probability: float
-    time_s: float
-
-
-@dataclass(frozen=True)
-class NetworkCase:
-    environment_id: str
-    nodes: dict[str, ResourceNode]
-    tasks: tuple[Task, ...]
-    edges: dict[str, RelationEdge]
-    initial_active_links: frozenset[str]
-    assumptions: dict
-    width_km: float
-    height_km: float
-
-    @property
-    def allowed_links(self) -> frozenset[str]:
-        return frozenset(k for k, e in self.edges.items() if e.relation in ("SD", "DI"))
-
-
-@dataclass(frozen=True)
-class EventState:
-    available_nodes: frozenset[str]
-    failed_nodes: frozenset[str]
-    failed_links: frozenset[str]
-    recoverable_links: frozenset[str]
-    blocked_links: frozenset[str]
-    candidate_links: frozenset[str]
-    baseline_active_links: frozenset[str]
-    baseline_assignments: frozenset[tuple[str, str]]
-    baseline_paths: dict[str, TaskPath]
-    affected_tasks: frozenset[str]
-    baseline_enabled_resources: frozenset[str]
-
-
-@dataclass(frozen=True)
-class DecodedSolution:
-    paths: dict[str, TaskPath | None]
-    assignments: frozenset[tuple[str, str]]
-    active_links: frozenset[str]
-    enabled_resources: frozenset[str]
-    new_resources: frozenset[str]
-    new_assignments: frozenset[tuple[str, str]]
-    removed_assignments: frozenset[tuple[str, str]]
-    new_links: frozenset[str]
-    loads: dict[str, int]
-    completion: dict[str, bool]
-    times: dict[str, float | None]
-    detection_probabilities: dict[str, float | None]
-    cost_breakdown: dict[str, float]
-    change_counts: dict[str, int]
-
-
-@dataclass
-class Individual:
-    chromosome: tuple[int, ...]
-    objectives: tuple[float, float, float]
-    cv: float
-    rank: int = 0
-    crowding: float = 0.0
+    @classmethod
+    def from_dict(cls, raw: dict) -> "SyntheticCase":
+        expected = {field.name for field in fields(cls)}
+        if not isinstance(raw, dict) or set(raw) != expected:
+            raise ValueError("实例 JSON 的字段或 schema 不兼容；旧环境不可作为新实例读取")
+        values = dict(raw)
+        try:
+            values["resources"] = tuple(Resource(**row) for row in raw["resources"])
+            values["targets"] = tuple(Target(**row) for row in raw["targets"])
+            for key in ("p_S", "p_D", "p_A", "R", "C"):
+                values[key] = tuple(tuple(row) for row in raw[key])
+        except (TypeError, KeyError) as error:
+            raise ValueError(f"实例 JSON 内部字段格式错误：{error}") from error
+        return cls(**values)

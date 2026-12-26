@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ssw-cg"
-version = "0.1.0"
-description = "固定32节点杀伤网全网联合重构多目标算法"
+version = "1.0.0"
+description = "静态杀伤网合成实验实例生成与分层核验"
 requires-python = ">=3.11"
-dependencies = ["matplotlib>=3.7,<4", "scipy>=1.11,<2"]
+dependencies = []
 
 [tool.setuptools.packages.find]
 where = ["src"]

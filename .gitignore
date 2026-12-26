@@ -5,5 +5,5 @@ __pycache__/
 *.egg-info/
 .coverage
 /tmp/
-/outputs/environment_revision_2/
+/outputs/
 

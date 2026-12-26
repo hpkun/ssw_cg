@@ -1,2 +1,0 @@
-algorithm,seed,chromosome,F1,F2,F3,task_completion_rate,affected_recovery_rate,change_rate,operation_time_s,recovery_speed,max_utilization,assignment_cost,link_cost,resource_cost,use_cost,total_cost
-proposed,7,"[7, 18, 7, 13, 6, 6, 27, 11, 0, 10, 0, 13]",7.86690909090909,52.379542968033086,831.7147261051801,0.8333333333333334,0.5,0.8627450980392157,24.0,0.041666666666666664,1.0,40.0,4.379542968033085,8,0.0,52.379542968033086

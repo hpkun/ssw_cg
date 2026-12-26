@@ -1,1 +1,0 @@
-{"event": "data/events/node_failure.json", "algorithms": ["nsga2", "proposed"], "seeds": [41, 42, 43], "population_size": 40, "max_fes": 400}

@@ -1,3 +1,0 @@
-algorithm,seed,fes,runtime_cpu_s,runtime_wall_s,first_feasible_fes,first_feasible_wall_s,first_recovery_fes,first_recovery_wall_s,initial_unique_count,initial_duplicate_count,initial_unique_ratio,pareto_solution_count,unique_chromosome_count,unique_objective_count,final_population_feasible_ratio,has_feasible_solution,recovery_success,hv_outside_reference_count,HV,IGD,IGD_plus
-nsga2,7,40,0.0,0.002399299992248416,1,9.71999834291637e-05,,,40,0,1.0,1,1,1,0.025,True,False,0,0.01100000000000002,0.8660254037844386,0.7071067811865476
-proposed,7,40,0.015625,0.009152200014796108,1,8.629995863884687e-05,9,0.0007899999618530273,30,10,0.75,2,2,2,0.3,True,True,0,0.13100000000000014,0.0,0.0

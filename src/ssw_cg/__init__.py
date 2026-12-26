@@ -1,8 +1,7 @@
-"""Fixed 32-node kill-network joint reconstruction."""
+"""第一阶段：静态杀伤网合成实例生成与核验。"""
 
-from .environment import load_environment
-from .events import apply_event
-from .candidates import generate_candidates
-from .problem import Problem
+from .config import load_config
+from .generator import generate_case
+from .validator import validate_case
 
-__all__ = ["load_environment", "apply_event", "generate_candidates", "Problem"]
+__all__ = ["load_config", "generate_case", "validate_case"]

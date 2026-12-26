@@ -1,6 +1,6 @@
 # ssw_cg：杀伤网构建合成实验环境
 
-本项目当前只完成第一阶段：为静态单周期杀伤网构建研究生成和核验合成实例。基础规模是 10 个侦察节点 S、4 个指控节点 D、12 个打击节点 A、20 个目标 T；允许关系由两张二值矩阵 R（S×D）和 C（D×A）表示。尚未运行 MOSA、算法对比或 Pareto 结果实验。
+本项目为静态单周期杀伤网构建研究生成合成实例，并提供统一的方案约束检查与三目标评价。基础规模是 10 个侦察节点 S、4 个指控节点 D、12 个打击节点 A、20 个目标 T；允许关系由两张二值矩阵 R（S×D）和 C（D×A）表示。尚未运行 MOSA、算法对比或 Pareto 结果实验。
 
 ## 第一次使用
 
@@ -13,3 +13,7 @@
 每份实例保存在 `outputs/instances/<实例ID>/`：`instance.json` 是唯一规范数据源，旁边的 CSV、中文概要、`check.json` 和 manifest 均由它派生。批次目录只保存索引和摘要，`outputs/latest.txt` 指向最近批次。输出目录不纳入 Git。`check.json` 的 L1/L2/L3 分别代表数据有效、必要条件、重核验的全局可行见证；没有 L3 证书时不会宣称已验证可行。
 
 进一步说明见[使用指南](docs/01_使用指南.md)、[数据说明](docs/02_数据说明.md)和[验收说明](docs/03_第一阶段验收说明.md)。旧模型清理前的文件范围与备份位置记录在[盘点清单](MIGRATION_INVENTORY.md)。
+
+## 方案评价接口
+
+`ConstructionSolution` 按目标记录 S、D 索引和非空 A 索引集合；也可通过 `ConstructionSolution.from_certificate(check["certificate"])` 转换第一阶段证书。调用 `evaluate_solution(case, solution)` 可得到结构合法性、可行性、逐目标成功概率、原始三目标值和最小化向量 `(-f1,f2,f3)`。结构完整但违反关系、容量或门限时仍返回目标值，并标记 `feasible=False`；结构错误时不计算目标值。详见[数据与评价口径](docs/02_数据说明.md)。

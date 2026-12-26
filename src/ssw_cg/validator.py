@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from math import isfinite, prod
+from math import isfinite
 from random import Random
 
 from .config import config_hash, validate_config
-from .models import SyntheticCase
+from .evaluation import joint_probability, evaluate_solution
+from .models import ConstructionSolution, SyntheticCase
 
 
 @dataclass
@@ -34,12 +35,6 @@ def _number(value: object, low: float, high: float, integer: bool = False) -> bo
             and low <= value <= high)
 
 
-def _joint(case: SyntheticCase, target: int, sensor: int, command: int,
-           attackers: tuple[int, ...]) -> float:
-    return (case.p_S[sensor][target] * case.p_D[command][target] *
-            (1 - prod(1 - case.p_A[attacker][target] for attacker in attackers)))
-
-
 def _local_choices(case: SyntheticCase, target: int) -> list[tuple[int, int, tuple[int, ...]]]:
     """One or two attackers suffice to certify feasibility under configured model ranges."""
     choices = []
@@ -50,46 +45,20 @@ def _local_choices(case: SyntheticCase, target: int) -> list[tuple[int, int, tup
             attackers = [a for a, value in enumerate(case.C[command]) if value]
             for first, attacker in enumerate(attackers):
                 for selected in ((attacker,), *[(attacker, other) for other in attackers[first + 1:]]):
-                    if _joint(case, target, sensor, command, selected) + 1e-12 >= case.targets[target].damage_threshold:
+                    if joint_probability(case, target, sensor, command, selected) + 1e-12 >= case.targets[target].damage_threshold:
                         choices.append((sensor, command, selected))
     return choices
 
 
 def validate_witness(case: SyntheticCase, certificate: list[dict]) -> tuple[list[dict], dict[str, list[int]]]:
-    """Recalculate all relations, probabilities and shared loads from a proposed certificate."""
-    resources = {kind: [node for node in case.resources if node.resource_type == kind] for kind in "SDA"}
-    loads = {kind: [0] * len(resources[kind]) for kind in "SDA"}
-    errors = []
-    if len(certificate) != len(case.targets):
-        return [_issue("L3_TARGET_COUNT", "证书未覆盖全部目标")], loads
-    for target, choice in enumerate(certificate):
-        try:
-            sensor, command, attackers = choice["sensor"], choice["command"], choice["attackers"]
-            if (type(sensor) is not int or not 0 <= sensor < len(resources["S"]) or
-                    type(command) is not int or not 0 <= command < len(resources["D"]) or
-                    not isinstance(attackers, (tuple, list)) or not attackers or
-                    any(type(a) is not int or not 0 <= a < len(resources["A"]) for a in attackers) or
-                    len(set(attackers)) != len(attackers)):
-                raise ValueError("无效的目标分配")
-            loads["S"][sensor] += 1
-            loads["D"][command] += 1
-            for attacker in attackers:
-                loads["A"][attacker] += 1
-            if case.R[sensor][command] != 1:
-                errors.append(_issue("L3_R", "证书含不允许的 S-D 关系", target=target + 1))
-            if any(case.C[command][attacker] != 1 for attacker in attackers):
-                errors.append(_issue("L3_C", "证书含不允许的 D-A 关系", target=target + 1))
-            probability = _joint(case, target, sensor, command, tuple(attackers))
-            if probability + 1e-12 < case.targets[target].damage_threshold:
-                errors.append(_issue("L3_THRESHOLD", "证书未达到目标最低成功概率", target=target + 1))
-        except (KeyError, TypeError, ValueError, IndexError):
-            errors.append(_issue("L3_ASSIGNMENT", "证书中的目标分配无效", target=target + 1))
-    for kind in "SDA":
-        for index, (load, node) in enumerate(zip(loads[kind], resources[kind])):
-            if load > node.capacity:
-                errors.append(_issue("L3_CAPACITY", "证书超过节点任务容量",
-                                     resource=node.resource_id, load=load, capacity=node.capacity))
-    return errors, loads
+    """L3 uses the same constraints and probabilities as every future solution evaluation."""
+    try:
+        solution = ConstructionSolution.from_certificate(certificate)
+    except ValueError:
+        return [_issue("SOLUTION_INDEX", "证书格式错误")], {}
+    result = evaluate_solution(case, solution)
+    return list(result.violations), ({kind: list(values) for kind, values in result.loads.items()}
+                                     if result.loads is not None else {})
 
 
 def _find_witness(case: SyntheticCase, choices: list[list[tuple[int, int, tuple[int, ...]]]],
@@ -173,6 +142,9 @@ def validate_case(case: SyntheticCase, config: dict) -> CheckReport:
             errors.append(_issue("L1_MATRIX", f"{name} 的尺寸、类型或数值错误", matrix=name))
     if not _number(case.mu, 1, 1):
         errors.append(_issue("L1_MU", "mu 必须为 1"))
+    if sum(node.exposure_risk for node in case.resources
+           if type(node.exposure_risk) in (int, float) and isfinite(node.exposure_risk)) <= 0:
+        errors.append(_issue("L1_RISK_DENOMINATOR", "所有资源的暴露风险系数之和必须大于 0"))
     if errors:
         return CheckReport(False, matrix_valid, False, "未验证", {"L1": False, "L2": False, "L3": False},
                            errors, [], None, None)

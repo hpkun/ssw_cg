@@ -54,7 +54,7 @@ def test_tampered_certificate_is_rejected(sample):
     certificate = [dict(row) for row in sample.check.certificate]
     certificate[0] = {"sensor": 0, "command": 0, "attackers": []}
     errors, _ = validate_witness(sample.case, certificate)
-    assert any(error["code"] == "L3_ASSIGNMENT" for error in errors)
+    assert any(error["code"] == "SOLUTION_ATTACKER_SET" for error in errors)
 
 
 def test_old_schema_is_rejected():

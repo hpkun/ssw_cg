@@ -54,3 +54,34 @@ class SyntheticCase:
         except (TypeError, KeyError) as error:
             raise ValueError(f"实例 JSON 内部字段格式错误：{error}") from error
         return cls(**values)
+
+
+@dataclass(frozen=True)
+class ConstructionSolution:
+    sensor_by_target: tuple[int, ...]
+    command_by_target: tuple[int, ...]
+    attackers_by_target: tuple[tuple[int, ...], ...]
+
+    @classmethod
+    def from_certificate(cls, certificate: list[dict]) -> "ConstructionSolution":
+        try:
+            return cls(tuple(row["sensor"] for row in certificate),
+                       tuple(row["command"] for row in certificate),
+                       tuple(tuple(row["attackers"]) for row in certificate))
+        except (TypeError, KeyError) as error:
+            raise ValueError("可行性证书格式错误") from error
+
+
+@dataclass(frozen=True)
+class SolutionEvaluation:
+    structure_valid: bool
+    feasible: bool
+    violations: tuple[dict, ...]
+    target_probabilities: tuple[float, ...] | None
+    strike_benefit: float | None
+    resource_cost: float | None
+    damage_threat: float | None
+    exposure_risk: float | None
+    concentration: float | None
+    minimization_vector: tuple[float, float, float] | None
+    loads: dict[str, tuple[int, ...]] | None

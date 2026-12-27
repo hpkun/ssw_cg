@@ -1,10 +1,12 @@
 import csv
 import hashlib
 import json
+import shutil
 import sys
 from collections import Counter
 from dataclasses import replace
 from math import isfinite
+from pathlib import Path
 from time import sleep
 
 import pytest
@@ -235,8 +237,18 @@ def test_small_file_backed_preexperiment(tmp_path, sample, config):
     assert summary["input_integrity"]["before"] == summary["input_integrity"]["after"]
     assert summary["initial_solution_sha256"] == solution_sha256(_initial(sample))
     assert set(summary["source_files_sha256"]) == set(preexperiment.SOURCE_FILES)
+    assert {"config.py", "export.py"} <= set(summary["source_files_sha256"])
     assert all(len(value) == 64 for value in summary["source_files_sha256"].values())
     assert len(summary["source_bundle_sha256"]) == 64
+    assert summary["algorithm_version"] == "mosa_baseline_v1"
+    assert summary["implementation_version"] == "baseline_impl_v1.1"
+    environment = summary["runtime_environment"]
+    assert all(environment[key] for key in
+               ("python_version", "os_name", "os_version", "architecture"))
+    assert environment["runtime_dependencies"] == {}
+    assert {"instance_id", "instance_sha256", "model_version", "algorithm", "search_seed",
+            "status", "evaluations", "verification_evaluations", "elapsed_seconds",
+            "archive_size", "counts", "config"} <= set(summary)
     with (output / "archive_progress.csv").open(encoding="utf-8-sig", newline="") as file:
         progress = list(csv.DictReader(file))
     assert {int(row["evaluations"]) for row in progress} == {1, 20, 30}
@@ -250,6 +262,20 @@ def test_small_file_backed_preexperiment(tmp_path, sample, config):
     for key in ("instance_sha256", "manifest_sha256", "check_sha256", "initial_solution_sha256",
                 "source_files_sha256", "source_bundle_sha256", "counts"):
         assert summary[key] == second_summary[key]
+
+
+def test_source_bundle_is_stable_and_sensitive_to_a_source_change(tmp_path):
+    source = Path(preexperiment.__file__).resolve().parent
+    for name in preexperiment.SOURCE_FILES:
+        shutil.copyfile(source / name, tmp_path / name)
+    first = preexperiment._source_fingerprints(tmp_path)
+    assert first == preexperiment._source_fingerprints(tmp_path)
+    assert list(first[0]) == sorted(preexperiment.SOURCE_FILES)
+    changed = tmp_path / "config.py"
+    changed.write_bytes(changed.read_bytes() + b"\n# fingerprint test\n")
+    second = preexperiment._source_fingerprints(tmp_path)
+    assert first[0]["config.py"] != second[0]["config.py"]
+    assert first[1] != second[1]
 
 
 def test_preexperiment_rejects_tampered_saved_input_and_records_failure(tmp_path, sample, config):

@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+import platform
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
@@ -15,7 +16,9 @@ from .models import ConstructionSolution, SyntheticCase
 from .mosa import ALGORITHM_VERSION, MOSAConfig, run_mosa
 from .pareto import solution_sha256
 
-SOURCE_FILES = ("evaluation.py", "models.py", "mosa.py", "pareto.py", "preexperiment.py")
+SOURCE_FILES = ("config.py", "evaluation.py", "export.py", "models.py", "mosa.py",
+                "pareto.py", "preexperiment.py")
+IMPLEMENTATION_VERSION = "baseline_impl_v1.1"
 
 
 def _write_json(path: Path, value: object) -> None:
@@ -24,6 +27,18 @@ def _write_json(path: Path, value: object) -> None:
 
 def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _source_fingerprints(source_dir: Path) -> tuple[dict[str, str], str]:
+    files = {name: _sha((source_dir / name).read_bytes()) for name in sorted(SOURCE_FILES)}
+    bundle = _sha(json.dumps(files, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+    return files, bundle
+
+
+def _runtime_environment() -> dict:
+    return {"python_version": platform.python_version(), "os_name": platform.system(),
+            "os_version": platform.version(), "architecture": platform.machine(),
+            "runtime_dependencies": {}}  # the search and evaluator use only the standard library
 
 
 def _input_hashes(paths: dict[str, Path]) -> dict[str, str]:
@@ -62,10 +77,7 @@ def run_preexperiment(instance_dir: Path, config: MOSAConfig, search_seed: int,
         if check.get("feasibility_status") != "已验证可行" or not check.get("certificate"):
             raise ValueError("saved instance has no verified L3 certificate")
         initial = ConstructionSolution.from_certificate(check["certificate"])
-        source_hashes = {name: _sha((Path(__file__).resolve().parent / name).read_bytes())
-                         for name in sorted(SOURCE_FILES)}
-        source_bundle = _sha(json.dumps(source_hashes, sort_keys=True,
-                                        separators=(",", ":")).encode("utf-8"))
+        source_hashes, source_bundle = _source_fingerprints(Path(__file__).resolve().parent)
         known.update({"instance_id": case.instance_id, "instance_sha256": before["instance"],
                       "manifest_sha256": before["manifest"], "check_sha256": before["check"],
                       "initial_solution_sha256": solution_sha256(initial),
@@ -86,7 +98,9 @@ def run_preexperiment(instance_dir: Path, config: MOSAConfig, search_seed: int,
             "input_integrity": {"before": before, "after": after, "unchanged": True},
             "environment_seed": case.seed,
             "model_version": case.model_version, "algorithm": "mosa_baseline",
-            "algorithm_version": ALGORITHM_VERSION, "search_seed": search_seed,
+            "algorithm_version": ALGORITHM_VERSION,
+            "implementation_version": IMPLEMENTATION_VERSION,
+            "runtime_environment": _runtime_environment(), "search_seed": search_seed,
             "status": result.status, "evaluations": result.evaluations,
             "verification_evaluations": result.verification_evaluations,
             "elapsed_seconds": result.elapsed_seconds, "archive_size": len(result.archive),

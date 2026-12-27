@@ -25,3 +25,7 @@
 ## NSGA-II 环境诊断
 
 单实例可用菜单 `6` 或运行 `conda run --no-capture-output -n ssw python -m ssw_cg.nsga2_experiment --instance outputs/instances/<实例ID> --evaluations 500 --seed 7`。十份实例批次请在 PowerShell 运行 `./run_nsga2_diagnostics.ps1`；脚本使用 `ssw` 环境并在独立目录输出结果。详见[NSGA-II 环境诊断说明](docs/05_NSGA-II环境诊断.md)。
+
+## V2 四层任务环境
+
+新数学模型采用四张固定任务关系矩阵、每目标多 S/D/A 节点分配和多路径概率，先以独立模块完成生成、评价与 L1/L2/L3 核验。运行 `conda run --no-capture-output -n ssw python -m ssw_cg.v2_cli quick` 可生成一份 V2 实例；将 `quick` 换为 `batch` 可生成默认十份，换为 `validate` 可复核已有 V2 实例。V2 数据保存在 `outputs/instances_v2/`，配置位于 [default_v2.json](configs/default_v2.json)。原菜单和 MOSA/NSGA-II 仍使用 V1；字段、公式和运行口径见 [V2 环境说明](docs/06_V2四层任务环境.md)。

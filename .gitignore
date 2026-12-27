@@ -5,5 +5,8 @@ __pycache__/
 *.egg-info/
 .coverage
 /tmp/
+outputs/instances_v2/
+outputs/batches_v2/
+outputs/latest_v2.txt
 
 

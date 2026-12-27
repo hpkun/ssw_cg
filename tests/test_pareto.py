@@ -82,3 +82,33 @@ def test_tied_nonconstant_axes_truncate_deterministically(sample):
     assert vectors[-1] in {member.vector for member in first.members}
     assert len({member.vector for member in first.members}) == 3
     assert len({member.solution for member in first.members}) == 3
+
+
+def test_archive_insertion_reason_preserves_boolean_behavior(sample):
+    basis = evaluate_solution(sample.case, ConstructionSolution.from_certificate(sample.check.certificate))
+    archive = ParetoArchive(2, 3)
+
+    def item(index, vector, feasible=True):
+        return ArchiveMember(ConstructionSolution((index,), (0,), ((0,),)),
+                             replace(basis, feasible=feasible, minimization_vector=vector))
+
+    assert archive.insert_with_reason(item(0, (1, 4, 0))) == "inserted"
+    assert archive.insert_with_reason(item(0, (2, 3, 0))) == "duplicate_solution"
+    assert archive.insert_with_reason(item(1, (1, 4, 0))) == "duplicate_objective_vector"
+    assert archive.insert_with_reason(item(1, (2, 5, 0))) == "dominated_by_existing"
+    assert archive.insert_with_reason(item(1, (2, 3, 0), False)) == "not_eligible_infeasible"
+    assert archive.insert(item(1, (2, 3, 0)))
+    assert not archive.insert(item(1, (2, 3, 0)))
+
+
+def test_archive_reports_inserted_then_truncated(sample):
+    basis = evaluate_solution(sample.case, ConstructionSolution.from_certificate(sample.check.certificate))
+    archive = ParetoArchive(2, 3)
+    for index, vector in enumerate(((0, 3, 0), (3, 0, 0), (1, 2, 0))):
+        member = ArchiveMember(ConstructionSolution((index,), (0,), ((0,),)),
+                               replace(basis, minimization_vector=vector))
+        assert archive.insert_with_reason(member) == "inserted"
+    candidate = ArchiveMember(ConstructionSolution((3,), (0,), ((0,),)),
+                              replace(basis, minimization_vector=(2, 1, 0)))
+    assert archive.insert_with_reason(candidate) == "inserted_then_truncated"
+    assert archive.truncations == 2 and len(archive.members) == 2

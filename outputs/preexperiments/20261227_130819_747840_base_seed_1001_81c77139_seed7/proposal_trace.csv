@@ -1,0 +1,100 @@
+﻿evaluations,target_index,target_id,resource_type,operation,before_resource_id,after_resource_id,feasible,candidate_category,violation_codes,archive_outcome
+2,10,T11,S,replace,S08,S07,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+3,1,T02,S,replace,S01,S10,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+4,3,T04,D,replace,D01,D04,False,model_infeasible,"[""SOLUTION_CAPACITY""]",
+5,1,T02,A,add,"[""A09""]","[""A01"", ""A09""]",True,feasible_proposals,[],inserted
+6,2,T03,D,replace,D01,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK""]",
+7,2,T03,S,replace,S02,S03,True,feasible_proposals,[],inserted
+8,17,T18,D,replace,D04,D01,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK""]",
+9,18,T19,S,replace,S06,S04,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+10,18,T19,S,replace,S06,S08,True,feasible_proposals,[],inserted
+11,1,T02,S,replace,S01,S02,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+12,17,T18,S,replace,S10,S05,True,feasible_proposals,[],inserted
+13,13,T14,S,replace,S04,S10,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+14,3,T04,A,replace,"[""A04""]","[""A10""]",False,model_infeasible,"[""SOLUTION_C_LINK""]",
+15,3,T04,A,add,"[""A04""]","[""A04"", ""A07""]",False,model_infeasible,"[""SOLUTION_C_LINK""]",
+16,3,T04,A,add,"[""A04""]","[""A04"", ""A11""]",True,feasible_proposals,[],inserted
+17,1,T02,A,add,"[""A01"", ""A09""]","[""A01"", ""A09"", ""A10""]",True,feasible_proposals,[],inserted
+18,17,T18,D,replace,D04,D02,False,model_infeasible,"[""SOLUTION_C_LINK"", ""SOLUTION_R_LINK""]",
+19,14,T15,A,replace,"[""A04""]","[""A07""]",True,feasible_proposals,[],inserted
+20,7,T08,S,replace,S05,S04,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+21,2,T03,A,replace,"[""A11""]","[""A09""]",False,model_infeasible,"[""SOLUTION_C_LINK""]",
+22,10,T11,A,replace,"[""A06""]","[""A05""]",True,feasible_proposals,[],inserted
+23,3,T04,A,remove,"[""A04"", ""A11""]","[""A11""]",True,feasible_proposals,[],inserted
+24,10,T11,S,replace,S08,S09,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+25,13,T14,S,replace,S04,S02,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+26,17,T18,A,replace,"[""A05""]","[""A07""]",True,feasible_proposals,[],dominated_by_existing
+27,18,T19,D,replace,D04,D01,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK""]",
+28,2,T03,D,replace,D01,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK"", ""SOLUTION_R_LINK""]",
+29,2,T03,S,replace,S03,S06,True,feasible_proposals,[],dominated_by_existing
+30,18,T19,A,replace,"[""A12""]","[""A05""]",True,feasible_proposals,[],dominated_by_existing
+31,11,T12,S,replace,S07,S09,True,feasible_proposals,[],dominated_by_existing
+32,11,T12,S,replace,S09,S02,True,feasible_proposals,[],dominated_by_existing
+33,15,T16,S,replace,S01,S05,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+34,9,T10,S,replace,S05,S04,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+35,12,T13,D,replace,D01,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_R_LINK""]",
+36,2,T03,S,replace,S06,S09,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+37,12,T13,A,replace,"[""A03""]","[""A04""]",True,feasible_proposals,[],inserted
+38,17,T18,D,replace,D04,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_R_LINK""]",
+39,13,T14,D,replace,D02,D04,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK"", ""SOLUTION_R_LINK""]",
+40,12,T13,S,replace,S08,S03,True,feasible_proposals,[],inserted
+41,2,T03,S,replace,S06,S03,True,feasible_proposals,[],dominated_by_existing
+42,7,T08,A,add,"[""A02""]","[""A01"", ""A02""]",True,feasible_proposals,[],inserted
+43,15,T16,A,add,"[""A09""]","[""A05"", ""A09""]",False,model_infeasible,"[""SOLUTION_C_LINK""]",
+44,9,T10,S,replace,S05,S03,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+45,13,T14,A,replace,"[""A10""]","[""A11""]",True,feasible_proposals,[],dominated_by_existing
+46,4,T05,A,add,"[""A08""]","[""A08"", ""A09""]",True,feasible_proposals,[],inserted
+47,17,T18,D,replace,D04,D02,False,model_infeasible,"[""SOLUTION_C_LINK"", ""SOLUTION_R_LINK""]",
+48,12,T13,D,replace,D01,D02,False,model_infeasible,"[""SOLUTION_C_LINK""]",
+49,15,T16,A,replace,"[""A09""]","[""A01""]",True,feasible_proposals,[],dominated_by_existing
+50,6,T07,D,replace,D04,D01,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK""]",
+51,3,T04,D,replace,D01,D04,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK""]",
+52,1,T02,S,replace,S01,S02,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+53,18,T19,S,replace,S08,S10,True,feasible_proposals,[],dominated_by_existing
+54,3,T04,D,replace,D01,D04,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK""]",
+55,0,T01,S,replace,S03,S05,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+56,19,T20,D,replace,D02,D01,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK""]",
+57,8,T09,D,replace,D02,D04,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_R_LINK""]",
+58,11,T12,D,replace,D03,D01,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK""]",
+59,3,T04,D,replace,D01,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK"", ""SOLUTION_R_LINK""]",
+60,15,T16,D,replace,D02,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK"", ""SOLUTION_R_LINK""]",
+61,2,T03,S,replace,S03,S02,True,feasible_proposals,[],dominated_by_existing
+62,10,T11,A,replace,"[""A05""]","[""A09""]",True,feasible_proposals,[],dominated_by_existing
+63,16,T17,S,replace,S07,S04,True,feasible_proposals,[],dominated_by_existing
+64,16,T17,D,replace,D01,D02,True,feasible_proposals,[],inserted
+65,17,T18,S,replace,S05,S10,True,feasible_proposals,[],dominated_by_existing
+66,2,T03,A,replace,"[""A11""]","[""A09""]",False,model_infeasible,"[""SOLUTION_C_LINK""]",
+67,5,T06,D,replace,D03,D01,False,model_infeasible,"[""SOLUTION_C_LINK"", ""SOLUTION_R_LINK""]",
+68,17,T18,A,replace,"[""A07""]","[""A12""]",True,feasible_proposals,[],dominated_by_existing
+69,19,T20,S,replace,S03,S05,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+70,12,T13,A,add,"[""A04""]","[""A04"", ""A05""]",False,model_infeasible,"[""SOLUTION_C_LINK""]",
+71,16,T17,D,replace,D02,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK"", ""SOLUTION_R_LINK""]",
+72,0,T01,S,replace,S03,S06,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+73,15,T16,D,replace,D02,D01,False,model_infeasible,"[""SOLUTION_C_LINK""]",
+74,19,T20,D,replace,D02,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK"", ""SOLUTION_R_LINK""]",
+75,11,T12,D,replace,D03,D01,False,model_infeasible,"[""SOLUTION_C_LINK""]",
+76,7,T08,S,replace,S05,S04,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_R_LINK""]",
+77,15,T16,S,replace,S01,S07,False,model_infeasible,"[""SOLUTION_R_LINK""]",
+78,6,T07,D,replace,D04,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_R_LINK""]",
+79,19,T20,S,replace,S03,S09,True,feasible_proposals,[],dominated_by_existing
+80,11,T12,A,add,"[""A08""]","[""A08"", ""A12""]",True,feasible_proposals,[],inserted
+81,3,T04,D,replace,D01,D04,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_C_LINK""]",
+82,6,T07,D,replace,D04,D01,False,model_infeasible,"[""SOLUTION_C_LINK""]",
+83,13,T14,A,replace,"[""A11""]","[""A02""]",False,model_infeasible,"[""SOLUTION_C_LINK""]",
+84,14,T15,D,replace,D04,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_R_LINK""]",
+85,2,T03,A,add,"[""A11""]","[""A03"", ""A11""]",True,feasible_proposals,[],inserted
+86,4,T05,S,replace,S01,S04,False,model_infeasible,"[""SOLUTION_CAPACITY""]",
+87,18,T19,D,replace,D04,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_R_LINK""]",
+88,4,T05,A,replace,"[""A08"", ""A09""]","[""A08"", ""A10""]",True,feasible_proposals,[],inserted
+89,4,T05,A,replace,"[""A08"", ""A10""]","[""A03"", ""A10""]",False,model_infeasible,"[""SOLUTION_C_LINK""]",
+90,0,T01,A,add,"[""A11""]","[""A09"", ""A11""]",True,feasible_proposals,[],inserted
+91,4,T05,D,replace,D02,D01,False,model_infeasible,"[""SOLUTION_C_LINK""]",
+92,6,T07,S,replace,S08,S05,True,feasible_proposals,[],inserted
+93,6,T07,D,replace,D04,D03,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_R_LINK""]",
+94,7,T08,A,remove,"[""A01"", ""A02""]","[""A01""]",True,feasible_proposals,[],inserted
+95,17,T18,D,replace,D04,D01,False,model_infeasible,"[""SOLUTION_C_LINK""]",
+96,1,T02,A,remove,"[""A01"", ""A09"", ""A10""]","[""A01"", ""A10""]",True,feasible_proposals,[],inserted
+97,18,T19,A,replace,"[""A05""]","[""A10""]",False,model_infeasible,"[""SOLUTION_C_LINK""]",
+98,17,T18,S,replace,S10,S09,False,model_infeasible,"[""SOLUTION_CAPACITY"", ""SOLUTION_R_LINK""]",
+99,16,T17,S,replace,S04,S09,False,model_infeasible,"[""SOLUTION_CAPACITY""]",
+100,5,T06,A,add,"[""A07""]","[""A03"", ""A07""]",True,feasible_proposals,[],inserted

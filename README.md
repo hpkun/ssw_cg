@@ -6,7 +6,7 @@
 
 1. 安装 Conda，并按 `environment.yml` 准备名为 `ssw` 的 Python 3.11 环境。已有 `ssw` 环境直接使用即可。
 2. 在 Windows 双击 [开始使用.cmd](开始使用.cmd)，或在 PowerShell 中运行 `./run.ps1`。
-3. 菜单按 `1` 快速生成一份实例，按 `2` 生成默认十份实例，按 `3` 复核已有实例，按 `4` 打开最近结果，按 `5` 运行程序自检。
+3. 菜单按 `1` 快速生成一份实例，按 `2` 生成默认十份实例，按 `3` 复核已有实例，按 `4` 打开最近结果，按 `5` 运行程序自检，按 `6` 对指定的已保存实例运行 NSGA-II 环境诊断。
 
 普通使用不需要填写配置或输出路径。需要调整种子、关系度数或抽样范围时，只编辑 [默认配置](configs/default.json)。程序不会在启动时安装依赖，也不会覆盖同名但内容不同的实例。
 
@@ -21,3 +21,7 @@
 ## 基础 MOSA 预实验
 
 已有已验证实例时，在 PowerShell 运行 `conda run --no-capture-output -n ssw python -m ssw_cg.preexperiment --instance outputs/instances/<实例ID> --evaluations 200 --seed 7`（将 `<实例ID>` 换成实际目录名）。仅有一份实例时可省略 `--instance`；多份实例时必须指定。结果单独写入 `outputs/preexperiments/`，包含档案过程快照、输入与源码哈希及独立复核记录。该算法是基础档案式 MOSA，不是原始 AMOSA 复现；用法和统计口径见[第三阶段说明](docs/04_第三阶段说明.md)。
+
+## NSGA-II 环境诊断
+
+单实例可用菜单 `6` 或运行 `conda run --no-capture-output -n ssw python -m ssw_cg.nsga2_experiment --instance outputs/instances/<实例ID> --evaluations 500 --seed 7`。十份实例批次请在 PowerShell 运行 `./run_nsga2_diagnostics.ps1`；脚本使用 `ssw` 环境并在独立目录输出结果。详见[NSGA-II 环境诊断说明](docs/05_NSGA-II环境诊断.md)。

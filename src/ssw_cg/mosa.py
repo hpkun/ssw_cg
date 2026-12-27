@@ -56,6 +56,9 @@ class MOSAResult:
     counts: dict[str, int | dict]
     trace: tuple[dict, ...]
     archive_progress: tuple[dict, ...]
+    proposal_trace: tuple[dict, ...]
+    violation_details: tuple[dict, ...]
+    archive_rejections: tuple[dict, ...]
     verification: dict
     elapsed_seconds: float
     search_elapsed_seconds: float
@@ -66,18 +69,26 @@ class MOSAResult:
 
 def propose_neighbor(case: SyntheticCase, current: ConstructionSolution, rng: Random) -> ConstructionSolution:
     """One generic discrete assignment change; all constraints remain the evaluator's job."""
+    return _propose_neighbor_detail(case, current, rng)[0]
+
+
+def _propose_neighbor_detail(case: SyntheticCase, current: ConstructionSolution,
+                             rng: Random) -> tuple[ConstructionSolution, dict]:
     j = rng.randrange(len(case.targets))
     sensors = list(current.sensor_by_target)
     commands = list(current.command_by_target)
     attacks = [list(group) for group in current.attackers_by_target]
     counts = {kind: sum(node.resource_type == kind for node in case.resources) for kind in "SDA"}
     kind = rng.choice("SDA")
+    action = "none"
     if kind == "S" and counts["S"] > 1:
         alternatives = [s for s in range(counts["S"]) if s != sensors[j]]
         sensors[j] = rng.choice(alternatives)
+        action = "replace"
     elif kind == "D" and counts["D"] > 1:
         alternatives = [d for d in range(counts["D"]) if d != commands[j]]
         commands[j] = rng.choice(alternatives)
+        action = "replace"
     elif kind == "A":
         available = [a for a in range(counts["A"]) if a not in attacks[j]]
         actions = (["add"] if available else []) + (["remove"] if len(attacks[j]) > 1 else [])
@@ -91,7 +102,38 @@ def propose_neighbor(case: SyntheticCase, current: ConstructionSolution, rng: Ra
                 attacks[j].remove(rng.choice(attacks[j]))
             else:
                 attacks[j][rng.randrange(len(attacks[j]))] = rng.choice(available)
-    return ConstructionSolution(tuple(sensors), tuple(commands), tuple(tuple(sorted(group)) for group in attacks))
+    proposal = ConstructionSolution(tuple(sensors), tuple(commands),
+                                    tuple(tuple(sorted(group)) for group in attacks))
+    nodes = {role: [node.resource_id for node in case.resources if node.resource_type == role]
+             for role in "SDA"}
+    if kind == "S":
+        before, after = nodes["S"][current.sensor_by_target[j]], nodes["S"][sensors[j]]
+    elif kind == "D":
+        before, after = nodes["D"][current.command_by_target[j]], nodes["D"][commands[j]]
+    else:
+        before = [nodes["A"][a] for a in current.attackers_by_target[j]]
+        after = [nodes["A"][a] for a in proposal.attackers_by_target[j]]
+    return proposal, {"target_index": j, "target_id": case.targets[j].target_id,
+                      "resource_type": kind, "operation": action,
+                      "before_resource_id": before, "after_resource_id": after}
+
+
+def _violation_detail(case: SyntheticCase, evaluations: int, item: dict) -> dict:
+    nodes = {role: [node.resource_id for node in case.resources if node.resource_type == role]
+             for role in "SDA"}
+    target = item.get("target")
+    def identifier(role: str, index: object) -> str:
+        return nodes[role][index] if type(index) is int and 0 <= index < len(nodes[role]) else ""
+    return {"evaluations": evaluations, "code": item["code"],
+            "target_id": case.targets[target].target_id if type(target) is int and
+            0 <= target < len(case.targets) else "",
+            "sensor_id": identifier("S", item.get("sensor")),
+            "command_id": identifier("D", item.get("command")),
+            "attacker_id": identifier("A", item.get("attacker")),
+            "resource_id": item.get("resource", ""), "load": item.get("load", ""),
+            "capacity": item.get("capacity", ""),
+            "probability": item.get("probability", ""),
+            "threshold": item.get("threshold", ""), "raw_details": item}
 
 
 def verify_archive(case: SyntheticCase, members: tuple[ArchiveMember, ...]) -> dict:
@@ -150,12 +192,16 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
     counts = {"proposals": 0, "structural_invalid": 0, "model_infeasible": 0,
               "same_proposals": 0, "feasible_proposals": 0, "accepted": 0,
               "archive_inserted": 0, "archive_truncations": 0,
+              "archive_outcomes": {},
               "violations": {"candidate_count_by_code": {}, "occurrence_count_by_code": {}},
               "acceptance": {"candidate_count_by_relation": {},
                              "accepted_count_by_relation": {},
                              "rejected_count_by_relation": {}}}
     trace = []
     archive_progress = []
+    proposal_trace = []
+    violation_details = []
+    archive_rejections = []
     temperature = config.initial_temperature
     last_temperature = temperature
 
@@ -195,7 +241,13 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
         for _ in range(config.proposals_per_temperature):
             if evaluations >= config.max_evaluations:
                 break
-            proposal = proposer(case, current, rng)
+            if proposer is propose_neighbor:
+                proposal, operation = _propose_neighbor_detail(case, current, rng)
+            else:
+                proposal = proposer(case, current, rng)
+                operation = {"target_index": "", "target_id": "", "resource_type": "",
+                             "operation": "custom", "before_resource_id": "",
+                             "after_resource_id": ""}
             candidate_eval = evaluate_solution(case, proposal)
             evaluations += 1
             counts["proposals"] += 1
@@ -205,21 +257,36 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
             for violation in candidate_eval.violations:
                 code = violation["code"]
                 codes.add(code)
+                violation_details.append(_violation_detail(case, evaluations, violation))
                 occurrences = violation_counts["occurrence_count_by_code"]
                 occurrences[code] = occurrences.get(code, 0) + 1
             candidates = violation_counts["candidate_count_by_code"]
             for code in sorted(codes):
                 candidates[code] = candidates.get(code, 0) + 1
+            archive_outcome = ""
             if not candidate_eval.structure_valid:
                 counts["structural_invalid"] += 1
+                category = "structural_invalid"
             elif not candidate_eval.feasible:
                 counts["model_infeasible"] += 1
+                category = "model_infeasible"
             elif canonical(proposal) == current:
                 counts["same_proposals"] += 1
+                category = "same_proposals"
             else:
                 counts["feasible_proposals"] += 1
+                category = "feasible_proposals"
                 candidate = canonical(proposal)
-                if archive.insert(ArchiveMember(candidate, candidate_eval)):
+                before_size = len(archive.members)
+                archive_outcome = archive.insert_with_reason(ArchiveMember(candidate, candidate_eval))
+                outcome_counts = counts["archive_outcomes"]
+                outcome_counts[archive_outcome] = outcome_counts.get(archive_outcome, 0) + 1
+                archive_rejections.append({"evaluations": evaluations,
+                                           "solution_sha256": solution_sha256(candidate),
+                                           "outcome": archive_outcome,
+                                           "archive_size_before": before_size,
+                                           "archive_size_after": len(archive.members)})
+                if archive_outcome == "inserted":
                     counts["archive_inserted"] += 1
                 vector, current_vector = candidate_eval.minimization_vector, current_eval.minimization_vector
                 if dominates(vector, current_vector):
@@ -245,6 +312,11 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
                 outcome = ("accepted_count_by_relation" if accept else "rejected_count_by_relation")
                 by_relation = acceptance[outcome]
                 by_relation[relation] = by_relation.get(relation, 0) + 1
+            proposal_trace.append({"evaluations": evaluations, **operation,
+                                   "feasible": candidate_eval.feasible,
+                                   "candidate_category": category,
+                                   "violation_codes": sorted(codes),
+                                   "archive_outcome": archive_outcome})
             if evaluations % config.trace_interval == 0 or evaluations == config.max_evaluations:
                 record_checkpoint(temperature)
         temperature *= config.cooling_factor
@@ -260,5 +332,7 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
               "temperature_limit")
     total_elapsed = verification_end - start
     return MOSAResult(members, evaluations, len(members), search_seed, status, counts,
-                      tuple(trace), tuple(archive_progress), verification, total_elapsed,
+                      tuple(trace), tuple(archive_progress), tuple(proposal_trace),
+                      tuple(violation_details), tuple(archive_rejections),
+                      verification, total_elapsed,
                       search_end - start, verification_end - search_end, total_elapsed, config)

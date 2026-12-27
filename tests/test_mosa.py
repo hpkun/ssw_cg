@@ -7,6 +7,7 @@ from collections import Counter
 from dataclasses import replace
 from math import isfinite
 from pathlib import Path
+from random import Random
 from time import sleep
 
 import pytest
@@ -62,6 +63,20 @@ def test_budget_and_reproducibility(sample):
                 first.total_elapsed_seconds))
     assert first.elapsed_seconds == first.total_elapsed_seconds
     assert first.total_elapsed_seconds >= first.search_elapsed_seconds
+    assert len(first.proposal_trace) == first.counts["proposals"]
+    assert len(first.violation_details) == sum(first.counts["violations"]["occurrence_count_by_code"].values())
+    assert sum(first.counts["archive_outcomes"].values()) == first.counts["feasible_proposals"]
+
+
+def test_default_proposal_detail_preserves_rng_sequence(sample):
+    initial = _initial(sample)
+    for seed in range(10):
+        plain, detailed = Random(seed), Random(seed)
+        expected = mosa.propose_neighbor(sample.case, initial, plain)
+        actual, operation = mosa._propose_neighbor_detail(sample.case, initial, detailed)
+        assert actual == expected and plain.random() == detailed.random()
+        assert operation["target_id"] in {target.target_id for target in sample.case.targets}
+        assert operation["resource_type"] in "SDA"
 
 
 def test_invalid_budget_and_missing_or_bad_initial_solution(sample):
@@ -231,6 +246,30 @@ def test_small_file_backed_preexperiment(tmp_path, sample, config):
     assert (output / "trace.csv").stat().st_size < 10000
     assert (output / "archive.json").exists()
     assert (output / "archive_progress.csv").stat().st_size < 100000
+    for filename in ("proposal_trace.csv", "violation_details.csv", "archive_rejections.csv"):
+        assert (output / filename).is_file() and (output / filename).stat().st_size < 100000
+        assert (output / filename).read_bytes().startswith(b"\xef\xbb\xbf")
+    with (output / "proposal_trace.csv").open(encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file)
+        assert {"evaluations", "target_index", "target_id", "resource_type", "operation",
+                "before_resource_id", "after_resource_id", "feasible", "archive_outcome"} <= set(reader.fieldnames)
+        proposal_rows = list(reader)
+    with (output / "violation_details.csv").open(encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file)
+        assert {"evaluations", "code", "target_id", "sensor_id", "command_id", "attacker_id",
+                "resource_id", "load", "capacity", "probability", "threshold"} <= set(reader.fieldnames)
+        detail_rows = list(reader)
+    with (output / "archive_rejections.csv").open(encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file)
+        assert {"evaluations", "solution_sha256", "outcome", "archive_size_before",
+                "archive_size_after"} <= set(reader.fieldnames)
+        rejection_rows = list(reader)
+    assert len(proposal_rows) == summary["counts"]["proposals"]
+    assert len(detail_rows) == sum(summary["counts"]["violations"]["occurrence_count_by_code"].values())
+    assert len(rejection_rows) == summary["counts"]["feasible_proposals"]
+    assert all(row["target_id"].startswith("T") and row["resource_type"] in "SDA"
+               for row in proposal_rows)
+    assert all(row["code"].startswith("SOLUTION_") for row in detail_rows)
     assert not (output / "failure.json").exists()
     assert [hashlib.sha256(path.read_bytes()).hexdigest() for path in input_paths] == original_hashes
     assert summary["input_integrity"]["unchanged"]
@@ -241,7 +280,7 @@ def test_small_file_backed_preexperiment(tmp_path, sample, config):
     assert all(len(value) == 64 for value in summary["source_files_sha256"].values())
     assert len(summary["source_bundle_sha256"]) == 64
     assert summary["algorithm_version"] == "mosa_baseline_v1"
-    assert summary["implementation_version"] == "baseline_impl_v1.1"
+    assert summary["implementation_version"] == "baseline_impl_v1.2"
     environment = summary["runtime_environment"]
     assert all(environment[key] for key in
                ("python_version", "os_name", "os_version", "architecture"))
@@ -256,7 +295,8 @@ def test_small_file_backed_preexperiment(tmp_path, sample, config):
     second = run_preexperiment(directory, MOSAConfig(max_evaluations=30), 9,
                                tmp_path / "preexperiments")
     assert second != output
-    for filename in ("archive.json", "trace.csv", "archive_progress.csv", "verification.json"):
+    for filename in ("archive.json", "trace.csv", "archive_progress.csv", "verification.json",
+                     "proposal_trace.csv", "violation_details.csv", "archive_rejections.csv"):
         assert (output / filename).read_bytes() == (second / filename).read_bytes()
     second_summary = json.loads((second / "run_summary.json").read_text(encoding="utf-8"))
     for key in ("instance_sha256", "manifest_sha256", "check_sha256", "initial_solution_sha256",

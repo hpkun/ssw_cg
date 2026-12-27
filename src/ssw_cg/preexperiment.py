@@ -18,7 +18,7 @@ from .pareto import solution_sha256
 
 SOURCE_FILES = ("config.py", "evaluation.py", "export.py", "models.py", "mosa.py",
                 "pareto.py", "preexperiment.py")
-IMPLEMENTATION_VERSION = "baseline_impl_v1.1"
+IMPLEMENTATION_VERSION = "baseline_impl_v1.2"
 
 
 def _write_json(path: Path, value: object) -> None:
@@ -45,9 +45,9 @@ def _input_hashes(paths: dict[str, Path]) -> dict[str, str]:
     return {name: _sha(path.read_bytes()) for name, path in paths.items()}
 
 
-def _write_csv(path: Path, rows: tuple[dict, ...]) -> None:
+def _write_csv(path: Path, rows: tuple[dict, ...], fieldnames: tuple[str, ...] | None = None) -> None:
     with path.open("w", encoding="utf-8-sig", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(file, fieldnames=fieldnames or list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
 
@@ -116,6 +116,27 @@ def run_preexperiment(instance_dir: Path, config: MOSAConfig, search_seed: int,
                                              for member in result.archive])
         _write_csv(out / "trace.csv", result.trace)
         _write_csv(out / "archive_progress.csv", result.archive_progress)
+        proposal_fields = ("evaluations", "target_index", "target_id", "resource_type",
+                           "operation", "before_resource_id", "after_resource_id", "feasible",
+                           "candidate_category", "violation_codes", "archive_outcome")
+        proposal_rows = tuple({**row,
+                               "before_resource_id": json.dumps(row["before_resource_id"], ensure_ascii=False)
+                               if isinstance(row["before_resource_id"], list) else row["before_resource_id"],
+                               "after_resource_id": json.dumps(row["after_resource_id"], ensure_ascii=False)
+                               if isinstance(row["after_resource_id"], list) else row["after_resource_id"],
+                               "violation_codes": json.dumps(row["violation_codes"], ensure_ascii=False)}
+                              for row in result.proposal_trace)
+        _write_csv(out / "proposal_trace.csv", proposal_rows, proposal_fields)
+        violation_fields = ("evaluations", "code", "target_id", "sensor_id", "command_id",
+                            "attacker_id", "resource_id", "load", "capacity", "probability",
+                            "threshold", "raw_details")
+        violation_rows = tuple({**row, "raw_details": json.dumps(row["raw_details"],
+                                                              ensure_ascii=False, sort_keys=True)}
+                               for row in result.violation_details)
+        _write_csv(out / "violation_details.csv", violation_rows, violation_fields)
+        rejection_fields = ("evaluations", "solution_sha256", "outcome",
+                            "archive_size_before", "archive_size_after")
+        _write_csv(out / "archive_rejections.csv", result.archive_rejections, rejection_fields)
         _write_json(out / "verification.json", result.verification)
         if result.status == "verification_failed":
             phase = "archive_verification"

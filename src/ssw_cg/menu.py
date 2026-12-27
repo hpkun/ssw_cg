@@ -7,6 +7,8 @@ import sys
 
 from .config import ROOT, load_config
 from .export import OUTPUT_ROOT, generate_batch, validate_existing
+from .nsga2 import NSGA2Config
+from .nsga2_experiment import run_saved_instance
 
 
 def _open_latest() -> None:
@@ -37,9 +39,10 @@ def main_menu() -> int:
         print("3. 校验现有实例")
         print("4. 打开最近一次结果位置")
         print("5. 运行程序自检")
+        print("6. 对一份已保存实例运行 NSGA-II 环境诊断")
         print("0. 退出")
         try:
-            choice = input("请选择 [0-5]：").strip()
+            choice = input("请选择 [0-6]：").strip()
         except EOFError:
             return 0
         if choice == "0":
@@ -62,8 +65,15 @@ def main_menu() -> int:
                 result = subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=ROOT, check=False)
                 print("程序自检通过。" if result.returncode == 0 else
                       f"程序自检失败，退出码 {result.returncode}。")
+            elif choice == "6":
+                seed = int(input("请输入已保存实例的环境种子（1001—1010）：").strip())
+                matches = sorted((OUTPUT_ROOT / "instances").glob(f"base_seed_{seed:04d}_*/instance.json"))
+                if len(matches) != 1:
+                    raise ValueError("该环境种子的已保存实例不存在或不唯一")
+                location = run_saved_instance(matches[0].parent, NSGA2Config(), 7)
+                print(f"诊断完成：{location}")
             else:
-                print("请输入 0—5。")
+                print("请输入 0—6。")
         except Exception as error:
             print(f"操作失败：{error}")
 

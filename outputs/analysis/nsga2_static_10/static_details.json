@@ -1,0 +1,4282 @@
+[
+  {
+    "instance_id": "base_seed_1001_81c77139",
+    "input_sha256": {
+      "instance.json": "b0a75d2ff19825d2a63fbe24e6ebdc2a6d3cf07d356c437a36b432a2cd6655c4",
+      "check.json": "3d4ab1cddc0ca3cf437d5274abdbce0ab084d8f97fa037493d47e7de9e4e189d",
+      "manifest.json": "8f2d036689e635c1f90174bff345804c5bdd42c2b803dddcad127219d8c82316"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          9,
+          4,
+          3,
+          4
+        ],
+        "C_per_command": [
+          4,
+          5,
+          7,
+          8
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 6,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 10,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 2,
+            "certificate_load": 1
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 4,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 9,
+            "certificate_load": 7
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 2,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 7,
+            "certificate_load": 7
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 10,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 6,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 10,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 7,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 6,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 7,
+            "certificate_load": 2
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 54,
+        "D": 22,
+        "A": 77
+      },
+      "d_total_capacity": 22,
+      "d_capacity_margin": 2,
+      "d_saturated_in_certificate": 3,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 0
+        }
+      ],
+      "single_d_replacements_total": 0,
+      "feasible_two_target_d_swaps": 2,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.5907453874287621,
+          "threshold": 0.5233010383189385,
+          "margin": 0.06744434910982366
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.6592164850502346,
+          "threshold": 0.4195018193233418,
+          "margin": 0.23971466572689276
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.6064765948494976,
+          "threshold": 0.4657848745621328,
+          "margin": 0.14069172028736476
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.6149543000068327,
+          "threshold": 0.5084937422558229,
+          "margin": 0.10646055775100982
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.5762745505943954,
+          "threshold": 0.4778621383042868,
+          "margin": 0.09841241229010855
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.5997307945024897,
+          "threshold": 0.5720478190204785,
+          "margin": 0.027682975482011152
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.659460916027402,
+          "threshold": 0.44717516679541536,
+          "margin": 0.21228574923198662
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.6285919658571197,
+          "threshold": 0.5218179344879423,
+          "margin": 0.1067740313691774
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.6261816253917538,
+          "threshold": 0.4172972995498487,
+          "margin": 0.20888432584190514
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.5760082202840429,
+          "threshold": 0.550299301076812,
+          "margin": 0.02570891920723084
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.6760714368055535,
+          "threshold": 0.45970889834412343,
+          "margin": 0.21636253846143005
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.5956740159516072,
+          "threshold": 0.41892549519846667,
+          "margin": 0.17674852075314051
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.58911280560818,
+          "threshold": 0.4857486076637477,
+          "margin": 0.1033641979444323
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.7023196287603153,
+          "threshold": 0.553320779352867,
+          "margin": 0.14899884940744823
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.6484438581735212,
+          "threshold": 0.5387453814922477,
+          "margin": 0.10969847668127353
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.5819090051386483,
+          "threshold": 0.45367625865761935,
+          "margin": 0.12823274648102895
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.6089561354265974,
+          "threshold": 0.562050744268881,
+          "margin": 0.046905391157716414
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.6491924134313954,
+          "threshold": 0.47662728588669867,
+          "margin": 0.17256512754469677
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.5744549620714176,
+          "threshold": 0.5098270477945216,
+          "margin": 0.06462791427689596
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.6115435844665597,
+          "threshold": 0.554073689857242,
+          "margin": 0.05746989460931762
+        }
+      ]
+    }
+  },
+  {
+    "instance_id": "base_seed_1002_81c77139",
+    "input_sha256": {
+      "instance.json": "751baf25f1030b7d00d73041f4e2b5e70e32289833089bdfd6b38a5b99056ef0",
+      "check.json": "05ca81e78e427fd402567ecad18606866fd042a5fc1cea646ff17c3899ea2429",
+      "manifest.json": "47127b094c389d0c155951aebe75b8b35d1bb85d22df94e4049e1db0c7c88dc5"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          5,
+          6,
+          4,
+          5
+        ],
+        "C_per_command": [
+          6,
+          7,
+          5,
+          6
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 9,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 3,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 2,
+            "certificate_load": 1
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 7,
+            "certificate_load": 6
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 9,
+            "certificate_load": 7
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 8,
+            "certificate_load": 5
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 2,
+            "certificate_load": 2
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 10,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 8,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 9,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 6,
+            "certificate_load": 1
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 60,
+        "D": 26,
+        "A": 76
+      },
+      "d_total_capacity": 26,
+      "d_capacity_margin": 6,
+      "d_saturated_in_certificate": 1,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 1
+        }
+      ],
+      "single_d_replacements_total": 4,
+      "feasible_two_target_d_swaps": 0,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.642084882268001,
+          "threshold": 0.4721096175926265,
+          "margin": 0.1699752646753745
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.6119295481704943,
+          "threshold": 0.5842128002343986,
+          "margin": 0.027716747936095687
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.6275119147667632,
+          "threshold": 0.5756398801612581,
+          "margin": 0.051872034605505046
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.6486917355942978,
+          "threshold": 0.4608928494772381,
+          "margin": 0.18779888611705975
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.6209608847862567,
+          "threshold": 0.48476834590605505,
+          "margin": 0.1361925388802016
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.6190648031166227,
+          "threshold": 0.44570731755990695,
+          "margin": 0.17335748555671576
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.6623151381388094,
+          "threshold": 0.4027310510616037,
+          "margin": 0.2595840870772057
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.6172017122283658,
+          "threshold": 0.5153046057656525,
+          "margin": 0.10189710646271333
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.611181984474402,
+          "threshold": 0.41197954649249185,
+          "margin": 0.19920243798191012
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.6655006011797897,
+          "threshold": 0.4831169425327864,
+          "margin": 0.1823836586470033
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.590625760201979,
+          "threshold": 0.5800912430795856,
+          "margin": 0.010534517122393394
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.6739753884477526,
+          "threshold": 0.5110964704301003,
+          "margin": 0.1628789180176523
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.6273655464661901,
+          "threshold": 0.46197460900347326,
+          "margin": 0.16539093746271688
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.6438275517846188,
+          "threshold": 0.5931947182210582,
+          "margin": 0.05063283356356063
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.6423460238652483,
+          "threshold": 0.5190134200780676,
+          "margin": 0.1233326037871807
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.5751893054791241,
+          "threshold": 0.45738316200354234,
+          "margin": 0.11780614347558171
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.6625991150173625,
+          "threshold": 0.49457025621981915,
+          "margin": 0.1680288587975433
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.6195206426908965,
+          "threshold": 0.5327002760858411,
+          "margin": 0.08682036660505532
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.5913211187174116,
+          "threshold": 0.40057359066316206,
+          "margin": 0.1907475280542495
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.6145587794934898,
+          "threshold": 0.43803468772359694,
+          "margin": 0.17652409176989287
+        }
+      ]
+    }
+  },
+  {
+    "instance_id": "base_seed_1003_81c77139",
+    "input_sha256": {
+      "instance.json": "5e879c03281f323f5fe182a7b77e50908cfd7a762459ce5272fde865c3ed8a05",
+      "check.json": "17d97e4005d7153d845ffdde57d33b86bb585224762f62ca0016e0a7e50b8b81",
+      "manifest.json": "4a622623f798a8e542bec40232342d22d1e9c76de68791d8227b4e6b3086671c"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          6,
+          4,
+          5,
+          5
+        ],
+        "C_per_command": [
+          6,
+          7,
+          8,
+          3
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 9,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 8,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 8,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 8,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 10,
+            "certificate_load": 3
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 9,
+            "certificate_load": 9
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 4,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 5,
+            "certificate_load": 5
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 2,
+            "certificate_load": 2
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 6,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 8,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 5,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 7,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 10,
+            "certificate_load": 2
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 66,
+        "D": 20,
+        "A": 69
+      },
+      "d_total_capacity": 20,
+      "d_capacity_margin": 0,
+      "d_saturated_in_certificate": 4,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 0
+        }
+      ],
+      "single_d_replacements_total": 0,
+      "feasible_two_target_d_swaps": 4,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.5650926704518332,
+          "threshold": 0.4815176681043807,
+          "margin": 0.08357500234745252
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.6051106600748407,
+          "threshold": 0.4117348234859003,
+          "margin": 0.19337583658894042
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.6072922820536987,
+          "threshold": 0.5888867622818146,
+          "margin": 0.018405519771884093
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.5322860261623096,
+          "threshold": 0.41413254196162735,
+          "margin": 0.11815348420068222
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.5804070721733025,
+          "threshold": 0.4262705591870043,
+          "margin": 0.15413651298629816
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.661122472174612,
+          "threshold": 0.535293505865219,
+          "margin": 0.125828966309393
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.5733667949182784,
+          "threshold": 0.40365331105794827,
+          "margin": 0.16971348386033008
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.6275893823476991,
+          "threshold": 0.4360207611666856,
+          "margin": 0.19156862118101353
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.6340350446054515,
+          "threshold": 0.4095371100237579,
+          "margin": 0.22449793458169354
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.6536442254577056,
+          "threshold": 0.5602437743016736,
+          "margin": 0.09340045115603202
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.5795075252964449,
+          "threshold": 0.4152539851178775,
+          "margin": 0.16425354017856741
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.5732777069428915,
+          "threshold": 0.44135444304693844,
+          "margin": 0.13192326389595305
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.648717298243795,
+          "threshold": 0.513209650218582,
+          "margin": 0.13550764802521298
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.6726068506252504,
+          "threshold": 0.5429245561397884,
+          "margin": 0.12968229448546198
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.6155434190927336,
+          "threshold": 0.5781740256018308,
+          "margin": 0.037369393490902736
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.6323228201501885,
+          "threshold": 0.5631381132061677,
+          "margin": 0.06918470694402079
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.6548817173543461,
+          "threshold": 0.47495114296513075,
+          "margin": 0.17993057438921534
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.6923863134439106,
+          "threshold": 0.5890761470918562,
+          "margin": 0.10331016635205437
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.6629051116833339,
+          "threshold": 0.4550173382698341,
+          "margin": 0.2078877734134998
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.6605952659566703,
+          "threshold": 0.4557465331797075,
+          "margin": 0.2048487327769628
+        }
+      ]
+    }
+  },
+  {
+    "instance_id": "base_seed_1004_81c77139",
+    "input_sha256": {
+      "instance.json": "ceb40659e15d4dab3a77425ea4511b50ed9eb8915e2760cf051ab74354303044",
+      "check.json": "8917f04a86e6d6fd9575e829a5ba8c410134720578a361453d992e512d022407",
+      "manifest.json": "5372eb71d4a30eadd62b2b0b3b11735c32bee10e302d712feefc20340094e310"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          2,
+          8,
+          4,
+          6
+        ],
+        "C_per_command": [
+          5,
+          5,
+          7,
+          7
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 6,
+            "certificate_load": 2
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 9,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 8,
+            "certificate_load": 6
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 5,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 9,
+            "certificate_load": 6
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 6,
+            "certificate_load": 2
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 62,
+        "D": 31,
+        "A": 61
+      },
+      "d_total_capacity": 31,
+      "d_capacity_margin": 11,
+      "d_saturated_in_certificate": 0,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 0
+        }
+      ],
+      "single_d_replacements_total": 7,
+      "feasible_two_target_d_swaps": 4,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.5972774858753238,
+          "threshold": 0.41975750476870655,
+          "margin": 0.17751998110661726
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.665221310948081,
+          "threshold": 0.49057905858384077,
+          "margin": 0.17464225236424025
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.5989411638224306,
+          "threshold": 0.48890337246106536,
+          "margin": 0.11003779136136521
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.6517655455515798,
+          "threshold": 0.43130525290476074,
+          "margin": 0.2204602926468191
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.638268370317541,
+          "threshold": 0.5085447199134754,
+          "margin": 0.12972365040406564
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.5971821204446052,
+          "threshold": 0.4768146041855391,
+          "margin": 0.12036751625906605
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.5871004395561105,
+          "threshold": 0.5547384532058227,
+          "margin": 0.03236198635028775
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.596815045054552,
+          "threshold": 0.4014536182349298,
+          "margin": 0.19536142681962215
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.5944372995772752,
+          "threshold": 0.435363715413737,
+          "margin": 0.15907358416353823
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.6369575529846695,
+          "threshold": 0.4154859760951467,
+          "margin": 0.2214715768895228
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.5999248088379361,
+          "threshold": 0.5974774683313818,
+          "margin": 0.002447340506554263
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.6159663883591366,
+          "threshold": 0.4297296535873776,
+          "margin": 0.18623673477175906
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.6295242505257738,
+          "threshold": 0.5338130173388435,
+          "margin": 0.09571123318693031
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.6120069917431711,
+          "threshold": 0.43133823747405964,
+          "margin": 0.18066875426911144
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.6952414579772428,
+          "threshold": 0.4317786535943506,
+          "margin": 0.2634628043828922
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.5999169241727383,
+          "threshold": 0.4590669735115691,
+          "margin": 0.14084995066116923
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.5630302730979929,
+          "threshold": 0.5065837463977856,
+          "margin": 0.05644652670020733
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.6678928870708409,
+          "threshold": 0.5324540707345382,
+          "margin": 0.13543881633630273
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.5595459471779536,
+          "threshold": 0.4787643611450767,
+          "margin": 0.08078158603287688
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.6244034812793735,
+          "threshold": 0.5697718260021292,
+          "margin": 0.05463165527724434
+        }
+      ]
+    }
+  },
+  {
+    "instance_id": "base_seed_1005_81c77139",
+    "input_sha256": {
+      "instance.json": "e75192ed82e6b9add9735999755c36d3f64302829c1171072115d61be98b4f02",
+      "check.json": "920e595199ae4bd74c6a8e03cfaf1bb26c788eb2eba20f5a43a81fe1e0ab3374",
+      "manifest.json": "86317521699eeb7e763d884015a77f2dbbff9d2617557c9a1eb2cffb7b873696"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          5,
+          4,
+          4,
+          7
+        ],
+        "C_per_command": [
+          7,
+          5,
+          8,
+          4
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 6,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 8,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 8,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 10,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 2,
+            "certificate_load": 1
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 9,
+            "certificate_load": 6
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 2,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 8,
+            "certificate_load": 6
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 6,
+            "certificate_load": 6
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 6,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 9,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 3,
+            "certificate_load": 1
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 56,
+        "D": 25,
+        "A": 63
+      },
+      "d_total_capacity": 25,
+      "d_capacity_margin": 5,
+      "d_saturated_in_certificate": 2,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 0
+        }
+      ],
+      "single_d_replacements_total": 4,
+      "feasible_two_target_d_swaps": 2,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.571556216730012,
+          "threshold": 0.45474753846699517,
+          "margin": 0.11680867826301683
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.6298645027257076,
+          "threshold": 0.5118093377161019,
+          "margin": 0.11805516500960567
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.6522624537737897,
+          "threshold": 0.47665853996140395,
+          "margin": 0.17560391381238571
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.6402243823540019,
+          "threshold": 0.41062078387463363,
+          "margin": 0.2296035984793683
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.5900423863426364,
+          "threshold": 0.5566242603116353,
+          "margin": 0.03341812603100114
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.6147619910918846,
+          "threshold": 0.4972771950997343,
+          "margin": 0.11748479599215028
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.6018981645999321,
+          "threshold": 0.5607547822899597,
+          "margin": 0.04114338230997239
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.6083539340169151,
+          "threshold": 0.40720864178587696,
+          "margin": 0.2011452922310381
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.5895232918202405,
+          "threshold": 0.45246006411877804,
+          "margin": 0.1370632277014625
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.5280409197742555,
+          "threshold": 0.5199818818203581,
+          "margin": 0.008059037953897397
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.5927089251165918,
+          "threshold": 0.41766850285219403,
+          "margin": 0.17504042226439775
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.6530712468919108,
+          "threshold": 0.40547715735924167,
+          "margin": 0.2475940895326691
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.6083665747748153,
+          "threshold": 0.44717761286964874,
+          "margin": 0.16118896190516652
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.665400319626404,
+          "threshold": 0.49627778715922993,
+          "margin": 0.16912253246717407
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.6375542967263206,
+          "threshold": 0.4150791398960131,
+          "margin": 0.2224751568303075
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.5777975359570667,
+          "threshold": 0.42057581027140656,
+          "margin": 0.15722172568566017
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.5636821939505475,
+          "threshold": 0.47397122943152187,
+          "margin": 0.08971096451902566
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.640523977708953,
+          "threshold": 0.5636950689946452,
+          "margin": 0.07682890871430781
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.6395523512516393,
+          "threshold": 0.4745540458899796,
+          "margin": 0.16499830536165971
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.5557193644993342,
+          "threshold": 0.44019858106110776,
+          "margin": 0.11552078343822647
+        }
+      ]
+    }
+  },
+  {
+    "instance_id": "base_seed_1006_81c77139",
+    "input_sha256": {
+      "instance.json": "662b51a81d5180b281c9b57ee0302a104741451fd94ecdc3f81923e1c6330340",
+      "check.json": "cefca3d0f1b23d09669e7eae2d56cb8b03197bafe9362bf97ec95b82e069593b",
+      "manifest.json": "c185c716e68a0fbc6e5a88e326066397cb68180d076817fb59ea30809ee2de35"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          3,
+          5,
+          7,
+          5
+        ],
+        "C_per_command": [
+          5,
+          7,
+          5,
+          7
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 9,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 6,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 8,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 6,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 5,
+            "certificate_load": 1
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 3,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 10,
+            "certificate_load": 9
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 7,
+            "certificate_load": 6
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 2,
+            "certificate_load": 2
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 6,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 5,
+            "certificate_load": 0
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 7,
+            "certificate_load": 3
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 66,
+        "D": 22,
+        "A": 54
+      },
+      "d_total_capacity": 22,
+      "d_capacity_margin": 2,
+      "d_saturated_in_certificate": 2,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 1
+        }
+      ],
+      "single_d_replacements_total": 5,
+      "feasible_two_target_d_swaps": 5,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.6661524707307187,
+          "threshold": 0.41852836293199247,
+          "margin": 0.24762410779872623
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.6468740956135745,
+          "threshold": 0.5498308037458893,
+          "margin": 0.09704329186768512
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.6638723020612076,
+          "threshold": 0.4924315178941375,
+          "margin": 0.1714407841670701
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.6118462262061524,
+          "threshold": 0.5412401499314877,
+          "margin": 0.07060607627466464
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.6171879733025926,
+          "threshold": 0.5960338196209408,
+          "margin": 0.021154153681651744
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.6668431674871308,
+          "threshold": 0.41729816125069,
+          "margin": 0.24954500623644077
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.6927123808760381,
+          "threshold": 0.44048602928919617,
+          "margin": 0.252226351586842
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.6447348494203139,
+          "threshold": 0.4575464880891717,
+          "margin": 0.1871883613311422
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.6400449134325814,
+          "threshold": 0.5981488681672424,
+          "margin": 0.041896045265338966
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.6084395228626582,
+          "threshold": 0.5235445289046575,
+          "margin": 0.08489499395800071
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.6645340519034161,
+          "threshold": 0.496288959699582,
+          "margin": 0.1682450922038341
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.6394993173391212,
+          "threshold": 0.5053671229501239,
+          "margin": 0.13413219438899737
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.6106327316914472,
+          "threshold": 0.4942462717435032,
+          "margin": 0.11638645994794394
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.6213626417604842,
+          "threshold": 0.44012976542733817,
+          "margin": 0.181232876333146
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.6276589363165247,
+          "threshold": 0.5533203870288889,
+          "margin": 0.07433854928763584
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.6012803134786409,
+          "threshold": 0.40836546387911665,
+          "margin": 0.1929148495995242
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.6901275968063467,
+          "threshold": 0.5505211809344898,
+          "margin": 0.13960641587185696
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.6000937210943627,
+          "threshold": 0.5577066162095048,
+          "margin": 0.04238710488485786
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.5591903266688312,
+          "threshold": 0.5102722881773539,
+          "margin": 0.048918038491477245
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.6004901278711886,
+          "threshold": 0.4645539775972034,
+          "margin": 0.1359361502739852
+        }
+      ]
+    }
+  },
+  {
+    "instance_id": "base_seed_1007_81c77139",
+    "input_sha256": {
+      "instance.json": "7881bb24e0595af1803c539201a5512228d8f47468a9af5f2d00c9b1630a86d2",
+      "check.json": "55fd96811a7f7ed3857519176685c00729a09409ebf2f97d9120bd6603dd34ce",
+      "manifest.json": "037bef9b0cb5dfd0b50dbfbc1571a08a8dc83b4aac67ed5ad290a1b535cf26f7"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          3,
+          6,
+          6,
+          5
+        ],
+        "C_per_command": [
+          7,
+          5,
+          7,
+          5
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 2,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 10,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 10,
+            "certificate_load": 1
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 4,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 7,
+            "certificate_load": 7
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 2,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 9,
+            "certificate_load": 8
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 9,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 8,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 9,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 7,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 10,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 9,
+            "certificate_load": 1
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 60,
+        "D": 22,
+        "A": 93
+      },
+      "d_total_capacity": 22,
+      "d_capacity_margin": 2,
+      "d_saturated_in_certificate": 2,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 0
+        }
+      ],
+      "single_d_replacements_total": 1,
+      "feasible_two_target_d_swaps": 0,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.5984999082494856,
+          "threshold": 0.4620704781197089,
+          "margin": 0.1364294301297767
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.5838032895947273,
+          "threshold": 0.5386389410684281,
+          "margin": 0.045164348526299136
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.6575164546919033,
+          "threshold": 0.5278089000422459,
+          "margin": 0.12970755464965744
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.6580062261930875,
+          "threshold": 0.5903354508251492,
+          "margin": 0.06767077536793831
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.527873312901987,
+          "threshold": 0.5123562517890629,
+          "margin": 0.015517061112924169
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.6401035437999157,
+          "threshold": 0.5123909557972942,
+          "margin": 0.12771258800262153
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.6788591209138712,
+          "threshold": 0.48262468788339663,
+          "margin": 0.1962344330304746
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.6871172620402238,
+          "threshold": 0.46283075431652826,
+          "margin": 0.22428650772369557
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.7037795004578224,
+          "threshold": 0.41623508355992184,
+          "margin": 0.2875444168979006
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.6138879949008477,
+          "threshold": 0.4759133010864008,
+          "margin": 0.13797469381444688
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.6176193302609839,
+          "threshold": 0.4417546707777143,
+          "margin": 0.17586465948326963
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.5998901534152191,
+          "threshold": 0.5666454738515497,
+          "margin": 0.03324467956366939
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.5808625598734948,
+          "threshold": 0.5509503079045794,
+          "margin": 0.029912251968915338
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.5509669661561263,
+          "threshold": 0.4718170921335375,
+          "margin": 0.07914987402258877
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.6097328581111021,
+          "threshold": 0.5063744866046666,
+          "margin": 0.10335837150643556
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.600505024358346,
+          "threshold": 0.5280772954324775,
+          "margin": 0.07242772892586846
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.6396644382767406,
+          "threshold": 0.47908165192090024,
+          "margin": 0.16058278635584033
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.586634509057765,
+          "threshold": 0.45632148525668786,
+          "margin": 0.13031302380107718
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.6611830208648328,
+          "threshold": 0.4912645032458745,
+          "margin": 0.16991851761895832
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.6251359896493398,
+          "threshold": 0.5895508992119827,
+          "margin": 0.035585090437357136
+        }
+      ]
+    }
+  },
+  {
+    "instance_id": "base_seed_1008_81c77139",
+    "input_sha256": {
+      "instance.json": "1db9f1e585fa90daf55b39b6aec06e55a8b92ac9d37bd0e2ef29a87185685001",
+      "check.json": "fccc2850b0bc6b7197e6f4e507d91c0ffc767e0b621e697e732ec5865ed61525",
+      "manifest.json": "ab245c8cf3eaef3e5b1ed5756f3e72d4d4fb0036b35dd7fd39b58caa4d4303cc"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          4,
+          4,
+          9,
+          3
+        ],
+        "C_per_command": [
+          7,
+          5,
+          9,
+          3
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 9,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 5,
+            "certificate_load": 2
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 9,
+            "certificate_load": 6
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 7,
+            "certificate_load": 5
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 5,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 10,
+            "certificate_load": 5
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 10,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 8,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 8,
+            "certificate_load": 2
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 62,
+        "D": 31,
+        "A": 70
+      },
+      "d_total_capacity": 31,
+      "d_capacity_margin": 11,
+      "d_saturated_in_certificate": 0,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 0
+        }
+      ],
+      "single_d_replacements_total": 9,
+      "feasible_two_target_d_swaps": 4,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.6540326071236003,
+          "threshold": 0.4599815570889601,
+          "margin": 0.19405105003464024
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.6417607175815645,
+          "threshold": 0.4771371874338731,
+          "margin": 0.16462353014769138
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.7181073412021489,
+          "threshold": 0.4121820355885498,
+          "margin": 0.3059253056135991
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.6650814799230752,
+          "threshold": 0.4012209258586509,
+          "margin": 0.2638605540644243
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.5703694299646906,
+          "threshold": 0.4696224531808093,
+          "margin": 0.10074697678388134
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.5956291506789333,
+          "threshold": 0.5343788798925313,
+          "margin": 0.061250270786401995
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.6571779686269709,
+          "threshold": 0.48384029066372125,
+          "margin": 0.17333767796324961
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.6070839652275356,
+          "threshold": 0.45698768914956805,
+          "margin": 0.15009627607796755
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.6032505230161632,
+          "threshold": 0.5142088003181535,
+          "margin": 0.0890417226980097
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.6708676780595134,
+          "threshold": 0.5945191961293055,
+          "margin": 0.07634848193020793
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.6170077714980513,
+          "threshold": 0.4311524007609911,
+          "margin": 0.1858553707370602
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.6241415783794704,
+          "threshold": 0.4089887464036719,
+          "margin": 0.2151528319757985
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.6278619313637938,
+          "threshold": 0.4857027583039877,
+          "margin": 0.14215917305980608
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.6819192018979731,
+          "threshold": 0.4088062003314795,
+          "margin": 0.27311300156649354
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.6110550952451022,
+          "threshold": 0.44539081571576844,
+          "margin": 0.1656642795293337
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.5921899428093785,
+          "threshold": 0.5355648451027509,
+          "margin": 0.0566250977066276
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.6592457180980164,
+          "threshold": 0.48224095114614224,
+          "margin": 0.17700476695187412
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.5695322577497219,
+          "threshold": 0.5210192653875104,
+          "margin": 0.048512992362211516
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.59771856773683,
+          "threshold": 0.48507276202682736,
+          "margin": 0.1126458057100026
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.6338252369516509,
+          "threshold": 0.40094360201816415,
+          "margin": 0.2328816349334868
+        }
+      ]
+    }
+  },
+  {
+    "instance_id": "base_seed_1009_81c77139",
+    "input_sha256": {
+      "instance.json": "a3600e99338f3493f21dc760afb4b584bd2128b5e4904fde439db8d965a83603",
+      "check.json": "48c8f4c9764cc43eef1160f9ae263decc48843df5d9a4e61472098bcba236e7c",
+      "manifest.json": "c42cd57af10f701796bae5befccede4d5251b9244b02ba5fadec08c2c921a5ac"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          3,
+          9,
+          2,
+          6
+        ],
+        "C_per_command": [
+          5,
+          7,
+          6,
+          6
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 8,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 9,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 10,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 3,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 10,
+            "certificate_load": 3
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 5,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 10,
+            "certificate_load": 6
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 10,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 8,
+            "certificate_load": 6
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 3,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 3,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 3,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 2,
+            "certificate_load": 1
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 75,
+        "D": 33,
+        "A": 50
+      },
+      "d_total_capacity": 33,
+      "d_capacity_margin": 13,
+      "d_saturated_in_certificate": 0,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 0
+        }
+      ],
+      "single_d_replacements_total": 6,
+      "feasible_two_target_d_swaps": 1,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.6099143218653762,
+          "threshold": 0.45612548844449663,
+          "margin": 0.15378883342087957
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.6256876642930397,
+          "threshold": 0.4829143321712719,
+          "margin": 0.1427733321217678
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.7164322621235385,
+          "threshold": 0.5198634656934188,
+          "margin": 0.1965687964301197
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.658974899804324,
+          "threshold": 0.5001437793560418,
+          "margin": 0.15883112044828218
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.5869394210397173,
+          "threshold": 0.5386547072361219,
+          "margin": 0.04828471380359545
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.6435015353930038,
+          "threshold": 0.4410375289526734,
+          "margin": 0.2024640064403304
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.6596377378896353,
+          "threshold": 0.4090084096733122,
+          "margin": 0.2506293282163231
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.5460728228682403,
+          "threshold": 0.4600514678558624,
+          "margin": 0.08602135501237795
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.6378331704332821,
+          "threshold": 0.5832257047575445,
+          "margin": 0.0546074656757376
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.6752083559740998,
+          "threshold": 0.4896752858042792,
+          "margin": 0.18553307016982057
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.5873472407597209,
+          "threshold": 0.4276510015768179,
+          "margin": 0.159696239182903
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.5852949847879056,
+          "threshold": 0.417511593854501,
+          "margin": 0.16778339093340466
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.6027343976871012,
+          "threshold": 0.5006013279242381,
+          "margin": 0.10213306976286318
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.6150020488714573,
+          "threshold": 0.5699220715321255,
+          "margin": 0.04507997733933178
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.5794526713737194,
+          "threshold": 0.4467809704470471,
+          "margin": 0.13267170092667224
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.5692260419142048,
+          "threshold": 0.5491415171388973,
+          "margin": 0.020084524775307533
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.647985829977819,
+          "threshold": 0.5137084185314283,
+          "margin": 0.1342774114463906
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.609127318714835,
+          "threshold": 0.5504906674959655,
+          "margin": 0.05863665121886952
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.6298153525676813,
+          "threshold": 0.5857507459090896,
+          "margin": 0.04406460665859169
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.6359696526024995,
+          "threshold": 0.5497924735762932,
+          "margin": 0.08617717902620625
+        }
+      ]
+    }
+  },
+  {
+    "instance_id": "base_seed_1010_81c77139",
+    "input_sha256": {
+      "instance.json": "e7b6fecf9926ad8934088c9b20920cacf671dd3ca8fbbdbc15427dd0219d192b",
+      "check.json": "c61e804013a869f9ebda88415c2366df44c5733fd9357275518ddc009e3bf312",
+      "manifest.json": "f819cbd44085dba44cc52fcfcdc512a9d68575ff1e67798ca23800ea564948e7"
+    },
+    "saved_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "rechecked_layers": {
+      "L1": true,
+      "L2": true,
+      "L3": true
+    },
+    "diagnostic": {
+      "counts": {
+        "S": 10,
+        "D": 4,
+        "A": 12,
+        "T": 20
+      },
+      "matrix_dimensions": {
+        "R": [
+          10,
+          4
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
+      "relation_degrees": {
+        "R_per_sensor": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "R_per_command": [
+          7,
+          6,
+          4,
+          3
+        ],
+        "C_per_command": [
+          9,
+          5,
+          3,
+          7
+        ],
+        "C_per_attacker": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "resources": {
+        "S": [
+          {
+            "resource_id": "S01",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S02",
+            "capacity": 7,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "S03",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S04",
+            "capacity": 4,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S05",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S06",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S07",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S08",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "S09",
+            "capacity": 10,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "S10",
+            "capacity": 6,
+            "certificate_load": 2
+          }
+        ],
+        "D": [
+          {
+            "resource_id": "D01",
+            "capacity": 10,
+            "certificate_load": 7
+          },
+          {
+            "resource_id": "D02",
+            "capacity": 9,
+            "certificate_load": 5
+          },
+          {
+            "resource_id": "D03",
+            "capacity": 9,
+            "certificate_load": 4
+          },
+          {
+            "resource_id": "D04",
+            "capacity": 7,
+            "certificate_load": 4
+          }
+        ],
+        "A": [
+          {
+            "resource_id": "A01",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A02",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A03",
+            "capacity": 6,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A04",
+            "capacity": 3,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A05",
+            "capacity": 4,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A06",
+            "capacity": 9,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A07",
+            "capacity": 5,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A08",
+            "capacity": 6,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A09",
+            "capacity": 9,
+            "certificate_load": 2
+          },
+          {
+            "resource_id": "A10",
+            "capacity": 9,
+            "certificate_load": 3
+          },
+          {
+            "resource_id": "A11",
+            "capacity": 2,
+            "certificate_load": 1
+          },
+          {
+            "resource_id": "A12",
+            "capacity": 7,
+            "certificate_load": 2
+          }
+        ]
+      },
+      "capacity_totals": {
+        "S": 63,
+        "D": 35,
+        "A": 65
+      },
+      "d_total_capacity": 35,
+      "d_capacity_margin": 15,
+      "d_saturated_in_certificate": 0,
+      "single_d_replacements": [
+        {
+          "target_id": "T01",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T02",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T03",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T04",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T05",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T06",
+          "structural_d_replacements": 1
+        },
+        {
+          "target_id": "T07",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T08",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T09",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T10",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T11",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T12",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T13",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T14",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T15",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T16",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T17",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T18",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T19",
+          "structural_d_replacements": 0
+        },
+        {
+          "target_id": "T20",
+          "structural_d_replacements": 0
+        }
+      ],
+      "single_d_replacements_total": 2,
+      "feasible_two_target_d_swaps": 0,
+      "certificate_target_probabilities": [
+        {
+          "target_id": "T01",
+          "probability": 0.6192174135277779,
+          "threshold": 0.40858050836469506,
+          "margin": 0.21063690516308287
+        },
+        {
+          "target_id": "T02",
+          "probability": 0.5883121757636997,
+          "threshold": 0.4978733227224275,
+          "margin": 0.09043885304127214
+        },
+        {
+          "target_id": "T03",
+          "probability": 0.6380260406908954,
+          "threshold": 0.44811152030720014,
+          "margin": 0.18991452038369527
+        },
+        {
+          "target_id": "T04",
+          "probability": 0.5575893086935897,
+          "threshold": 0.4752530004379838,
+          "margin": 0.0823363082556059
+        },
+        {
+          "target_id": "T05",
+          "probability": 0.6197221745426508,
+          "threshold": 0.5190400348274578,
+          "margin": 0.10068213971519302
+        },
+        {
+          "target_id": "T06",
+          "probability": 0.5843342860682266,
+          "threshold": 0.5080469453691748,
+          "margin": 0.07628734069905174
+        },
+        {
+          "target_id": "T07",
+          "probability": 0.643514327552692,
+          "threshold": 0.5601867601939573,
+          "margin": 0.0833275673587347
+        },
+        {
+          "target_id": "T08",
+          "probability": 0.561124058670094,
+          "threshold": 0.460880242876826,
+          "margin": 0.10024381579326797
+        },
+        {
+          "target_id": "T09",
+          "probability": 0.6160081196232943,
+          "threshold": 0.4064310243753768,
+          "margin": 0.20957709524791746
+        },
+        {
+          "target_id": "T10",
+          "probability": 0.6239961784598715,
+          "threshold": 0.5963536290065723,
+          "margin": 0.027642549453299248
+        },
+        {
+          "target_id": "T11",
+          "probability": 0.6470777405934245,
+          "threshold": 0.5261748784954092,
+          "margin": 0.12090286209801526
+        },
+        {
+          "target_id": "T12",
+          "probability": 0.6299073831807707,
+          "threshold": 0.5459758707589547,
+          "margin": 0.08393151242181596
+        },
+        {
+          "target_id": "T13",
+          "probability": 0.7126268355238965,
+          "threshold": 0.568290662085495,
+          "margin": 0.14433617343840155
+        },
+        {
+          "target_id": "T14",
+          "probability": 0.6508255708775921,
+          "threshold": 0.5852306416688047,
+          "margin": 0.0655949292087874
+        },
+        {
+          "target_id": "T15",
+          "probability": 0.6155236084330228,
+          "threshold": 0.40334143187252436,
+          "margin": 0.21218217656049843
+        },
+        {
+          "target_id": "T16",
+          "probability": 0.6614591779934035,
+          "threshold": 0.4337899391759093,
+          "margin": 0.22766923881749418
+        },
+        {
+          "target_id": "T17",
+          "probability": 0.6143637930800105,
+          "threshold": 0.41784280295287557,
+          "margin": 0.19652099012713498
+        },
+        {
+          "target_id": "T18",
+          "probability": 0.6011975447351189,
+          "threshold": 0.5964479979143664,
+          "margin": 0.004749546820752459
+        },
+        {
+          "target_id": "T19",
+          "probability": 0.6641246150037323,
+          "threshold": 0.4468554970095138,
+          "margin": 0.2172691179942185
+        },
+        {
+          "target_id": "T20",
+          "probability": 0.6264777672378601,
+          "threshold": 0.40593983538318396,
+          "margin": 0.22053793185467613
+        }
+      ]
+    }
+  }
+]

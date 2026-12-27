@@ -50,19 +50,26 @@ class ParetoArchive:
         self.truncations = 0
 
     def insert(self, member: ArchiveMember) -> bool:
+        return self.insert_with_reason(member) == "inserted"
+
+    def insert_with_reason(self, member: ArchiveMember) -> str:
         if (not member.evaluation.structure_valid or not member.evaluation.feasible or
                 member.vector is None or len(member.vector) != 3 or
                 not all(isfinite(value) for value in member.vector)):
-            return False
+            return "not_eligible_infeasible"
         item = ArchiveMember(canonical(member.solution), member.evaluation)
-        if any(old.solution == item.solution or old.vector == item.vector or
-               dominates(old.vector, item.vector) for old in self.members):
-            return False
+        for old in self.members:
+            if old.solution == item.solution:
+                return "duplicate_solution"
+            if old.vector == item.vector:
+                return "duplicate_objective_vector"
+            if dominates(old.vector, item.vector):
+                return "dominated_by_existing"
         self.members = [old for old in self.members if not dominates(item.vector, old.vector)]
         self.members.append(item)
         if len(self.members) > self.soft_limit:
             self._truncate()
-        return item in self.members
+        return "inserted" if item in self.members else "inserted_then_truncated"
 
     def _truncate(self) -> None:
         """Crowding-distance truncation to HL; this is not AMOSA clustering."""

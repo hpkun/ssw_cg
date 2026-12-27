@@ -8,6 +8,7 @@ import math
 import platform
 import re
 import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -210,6 +211,9 @@ def audit(run: dict, *, historical: bool) -> dict:
 def save_figure(fig, stem: str) -> None:
     fig.savefig(HERE / f"{stem}.png", dpi=300, bbox_inches="tight")
     fig.savefig(HERE / f"{stem}.svg", bbox_inches="tight")
+    svg = HERE / f"{stem}.svg"
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines()) +
+                   "\n", encoding="utf-8")
     plt.close(fig)
 
 
@@ -226,18 +230,21 @@ def setup_plots() -> None:
                          "axes.spines.right": False, "font.size": 10})
 
 
-def make_figures(run: dict, metrics: dict) -> None:
-    setup_plots()
-    trace = run["trace"]
+def make_archive_size_figure(run: dict) -> None:
+    sizes = {int(row["evaluations"]): int(row["archive_size"]) for row in run["progress"]}
     fig, ax = plt.subplots(figsize=(6.5, 4.2))
-    ax.plot([int(row["evaluations"]) for row in trace],
-            [int(row["archive_size"]) for row in trace], marker="o", linewidth=1.8,
-            color="#225ea8")
+    ax.plot(sorted(sizes), [sizes[fe] for fe in sorted(sizes)], marker="o",
+            linewidth=1.8, color="#225ea8")
     ax.set(xlabel="函数评价次数 FE（次）", ylabel="Pareto 档案规模（个）", title="基础 MOSA 的档案规模变化")
-    ax.set_xticks([20, 40, 60, 80, 100])
+    ax.set_xticks([1, 20, 40, 60, 80, 100])
     ax.grid(axis="y", alpha=.25)
     save_figure(fig, "fig01_archive_size")
 
+
+def make_figures(run: dict, metrics: dict) -> None:
+    setup_plots()
+    trace = run["trace"]
+    make_archive_size_figure(run)
     labels = ["结构错误", "模型不可行", "与当前解相同", "可行且不同"]
     keys = ["structural_invalid", "model_infeasible", "same_proposals", "feasible_proposals"]
     values = [run["summary"]["counts"][key] for key in keys]
@@ -396,4 +403,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--figure1-only"]:
+        setup_plots()
+        make_archive_size_figure(load_run(ORIGINAL))
+    else:
+        main()

@@ -133,13 +133,24 @@ def run_batch(output_root: Path = ROOT / "outputs/nsga2_batches") -> Path:
         raise ValueError("expected exactly the ten saved 1001–1010 instances")
     folder = output_root.resolve() / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     folder.mkdir(parents=True, exist_ok=False)
+
+    def announce(message: str) -> None:
+        line = f"{datetime.now().isoformat(timespec='seconds')} {message}"
+        with (folder / "progress.log").open("a", encoding="utf-8") as file:
+            file.write(line + "\n")
+        print(line, flush=True)
+
+    announce(f"开始 NSGA-II 环境诊断；结果目录：{folder}")
     settings = NSGA2Config(population_size=20, max_evaluations=500)
     runs = []
     rows = []
-    for instance in instances:
+    for index, instance in enumerate(instances, start=1):
+        announce(f"[{index}/10] 开始环境 {instance.parent.name}，预算 500 FE")
         path = run_saved_instance(instance.parent, settings, 7, folder / "runs")
         summary = _json(path / "run_summary.json")
         front_statistics = _front_statistics(path, summary["counts"]["final_front_size"])
+        announce(f"[{index}/10] 完成：可行评价 {summary['counts']['feasible_evaluated']}/500，"
+                 f"第一层复核 {front_statistics['verification_passed']} 个")
         runs.append((summary, path))
         rows.append({"instance_id": summary["instance_id"], "environment_seed": summary["environment_seed"],
                      "search_seed": 7, "evaluations": 500,
@@ -155,6 +166,7 @@ def run_batch(output_root: Path = ROOT / "outputs/nsga2_batches") -> Path:
                      "single_d_replacements": summary["environment"]["single_d_replacements_total"],
                      "feasible_d_swaps": summary["environment"]["feasible_two_target_d_swaps"],
                      "run_directory": str(path.relative_to(folder))})
+    announce("重复运行环境 1001，检查固定种子可复现性")
     repeat = run_saved_instance(instances[0].parent, settings, 7, folder / "repeat")
     repeat_summary = _json(repeat / "run_summary.json")
     _front_statistics(repeat, repeat_summary["counts"]["final_front_size"])
@@ -164,6 +176,7 @@ def run_batch(output_root: Path = ROOT / "outputs/nsga2_batches") -> Path:
                                     "front_progress.csv", "verification.json"))
     if not reproducible:
         raise RuntimeError("seed 1001 repeat did not reproduce algorithm outputs")
+    announce("环境 1001 重复运行一致；正在写入汇总和图表")
     _csv(folder / "index.csv", [{"environment_seed": row["environment_seed"],
                                 "search_seed": row["search_seed"],
                                 "run_directory": row["run_directory"]} for row in rows] +
@@ -196,6 +209,7 @@ def run_batch(output_root: Path = ROOT / "outputs/nsga2_batches") -> Path:
         f"环境1001重复运行的非时间输出完全一致：{reproducible}。各实例详细违反代码、"
         "资源负载和目标概率见各自的 run_summary.json；图表见本目录 PNG/SVG。"
         "单种子结果不构成正式算法比较。\n", encoding="utf-8")
+    announce(f"批次完成；报告：{folder / 'analysis_report.md'}")
     return folder
 
 

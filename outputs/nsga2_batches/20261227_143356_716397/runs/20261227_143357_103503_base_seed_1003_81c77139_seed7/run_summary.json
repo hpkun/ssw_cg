@@ -1,0 +1,1607 @@
+{
+  "instance_id": "base_seed_1003_81c77139",
+  "environment_seed": 1003,
+  "search_seed": 7,
+  "algorithm": "nsga2_baseline",
+  "algorithm_version": "nsga2_baseline_v1",
+  "implementation_version": "nsga2_impl_v1.0",
+  "model_version": "construction_v1",
+  "instance_sha256": "5e879c03281f323f5fe182a7b77e50908cfd7a762459ce5272fde865c3ed8a05",
+  "check_sha256": "17d97e4005d7153d845ffdde57d33b86bb585224762f62ca0016e0a7e50b8b81",
+  "manifest_sha256": "4a622623f798a8e542bec40232342d22d1e9c76de68791d8227b4e6b3086671c",
+  "initial_solution_sha256": "11b558277d61303f98622a3d9f049698adc5919bb8be84eace1cdf990dafdf8c",
+  "source_files_sha256": {
+    "config.py": "9c7271a357916f3274141c776b63a7930b43dabc3042f470b864f05251682b26",
+    "evaluation.py": "ab09a138bfbaef10fd7e93034e3c9cf21c4455c8347f85d0e75a9cdf9d58cc19",
+    "export.py": "e84008ce1588497bf98c67c37dce8b4376bdbad07aac567ead8448ffd942da71",
+    "models.py": "9d8a5bc1d8fe566062de279c57b6249ab97326137b530adebec968595478d5fe",
+    "nsga2.py": "2183aba074bed43d90b5c859bdfcfc7ca665cf53909237268a23abe45fa02170",
+    "nsga2_batch.py": "841e41628669dc4df39d5cf1cd23f930757aee1005f4cc2a591fe0d0f0f22b48",
+    "nsga2_experiment.py": "eb25b7e5dd84471653d6829df904486828eda9f393a5ee536e0b5664c7efa3e9",
+    "pareto.py": "32d86c8c5799a0462f4030d23cd99ee10c53f551ea608eadb2a9e8c00b3e07b3",
+    "preexperiment.py": "bf2e93b22c5e55399a2b4ade9850a72031e294d61f353c87e6ccc3586d7f504f",
+    "validator.py": "982ba2efcd1b52332f6aad8659cb8fa8b6dab86d33613a50a65d45dbe3ef504d"
+  },
+  "source_bundle_sha256": "6217450f095cef55c3945741a8749b75ad191111ef708af95a5f412f3f815131",
+  "runtime_environment": {
+    "python_version": "3.11.18",
+    "os_name": "Windows",
+    "os_version": "10.0.26100",
+    "architecture": "AMD64",
+    "runtime_dependencies": {}
+  },
+  "input_integrity": {
+    "before": {
+      "instance": "5e879c03281f323f5fe182a7b77e50908cfd7a762459ce5272fde865c3ed8a05",
+      "check": "17d97e4005d7153d845ffdde57d33b86bb585224762f62ca0016e0a7e50b8b81",
+      "manifest": "4a622623f798a8e542bec40232342d22d1e9c76de68791d8227b4e6b3086671c"
+    },
+    "after": {
+      "instance": "5e879c03281f323f5fe182a7b77e50908cfd7a762459ce5272fde865c3ed8a05",
+      "check": "17d97e4005d7153d845ffdde57d33b86bb585224762f62ca0016e0a7e50b8b81",
+      "manifest": "4a622623f798a8e542bec40232342d22d1e9c76de68791d8227b4e6b3086671c"
+    },
+    "unchanged": true
+  },
+  "status": "budget_exhausted",
+  "evaluations": 500,
+  "verification_evaluations": 20,
+  "search_elapsed_seconds": 0.14053789991885424,
+  "verification_elapsed_seconds": 0.002185799996368587,
+  "config": {
+    "population_size": 20,
+    "max_evaluations": 500,
+    "crossover_probability": 0.9,
+    "mutation_probability": null
+  },
+  "effective_mutation_probability": 0.016666666666666666,
+  "counts": {
+    "initial_feasible": 1,
+    "initial_population": 20,
+    "feasible_evaluated": 199,
+    "offspring_evaluations": 480,
+    "final_feasible_population": 20,
+    "final_front_size": 20,
+    "final_front_unique_solutions": 20,
+    "final_front_unique_vectors": 20
+  },
+  "diagnostics": {
+    "violations": {
+      "candidate_count_by_code": {
+        "SOLUTION_CAPACITY": 221,
+        "SOLUTION_C_LINK": 220,
+        "SOLUTION_R_LINK": 231,
+        "SOLUTION_THRESHOLD": 21
+      },
+      "occurrence_count_by_code": {
+        "SOLUTION_CAPACITY": 395,
+        "SOLUTION_C_LINK": 997,
+        "SOLUTION_R_LINK": 805,
+        "SOLUTION_THRESHOLD": 22
+      },
+      "degree_sum_by_code": {
+        "SOLUTION_CAPACITY": 219.6166666666666,
+        "SOLUTION_C_LINK": 997.0,
+        "SOLUTION_R_LINK": 805.0,
+        "SOLUTION_THRESHOLD": 0.2123604390162817
+      }
+    },
+    "resources": {
+      "S01": {
+        "capacity": 9,
+        "max_load": 5,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 2.172,
+        "initial_load": 2,
+        "final_population_mean_load": 2.8
+      },
+      "S02": {
+        "capacity": 3,
+        "max_load": 7,
+        "overload_evaluations": 19,
+        "mean_load_evaluated": 2.05,
+        "initial_load": 1,
+        "final_population_mean_load": 2.25
+      },
+      "S03": {
+        "capacity": 8,
+        "max_load": 6,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 3.164,
+        "initial_load": 3,
+        "final_population_mean_load": 3.4
+      },
+      "S04": {
+        "capacity": 6,
+        "max_load": 5,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 2.104,
+        "initial_load": 2,
+        "final_population_mean_load": 2.8
+      },
+      "S05": {
+        "capacity": 7,
+        "max_load": 6,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 1.444,
+        "initial_load": 2,
+        "final_population_mean_load": 1.5
+      },
+      "S06": {
+        "capacity": 2,
+        "max_load": 6,
+        "overload_evaluations": 35,
+        "mean_load_evaluated": 1.506,
+        "initial_load": 1,
+        "final_population_mean_load": 1.4
+      },
+      "S07": {
+        "capacity": 8,
+        "max_load": 8,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 2.528,
+        "initial_load": 3,
+        "final_population_mean_load": 1.7
+      },
+      "S08": {
+        "capacity": 8,
+        "max_load": 6,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 1.096,
+        "initial_load": 1,
+        "final_population_mean_load": 1.55
+      },
+      "S09": {
+        "capacity": 5,
+        "max_load": 5,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 1.626,
+        "initial_load": 2,
+        "final_population_mean_load": 1.55
+      },
+      "S10": {
+        "capacity": 10,
+        "max_load": 4,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 2.31,
+        "initial_load": 3,
+        "final_population_mean_load": 1.05
+      },
+      "D01": {
+        "capacity": 9,
+        "max_load": 13,
+        "overload_evaluations": 48,
+        "mean_load_evaluated": 8.626,
+        "initial_load": 9,
+        "final_population_mean_load": 9.0
+      },
+      "D02": {
+        "capacity": 4,
+        "max_load": 10,
+        "overload_evaluations": 87,
+        "mean_load_evaluated": 4.162,
+        "initial_load": 4,
+        "final_population_mean_load": 4.0
+      },
+      "D03": {
+        "capacity": 5,
+        "max_load": 10,
+        "overload_evaluations": 46,
+        "mean_load_evaluated": 4.842,
+        "initial_load": 5,
+        "final_population_mean_load": 5.0
+      },
+      "D04": {
+        "capacity": 2,
+        "max_load": 9,
+        "overload_evaluations": 110,
+        "mean_load_evaluated": 2.37,
+        "initial_load": 2,
+        "final_population_mean_load": 2.0
+      },
+      "A01": {
+        "capacity": 6,
+        "max_load": 6,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 3.114,
+        "initial_load": 3,
+        "final_population_mean_load": 3.55
+      },
+      "A02": {
+        "capacity": 8,
+        "max_load": 8,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 1.9,
+        "initial_load": 1,
+        "final_population_mean_load": 2.1
+      },
+      "A03": {
+        "capacity": 3,
+        "max_load": 5,
+        "overload_evaluations": 10,
+        "mean_load_evaluated": 1.196,
+        "initial_load": 1,
+        "final_population_mean_load": 1.0
+      },
+      "A04": {
+        "capacity": 8,
+        "max_load": 6,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 2.076,
+        "initial_load": 2,
+        "final_population_mean_load": 2.0
+      },
+      "A05": {
+        "capacity": 4,
+        "max_load": 7,
+        "overload_evaluations": 4,
+        "mean_load_evaluated": 1.982,
+        "initial_load": 2,
+        "final_population_mean_load": 1.7
+      },
+      "A06": {
+        "capacity": 7,
+        "max_load": 5,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 2.082,
+        "initial_load": 2,
+        "final_population_mean_load": 2.25
+      },
+      "A07": {
+        "capacity": 2,
+        "max_load": 6,
+        "overload_evaluations": 20,
+        "mean_load_evaluated": 0.804,
+        "initial_load": 1,
+        "final_population_mean_load": 0.45
+      },
+      "A08": {
+        "capacity": 5,
+        "max_load": 7,
+        "overload_evaluations": 6,
+        "mean_load_evaluated": 1.37,
+        "initial_load": 1,
+        "final_population_mean_load": 1.05
+      },
+      "A09": {
+        "capacity": 4,
+        "max_load": 5,
+        "overload_evaluations": 9,
+        "mean_load_evaluated": 2.242,
+        "initial_load": 2,
+        "final_population_mean_load": 2.55
+      },
+      "A10": {
+        "capacity": 5,
+        "max_load": 6,
+        "overload_evaluations": 1,
+        "mean_load_evaluated": 2.16,
+        "initial_load": 2,
+        "final_population_mean_load": 2.1
+      },
+      "A11": {
+        "capacity": 7,
+        "max_load": 5,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 1.68,
+        "initial_load": 1,
+        "final_population_mean_load": 1.95
+      },
+      "A12": {
+        "capacity": 10,
+        "max_load": 6,
+        "overload_evaluations": 0,
+        "mean_load_evaluated": 2.03,
+        "initial_load": 2,
+        "final_population_mean_load": 2.0
+      }
+    },
+    "objective_ranges": {
+      "evaluated": {
+        "f1": {
+          "min": 8758.402437364672,
+          "max": 9844.378539364121
+        },
+        "f2": {
+          "min": 26004.328887861557,
+          "max": 39281.64849967847
+        },
+        "f3": {
+          "min": 0.8448816694926576,
+          "max": 1.1260051163958915
+        }
+      },
+      "final_feasible_front": {
+        "f1": {
+          "min": 8871.43425365661,
+          "max": 9183.886076241792
+        },
+        "f2": {
+          "min": 26197.30331928732,
+          "max": 29108.62918971997
+        },
+        "f3": {
+          "min": 0.9673448875661513,
+          "max": 1.1006944444444444
+        }
+      }
+    },
+    "target_probabilities": {
+      "T01": {
+        "min": 0.5377728816314656,
+        "max": 0.7219723974037927,
+        "mean": 0.5775682541878674
+      },
+      "T02": {
+        "min": 0.5768456324393607,
+        "max": 0.7753870816118293,
+        "mean": 0.6585565596622854
+      },
+      "T03": {
+        "min": 0.5609632359280927,
+        "max": 0.7232303927693036,
+        "mean": 0.616000356598195
+      },
+      "T04": {
+        "min": 0.5219011165717955,
+        "max": 0.743988948230985,
+        "mean": 0.550846425250043
+      },
+      "T05": {
+        "min": 0.5436056126511929,
+        "max": 0.7602565732392954,
+        "mean": 0.5941558211602281
+      },
+      "T06": {
+        "min": 0.5663900368993973,
+        "max": 0.744208070536883,
+        "mean": 0.6579169765269302
+      },
+      "T07": {
+        "min": 0.5663427050858475,
+        "max": 0.7557774330214561,
+        "mean": 0.6121270499401743
+      },
+      "T08": {
+        "min": 0.5309177650720994,
+        "max": 0.7491714536620059,
+        "mean": 0.6536648103640637
+      },
+      "T09": {
+        "min": 0.5310785231667743,
+        "max": 0.7609485503968093,
+        "mean": 0.6390859792585246
+      },
+      "T10": {
+        "min": 0.586689256793745,
+        "max": 0.7643856744875716,
+        "mean": 0.6768517471065
+      },
+      "T11": {
+        "min": 0.5539779166488711,
+        "max": 0.7603716617434116,
+        "mean": 0.5906330485820688
+      },
+      "T12": {
+        "min": 0.5311431409633209,
+        "max": 0.770044461870166,
+        "mean": 0.6011954354181823
+      },
+      "T13": {
+        "min": 0.569704444237868,
+        "max": 0.7744904469533941,
+        "mean": 0.6642650350048966
+      },
+      "T14": {
+        "min": 0.538036045319696,
+        "max": 0.738570183148805,
+        "mean": 0.6680931354355563
+      },
+      "T15": {
+        "min": 0.580167802875307,
+        "max": 0.7863398961882029,
+        "mean": 0.6205669356743376
+      },
+      "T16": {
+        "min": 0.6041900599759693,
+        "max": 0.7474246140809031,
+        "mean": 0.6428535257548308
+      },
+      "T17": {
+        "min": 0.5735692590194058,
+        "max": 0.7575600904974172,
+        "mean": 0.65579743203233
+      },
+      "T18": {
+        "min": 0.5686158081336782,
+        "max": 0.7731855994954403,
+        "mean": 0.6865697490734033
+      },
+      "T19": {
+        "min": 0.5546654106505892,
+        "max": 0.7863228541680406,
+        "mean": 0.6612312535676209
+      },
+      "T20": {
+        "min": 0.5727773988830108,
+        "max": 0.7490196204958453,
+        "mean": 0.6599708193699442
+      }
+    }
+  },
+  "environment": {
+    "counts": {
+      "S": 10,
+      "D": 4,
+      "A": 12,
+      "T": 20
+    },
+    "matrix_dimensions": {
+      "R": [
+        10,
+        4
+      ],
+      "C": [
+        4,
+        12
+      ]
+    },
+    "relation_degrees": {
+      "R_per_sensor": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "R_per_command": [
+        6,
+        4,
+        5,
+        5
+      ],
+      "C_per_command": [
+        6,
+        7,
+        8,
+        3
+      ],
+      "C_per_attacker": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "resources": {
+      "S": [
+        {
+          "resource_id": "S01",
+          "capacity": 9,
+          "certificate_load": 2
+        },
+        {
+          "resource_id": "S02",
+          "capacity": 3,
+          "certificate_load": 1
+        },
+        {
+          "resource_id": "S03",
+          "capacity": 8,
+          "certificate_load": 3
+        },
+        {
+          "resource_id": "S04",
+          "capacity": 6,
+          "certificate_load": 2
+        },
+        {
+          "resource_id": "S05",
+          "capacity": 7,
+          "certificate_load": 2
+        },
+        {
+          "resource_id": "S06",
+          "capacity": 2,
+          "certificate_load": 1
+        },
+        {
+          "resource_id": "S07",
+          "capacity": 8,
+          "certificate_load": 3
+        },
+        {
+          "resource_id": "S08",
+          "capacity": 8,
+          "certificate_load": 1
+        },
+        {
+          "resource_id": "S09",
+          "capacity": 5,
+          "certificate_load": 2
+        },
+        {
+          "resource_id": "S10",
+          "capacity": 10,
+          "certificate_load": 3
+        }
+      ],
+      "D": [
+        {
+          "resource_id": "D01",
+          "capacity": 9,
+          "certificate_load": 9
+        },
+        {
+          "resource_id": "D02",
+          "capacity": 4,
+          "certificate_load": 4
+        },
+        {
+          "resource_id": "D03",
+          "capacity": 5,
+          "certificate_load": 5
+        },
+        {
+          "resource_id": "D04",
+          "capacity": 2,
+          "certificate_load": 2
+        }
+      ],
+      "A": [
+        {
+          "resource_id": "A01",
+          "capacity": 6,
+          "certificate_load": 3
+        },
+        {
+          "resource_id": "A02",
+          "capacity": 8,
+          "certificate_load": 1
+        },
+        {
+          "resource_id": "A03",
+          "capacity": 3,
+          "certificate_load": 1
+        },
+        {
+          "resource_id": "A04",
+          "capacity": 8,
+          "certificate_load": 2
+        },
+        {
+          "resource_id": "A05",
+          "capacity": 4,
+          "certificate_load": 2
+        },
+        {
+          "resource_id": "A06",
+          "capacity": 7,
+          "certificate_load": 2
+        },
+        {
+          "resource_id": "A07",
+          "capacity": 2,
+          "certificate_load": 1
+        },
+        {
+          "resource_id": "A08",
+          "capacity": 5,
+          "certificate_load": 1
+        },
+        {
+          "resource_id": "A09",
+          "capacity": 4,
+          "certificate_load": 2
+        },
+        {
+          "resource_id": "A10",
+          "capacity": 5,
+          "certificate_load": 2
+        },
+        {
+          "resource_id": "A11",
+          "capacity": 7,
+          "certificate_load": 1
+        },
+        {
+          "resource_id": "A12",
+          "capacity": 10,
+          "certificate_load": 2
+        }
+      ]
+    },
+    "capacity_totals": {
+      "S": 66,
+      "D": 20,
+      "A": 69
+    },
+    "d_total_capacity": 20,
+    "d_capacity_margin": 0,
+    "d_saturated_in_certificate": 4,
+    "single_d_replacements": [
+      {
+        "target_id": "T01",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T02",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 2
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T03",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T04",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T05",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 2
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T06",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 2
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T07",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T08",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T09",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 2
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T10",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 2
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T11",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 2
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T12",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 2
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T13",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 2
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T14",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T15",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T16",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T17",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T18",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T19",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D01",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "target_id": "T20",
+        "structural_d_replacements": 0,
+        "fully_feasible_replacements": 0,
+        "failure_counts_by_code": {
+          "SOLUTION_CAPACITY": 3,
+          "SOLUTION_C_LINK": 2,
+          "SOLUTION_R_LINK": 2
+        },
+        "failure_combinations": {
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 1,
+          "SOLUTION_CAPACITY+SOLUTION_R_LINK": 1
+        },
+        "candidates": [
+          {
+            "replacement_d_id": "D02",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D03",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK",
+              "SOLUTION_R_LINK"
+            ],
+            "feasible": false
+          },
+          {
+            "replacement_d_id": "D04",
+            "violation_codes": [
+              "SOLUTION_CAPACITY",
+              "SOLUTION_C_LINK"
+            ],
+            "feasible": false
+          }
+        ]
+      }
+    ],
+    "single_d_replacements_total": 0,
+    "single_d_replacement_candidates_total": 60,
+    "single_d_replacements_fully_feasible_total": 0,
+    "single_d_replacement_failure_counts_by_code": {
+      "SOLUTION_CAPACITY": 60,
+      "SOLUTION_C_LINK": 40,
+      "SOLUTION_R_LINK": 40
+    },
+    "single_d_replacement_failure_combinations": {
+      "SOLUTION_CAPACITY": 8,
+      "SOLUTION_CAPACITY+SOLUTION_C_LINK": 12,
+      "SOLUTION_CAPACITY+SOLUTION_C_LINK+SOLUTION_R_LINK": 28,
+      "SOLUTION_CAPACITY+SOLUTION_R_LINK": 12
+    },
+    "feasible_two_target_d_swaps": 4,
+    "certificate_target_probabilities": [
+      {
+        "target_id": "T01",
+        "probability": 0.5650926704518332,
+        "threshold": 0.4815176681043807,
+        "margin": 0.08357500234745252
+      },
+      {
+        "target_id": "T02",
+        "probability": 0.6051106600748407,
+        "threshold": 0.4117348234859003,
+        "margin": 0.19337583658894042
+      },
+      {
+        "target_id": "T03",
+        "probability": 0.6072922820536987,
+        "threshold": 0.5888867622818146,
+        "margin": 0.018405519771884093
+      },
+      {
+        "target_id": "T04",
+        "probability": 0.5322860261623096,
+        "threshold": 0.41413254196162735,
+        "margin": 0.11815348420068222
+      },
+      {
+        "target_id": "T05",
+        "probability": 0.5804070721733025,
+        "threshold": 0.4262705591870043,
+        "margin": 0.15413651298629816
+      },
+      {
+        "target_id": "T06",
+        "probability": 0.661122472174612,
+        "threshold": 0.535293505865219,
+        "margin": 0.125828966309393
+      },
+      {
+        "target_id": "T07",
+        "probability": 0.5733667949182784,
+        "threshold": 0.40365331105794827,
+        "margin": 0.16971348386033008
+      },
+      {
+        "target_id": "T08",
+        "probability": 0.6275893823476991,
+        "threshold": 0.4360207611666856,
+        "margin": 0.19156862118101353
+      },
+      {
+        "target_id": "T09",
+        "probability": 0.6340350446054515,
+        "threshold": 0.4095371100237579,
+        "margin": 0.22449793458169354
+      },
+      {
+        "target_id": "T10",
+        "probability": 0.6536442254577056,
+        "threshold": 0.5602437743016736,
+        "margin": 0.09340045115603202
+      },
+      {
+        "target_id": "T11",
+        "probability": 0.5795075252964449,
+        "threshold": 0.4152539851178775,
+        "margin": 0.16425354017856741
+      },
+      {
+        "target_id": "T12",
+        "probability": 0.5732777069428915,
+        "threshold": 0.44135444304693844,
+        "margin": 0.13192326389595305
+      },
+      {
+        "target_id": "T13",
+        "probability": 0.648717298243795,
+        "threshold": 0.513209650218582,
+        "margin": 0.13550764802521298
+      },
+      {
+        "target_id": "T14",
+        "probability": 0.6726068506252504,
+        "threshold": 0.5429245561397884,
+        "margin": 0.12968229448546198
+      },
+      {
+        "target_id": "T15",
+        "probability": 0.6155434190927336,
+        "threshold": 0.5781740256018308,
+        "margin": 0.037369393490902736
+      },
+      {
+        "target_id": "T16",
+        "probability": 0.6323228201501885,
+        "threshold": 0.5631381132061677,
+        "margin": 0.06918470694402079
+      },
+      {
+        "target_id": "T17",
+        "probability": 0.6548817173543461,
+        "threshold": 0.47495114296513075,
+        "margin": 0.17993057438921534
+      },
+      {
+        "target_id": "T18",
+        "probability": 0.6923863134439106,
+        "threshold": 0.5890761470918562,
+        "margin": 0.10331016635205437
+      },
+      {
+        "target_id": "T19",
+        "probability": 0.6629051116833339,
+        "threshold": 0.4550173382698341,
+        "margin": 0.2078877734134998
+      },
+      {
+        "target_id": "T20",
+        "probability": 0.6605952659566703,
+        "threshold": 0.4557465331797075,
+        "margin": 0.2048487327769628
+      }
+    ]
+  }
+}

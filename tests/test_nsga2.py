@@ -141,6 +141,9 @@ def test_batch_summary_exports_verified_diversity_without_running_search(tmp_pat
                and row["final_front_unique_a_assignments"] == "2" for row in rows)
     report = (result / "analysis_report.md").read_text(encoding="utf-8")
     assert "唯一S分配" in report and "唯一D分配" in report and "唯一A分配" in report
+    progress = (result / "progress.log").read_text(encoding="utf-8")
+    assert "[1/10] 开始" in progress and "[10/10] 完成" in progress
+    assert "批次完成；报告：" in progress
 
 
 def test_uniform_crossover_preserves_target_blocks_and_mutation_structure(sample):

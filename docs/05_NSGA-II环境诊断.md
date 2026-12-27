@@ -6,7 +6,7 @@
 
 默认诊断参数为种群 20、预算 500 FE、交叉概率 0.9、每目标每类基因的变异概率 `1/(3×目标数)`。初始种群和每个子代的评价均计入 FE；最终第一非支配层另行调用评价器复核，不计入搜索 FE。输出目录为 `outputs/nsga2_diagnostics/`，包含运行摘要、最终种群、最终可行第一层、轨迹、过程快照与复核结果；摘要还记录违反程度、资源负载、逐目标概率和目标取值范围，不写回实例目录。
 
-`environment.yml` 包含批次绘图所需的 `matplotlib`。完整十份实例批次在 PowerShell 运行 `./run_nsga2_diagnostics.ps1`，输出到 `outputs/nsga2_batches/`，并对环境 1001 额外重复一次检查确定性。脚本临时将项目 `src` 加入 `PYTHONPATH`，先检查 Conda、Python ≥3.11、`ssw_cg` 和 `matplotlib` 是否可用并打印版本；检查失败则不启动批次。退出时恢复原工作目录和 `PYTHONPATH`。
+`environment.yml` 包含批次绘图所需的 `matplotlib`。完整十份实例批次在 PowerShell 运行 `./run_nsga2_diagnostics.ps1`，输出到 `outputs/nsga2_batches/`，并对环境 1001 额外重复一次检查确定性。脚本临时将项目 `src` 加入 `PYTHONPATH`，先检查 Conda、Python ≥3.11、`ssw_cg` 和 `matplotlib` 是否可用并打印版本；检查失败则不启动批次。退出时恢复原工作目录和 `PYTHONPATH`。批次会在终端显示每份实例的开始、完成及最终报告路径，并将相同进度持续写入该批次目录的 `progress.log`；即使终端显示被刷新，也可在该文件查看执行进度。
 
 批次的 `analysis_summary.csv` 和 `analysis_report.md` 除完整方案唯一数外，还分别列出最终第一层的唯一 S、D、A **完整分配数组**数量。`verification_passed` 和 `verification_valid` 直接取自每次运行的 `verification.json`；复核未通过或计数不一致时批次停止。每次运行的 `run_summary.json` 在 `environment.single_d_replacements` 中记录每个目标的替代 D 候选、R/C/容量/门限失败代码及组合、完全可行替代数；总量字段位于同一 `environment` 对象。原有 `structural_d_replacements` 仍只排除 R/C/容量违反。
 

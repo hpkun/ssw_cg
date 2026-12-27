@@ -1,0 +1,11 @@
+﻿instance_id,environment_seed,search_seed,evaluations,initial_feasible,feasible_evaluated,feasible_evaluated_rate,final_feasible,final_front_size,final_front_unique,verification_passed,verification_valid,final_front_unique_s_assignments,final_front_unique_d_assignments,final_front_unique_a_assignments,d_capacity_margin,d_saturated,single_d_replacements,feasible_d_swaps,run_directory
+base_seed_1001_81c77139,1001,7,500,1,179,0.358,20,20,17,20,True,14,1,15,2,3,0,2,runs\20261227_143356_717397_base_seed_1001_81c77139_seed7
+base_seed_1002_81c77139,1002,7,500,1,167,0.334,20,20,17,20,True,6,3,16,6,1,4,0,runs\20261227_143356_935489_base_seed_1002_81c77139_seed7
+base_seed_1003_81c77139,1003,7,500,1,199,0.398,20,20,20,20,True,19,1,15,0,4,0,4,runs\20261227_143357_103503_base_seed_1003_81c77139_seed7
+base_seed_1004_81c77139,1004,7,500,1,157,0.314,20,20,18,20,True,13,5,17,11,0,7,4,runs\20261227_143357_293888_base_seed_1004_81c77139_seed7
+base_seed_1005_81c77139,1005,7,500,1,149,0.298,20,20,18,20,True,15,4,16,5,2,4,2,runs\20261227_143357_471466_base_seed_1005_81c77139_seed7
+base_seed_1006_81c77139,1006,7,500,1,163,0.326,20,20,15,20,True,9,1,12,2,2,5,5,runs\20261227_143357_631733_base_seed_1006_81c77139_seed7
+base_seed_1007_81c77139,1007,7,500,1,149,0.298,20,20,19,20,True,9,2,19,2,2,1,0,runs\20261227_143357_803642_base_seed_1007_81c77139_seed7
+base_seed_1008_81c77139,1008,7,500,1,126,0.252,20,20,18,20,True,12,5,17,11,0,9,4,runs\20261227_143357_969044_base_seed_1008_81c77139_seed7
+base_seed_1009_81c77139,1009,7,500,1,176,0.352,20,20,19,20,True,13,3,16,13,0,6,1,runs\20261227_143358_145084_base_seed_1009_81c77139_seed7
+base_seed_1010_81c77139,1010,7,500,1,186,0.372,20,15,13,15,True,12,4,12,15,0,2,0,runs\20261227_143358_328193_base_seed_1010_81c77139_seed7

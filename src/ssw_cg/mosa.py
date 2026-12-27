@@ -9,7 +9,8 @@ from typing import Callable
 
 from .evaluation import evaluate_solution
 from .models import ConstructionSolution, SyntheticCase
-from .pareto import ArchiveMember, ParetoArchive, canonical, dominates
+from .pareto import (ArchiveMember, ParetoArchive, canonical, canonical_solution_bytes,
+                     dominates, solution_sha256)
 
 ALGORITHM_VERSION = "mosa_baseline_v1"
 Proposer = Callable[[SyntheticCase, ConstructionSolution, Random], ConstructionSolution]
@@ -52,10 +53,14 @@ class MOSAResult:
     verification_evaluations: int
     search_seed: int
     status: str
-    counts: dict[str, int]
+    counts: dict[str, int | dict]
     trace: tuple[dict, ...]
+    archive_progress: tuple[dict, ...]
     verification: dict
     elapsed_seconds: float
+    search_elapsed_seconds: float
+    verification_elapsed_seconds: float
+    total_elapsed_seconds: float
     config: MOSAConfig
 
 
@@ -132,7 +137,7 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
         raise ValueError("search_seed must be an integer")
     if initial_solution is None:
         raise ValueError("a verified initial solution is required")
-    start = perf_counter()
+    start = perf_counter()  # configuration and argument checks are excluded
     current_eval = evaluate_solution(case, initial_solution)
     if not current_eval.feasible:
         raise ValueError("initial solution is not feasible")
@@ -144,9 +149,46 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
     evaluations = 1  # initialization counts toward the search budget
     counts = {"proposals": 0, "structural_invalid": 0, "model_infeasible": 0,
               "same_proposals": 0, "feasible_proposals": 0, "accepted": 0,
-              "archive_inserted": 0}
+              "archive_inserted": 0, "archive_truncations": 0,
+              "violations": {"candidate_count_by_code": {}, "occurrence_count_by_code": {}},
+              "acceptance": {"candidate_count_by_relation": {},
+                             "accepted_count_by_relation": {},
+                             "rejected_count_by_relation": {}}}
     trace = []
+    archive_progress = []
     temperature = config.initial_temperature
+    last_temperature = temperature
+
+    def record_snapshot(at_temperature: float) -> None:
+        if archive_progress and archive_progress[-1]["evaluations"] == evaluations:
+            return
+        checkpoint = archive_progress[-1]["checkpoint_index"] + 1 if archive_progress else 0
+        ordered = sorted(archive.members,
+                         key=lambda member: (member.vector, canonical_solution_bytes(member.solution)))
+        for index, member in enumerate(ordered):
+            f1, f2, f3 = (member.evaluation.strike_benefit,
+                          member.evaluation.resource_cost, member.evaluation.damage_threat)
+            g1, g2, g3 = member.vector
+            archive_progress.append({"evaluations": evaluations, "temperature": at_temperature,
+                                     "checkpoint_index": checkpoint, "archive_member_index": index,
+                                     "solution_sha256": solution_sha256(member.solution),
+                                     "f1": f1, "f2": f2, "f3": f3,
+                                     "g1": g1, "g2": g2, "g3": g3,
+                                     "archive_size": len(ordered)})
+
+    def record_checkpoint(at_temperature: float) -> None:
+        if not trace or trace[-1]["evaluations"] != evaluations:
+            trace.append({"evaluations": evaluations, "temperature": at_temperature,
+                          "archive_size": len(archive.members),
+                          "feasible_proposals": counts["feasible_proposals"],
+                          "model_infeasible": counts["model_infeasible"],
+                          "structural_invalid": counts["structural_invalid"],
+                          "acceptance_rate": (counts["accepted"] / counts["feasible_proposals"]
+                                              if counts["feasible_proposals"] else 0.0),
+                          "archive_inserted": counts["archive_inserted"]})
+        record_snapshot(at_temperature)
+
+    record_snapshot(temperature)  # FE=1 contains the initial certificate solution
     steps = 0
     while (evaluations < config.max_evaluations and steps < config.max_temperature_steps
            and temperature >= config.min_temperature):
@@ -157,6 +199,17 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
             candidate_eval = evaluate_solution(case, proposal)
             evaluations += 1
             counts["proposals"] += 1
+            last_temperature = temperature
+            violation_counts = counts["violations"]
+            codes = set()
+            for violation in candidate_eval.violations:
+                code = violation["code"]
+                codes.add(code)
+                occurrences = violation_counts["occurrence_count_by_code"]
+                occurrences[code] = occurrences.get(code, 0) + 1
+            candidates = violation_counts["candidate_count_by_code"]
+            for code in sorted(codes):
+                candidates[code] = candidates.get(code, 0) + 1
             if not candidate_eval.structure_valid:
                 counts["structural_invalid"] += 1
             elif not candidate_eval.feasible:
@@ -169,6 +222,17 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
                 if archive.insert(ArchiveMember(candidate, candidate_eval)):
                     counts["archive_inserted"] += 1
                 vector, current_vector = candidate_eval.minimization_vector, current_eval.minimization_vector
+                if dominates(vector, current_vector):
+                    relation = "candidate_dominates_current"
+                elif dominates(current_vector, vector):
+                    relation = "current_dominates_candidate"
+                elif vector == current_vector:
+                    relation = "equal_objective_vector"
+                else:
+                    relation = "mutually_nondominated"
+                acceptance = counts["acceptance"]
+                relation_counts = acceptance["candidate_count_by_relation"]
+                relation_counts[relation] = relation_counts.get(relation, 0) + 1
                 if not dominates(current_vector, vector):
                     accept = True  # improving or incomparable
                 else:
@@ -178,25 +242,23 @@ def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
                 if accept:
                     current, current_eval = candidate, candidate_eval
                     counts["accepted"] += 1
+                outcome = ("accepted_count_by_relation" if accept else "rejected_count_by_relation")
+                by_relation = acceptance[outcome]
+                by_relation[relation] = by_relation.get(relation, 0) + 1
             if evaluations % config.trace_interval == 0 or evaluations == config.max_evaluations:
-                trace.append({"evaluations": evaluations, "temperature": temperature,
-                              "archive_size": len(archive.members),
-                              "feasible_proposals": counts["feasible_proposals"],
-                              "model_infeasible": counts["model_infeasible"],
-                              "structural_invalid": counts["structural_invalid"]})
+                record_checkpoint(temperature)
         temperature *= config.cooling_factor
         steps += 1
-    if not trace or trace[-1]["evaluations"] != evaluations:
-        trace.append({"evaluations": evaluations, "temperature": temperature,
-                      "archive_size": len(archive.members),
-                      "feasible_proposals": counts["feasible_proposals"],
-                      "model_infeasible": counts["model_infeasible"],
-                      "structural_invalid": counts["structural_invalid"]})
+    record_checkpoint(last_temperature)
     members = tuple(archive.members)
+    counts["archive_truncations"] = archive.truncations
+    search_end = perf_counter()
     verification = verify_archive(case, members)
+    verification_end = perf_counter()
     status = ("verification_failed" if not verification["valid"] else
               "budget_exhausted" if evaluations == config.max_evaluations else
               "temperature_limit")
-    counts["archive_truncations"] = archive.truncations
+    total_elapsed = verification_end - start
     return MOSAResult(members, evaluations, len(members), search_seed, status, counts,
-                      tuple(trace), verification, perf_counter() - start, config)
+                      tuple(trace), tuple(archive_progress), verification, total_elapsed,
+                      search_end - start, verification_end - search_end, total_elapsed, config)

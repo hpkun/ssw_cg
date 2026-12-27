@@ -1,7 +1,9 @@
 """Small deterministic Pareto archive for feasible construction solutions."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+import json
 from math import isfinite
 
 from .models import ConstructionSolution, SolutionEvaluation
@@ -10,6 +12,17 @@ from .models import ConstructionSolution, SolutionEvaluation
 def canonical(solution: ConstructionSolution) -> ConstructionSolution:
     return ConstructionSolution(tuple(solution.sensor_by_target), tuple(solution.command_by_target),
                                 tuple(tuple(sorted(group)) for group in solution.attackers_by_target))
+
+
+def canonical_solution_bytes(solution: ConstructionSolution) -> bytes:
+    """Stable UTF-8 representation for snapshot ordering and reproducibility hashes."""
+    payload = asdict(canonical(solution))
+    return json.dumps(payload, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def solution_sha256(solution: ConstructionSolution) -> str:
+    return sha256(canonical_solution_bytes(solution)).hexdigest()
 
 
 def dominates(left: tuple[float, ...], right: tuple[float, ...]) -> bool:
@@ -56,15 +69,17 @@ class ParetoArchive:
         while len(self.members) > self.hard_limit:
             distance = [0.0] * len(self.members)
             for axis in range(3):
-                order = sorted(range(len(self.members)), key=lambda i: self.members[i].vector[axis])
+                order = sorted(range(len(self.members)),
+                               key=lambda i: (self.members[i].vector[axis], i))
                 low = self.members[order[0]].vector[axis]
                 high = self.members[order[-1]].vector[axis]
+                if high <= low:
+                    continue
                 distance[order[0]] = distance[order[-1]] = float("inf")
-                if high > low:
-                    for position in range(1, len(order) - 1):
-                        index = order[position]
-                        distance[index] += (self.members[order[position + 1]].vector[axis] -
-                                            self.members[order[position - 1]].vector[axis]) / (high - low)
+                for position in range(1, len(order) - 1):
+                    index = order[position]
+                    distance[index] += (self.members[order[position + 1]].vector[axis] -
+                                        self.members[order[position - 1]].vector[axis]) / (high - low)
             drop = min(range(len(self.members)), key=lambda i: (distance[i], i))
             del self.members[drop]
             self.truncations += 1

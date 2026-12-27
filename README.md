@@ -20,4 +20,4 @@
 
 ## 基础 MOSA 预实验
 
-已有已验证实例时，在 PowerShell 运行 `conda run --no-capture-output -n ssw python -m ssw_cg.preexperiment --evaluations 200 --seed 7`。结果单独写入 `outputs/preexperiments/`，包含档案复核记录。该算法是基础档案式 MOSA，不是原始 AMOSA 复现；用法和统计口径见[第三阶段说明](docs/04_第三阶段说明.md)。
+已有已验证实例时，在 PowerShell 运行 `conda run --no-capture-output -n ssw python -m ssw_cg.preexperiment --instance outputs/instances/<实例ID> --evaluations 200 --seed 7`（将 `<实例ID>` 换成实际目录名）。仅有一份实例时可省略 `--instance`；多份实例时必须指定。结果单独写入 `outputs/preexperiments/`，包含档案过程快照、输入与源码哈希及独立复核记录。该算法是基础档案式 MOSA，不是原始 AMOSA 复现；用法和统计口径见[第三阶段说明](docs/04_第三阶段说明.md)。

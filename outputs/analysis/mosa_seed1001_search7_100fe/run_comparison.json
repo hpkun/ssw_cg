@@ -1,0 +1,45 @@
+{
+  "original_run": "C:\\Users\\HPK\\Desktop\\ssw_cg\\outputs\\preexperiments\\20261227_100712_048882_base_seed_1001_81c77139_seed7",
+  "new_run": "C:\\Users\\HPK\\Desktop\\ssw_cg\\outputs\\analysis\\mosa_seed1001_search7_100fe\\new_run\\20261227_104139_501377_base_seed_1001_81c77139_seed7",
+  "matching_algorithm_outputs": {
+    "candidate_classification": true,
+    "acceptance_relations": true,
+    "final_archive": true,
+    "archive_progress": true,
+    "trace": true,
+    "input_hashes": true,
+    "initial_solution_hash": true,
+    "shared_algorithm_source_hashes": true
+  },
+  "original_source_files_sha256": {
+    "evaluation.py": "ab09a138bfbaef10fd7e93034e3c9cf21c4455c8347f85d0e75a9cdf9d58cc19",
+    "models.py": "9d8a5bc1d8fe566062de279c57b6249ab97326137b530adebec968595478d5fe",
+    "mosa.py": "9f644c6b54cfabfa5d04efc50799e7902c8e9024368a6b02d3534861eb99da84",
+    "pareto.py": "b82c87225c558f58297ddfd96fa1b0539c5f3bbacc923dc8d8dac0f1d79af7b5",
+    "preexperiment.py": "0952cce0d113aca68f1160684ebd58159eb057e7f94b06f5f6547fa256d80f31"
+  },
+  "new_source_files_sha256": {
+    "config.py": "9c7271a357916f3274141c776b63a7930b43dabc3042f470b864f05251682b26",
+    "evaluation.py": "ab09a138bfbaef10fd7e93034e3c9cf21c4455c8347f85d0e75a9cdf9d58cc19",
+    "export.py": "e84008ce1588497bf98c67c37dce8b4376bdbad07aac567ead8448ffd942da71",
+    "models.py": "9d8a5bc1d8fe566062de279c57b6249ab97326137b530adebec968595478d5fe",
+    "mosa.py": "9f644c6b54cfabfa5d04efc50799e7902c8e9024368a6b02d3534861eb99da84",
+    "pareto.py": "b82c87225c558f58297ddfd96fa1b0539c5f3bbacc923dc8d8dac0f1d79af7b5",
+    "preexperiment.py": "5c1c67d15a2946e097eae8327ca294a2e3a2fe76e93f9b35efbe2b28471ff265"
+  },
+  "original_source_bundle_sha256": "ad3295d65ab327568b4c9e0659e58063d0838ad9172bd24175e2c947d1a9d3b5",
+  "new_source_bundle_sha256": "1d856720a2ceaccb178acac4e0955d3d8c8282ec0a5b82892caa1e2ed7a87554",
+  "original_implementation_version": null,
+  "new_implementation_version": "baseline_impl_v1.1",
+  "new_runtime_environment": {
+    "python_version": "3.11.18",
+    "os_name": "Windows",
+    "os_version": "10.0.26100",
+    "architecture": "AMD64",
+    "runtime_dependencies": {}
+  },
+  "time_seconds": {
+    "original": 0.015748800011351705,
+    "new": 0.01647859998047352
+  }
+}

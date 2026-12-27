@@ -1,0 +1,6 @@
+实例：base_seed_1009_81c77139
+规模：侦察 10 | 指控 4 | 打击 12 | 目标 20
+关系：R=10×4（20 个 1）；C=4×12（24 个 1）
+检查：L1 通过；L2 通过；L3 已验证可行
+说明：本文件为合成科研实例，不代表真实装备数据。
+明细：resources.csv、targets.csv、relation_R.csv、relation_C.csv

@@ -1,0 +1,189 @@
+{
+  "original_run": "C:\\Users\\HPK\\Desktop\\ssw_cg\\outputs\\preexperiments\\20261227_100712_048882_base_seed_1001_81c77139_seed7",
+  "new_run": "C:\\Users\\HPK\\Desktop\\ssw_cg\\outputs\\analysis\\mosa_seed1001_search7_100fe\\new_run\\20261227_104139_501377_base_seed_1001_81c77139_seed7",
+  "instance_id": "base_seed_1001_81c77139",
+  "environment_seed": 1001,
+  "search_seed": 7,
+  "evaluations": 100,
+  "proposals": 99,
+  "algorithm": "mosa_baseline",
+  "algorithm_version": "mosa_baseline_v1",
+  "final_archive_size": 13,
+  "categories": {
+    "structural_invalid": {
+      "count": 0,
+      "share_of_proposals": 0.0
+    },
+    "model_infeasible": {
+      "count": 62,
+      "share_of_proposals": 0.6262626262626263
+    },
+    "same_proposals": {
+      "count": 0,
+      "share_of_proposals": 0.0
+    },
+    "feasible_proposals": {
+      "count": 37,
+      "share_of_proposals": 0.37373737373737376
+    }
+  },
+  "violations": {
+    "candidate_count_by_code": {
+      "SOLUTION_R_LINK": 35,
+      "SOLUTION_CAPACITY": 27,
+      "SOLUTION_C_LINK": 33
+    },
+    "occurrence_count_by_code": {
+      "SOLUTION_R_LINK": 35,
+      "SOLUTION_CAPACITY": 27,
+      "SOLUTION_C_LINK": 34
+    }
+  },
+  "relations": {
+    "candidate_dominates_current": {
+      "candidate_count": 2,
+      "accepted_count": 2,
+      "rejected_count": 0,
+      "acceptance_rate": 1.0
+    },
+    "current_dominates_candidate": {
+      "candidate_count": 4,
+      "accepted_count": 4,
+      "rejected_count": 0,
+      "acceptance_rate": 1.0
+    },
+    "mutually_nondominated": {
+      "candidate_count": 31,
+      "accepted_count": 31,
+      "rejected_count": 0,
+      "acceptance_rate": 1.0
+    },
+    "equal_objective_vector": {
+      "candidate_count": 0,
+      "accepted_count": 0,
+      "rejected_count": 0,
+      "acceptance_rate": null
+    }
+  },
+  "direct_accepted": 33,
+  "annealing_accepted": 4,
+  "archive_inserted": 22,
+  "archive_truncations": 0,
+  "checkpoints": [
+    {
+      "evaluations": 1,
+      "archive_size": 1,
+      "new_since_previous": 1,
+      "removed_since_previous": 0,
+      "archive_inserted_cumulative": 0,
+      "feasible_cumulative": 0,
+      "model_infeasible_cumulative": 0,
+      "f1_min": 8694.355105073553,
+      "f1_max": 8694.355105073553,
+      "f2_min": 28403.38159048603,
+      "f2_max": 28403.38159048603,
+      "f3_min": 1.095,
+      "f3_max": 1.095
+    },
+    {
+      "evaluations": 20,
+      "archive_size": 6,
+      "new_since_previous": 5,
+      "removed_since_previous": 0,
+      "archive_inserted_cumulative": 7,
+      "feasible_cumulative": 7,
+      "model_infeasible_cumulative": 12,
+      "f1_min": 8694.355105073553,
+      "f1_max": 8873.075797753781,
+      "f2_min": 28403.38159048603,
+      "f2_max": 30182.055183824094,
+      "f3_min": 1.0230915774591818,
+      "f3_max": 1.0975056689342404
+    },
+    {
+      "evaluations": 40,
+      "archive_size": 10,
+      "new_since_previous": 4,
+      "removed_since_previous": 0,
+      "archive_inserted_cumulative": 11,
+      "feasible_cumulative": 16,
+      "model_infeasible_cumulative": 23,
+      "f1_min": 8694.355105073553,
+      "f1_max": 8873.075797753781,
+      "f2_min": 28403.38159048603,
+      "f2_max": 30182.055183824094,
+      "f3_min": 0.9488632443658347,
+      "f3_max": 1.0975056689342404
+    },
+    {
+      "evaluations": 60,
+      "archive_size": 12,
+      "new_since_previous": 2,
+      "removed_since_previous": 0,
+      "archive_inserted_cumulative": 13,
+      "feasible_cumulative": 22,
+      "model_infeasible_cumulative": 37,
+      "f1_min": 8694.355105073553,
+      "f1_max": 8873.075797753781,
+      "f2_min": 28403.38159048603,
+      "f2_max": 30812.289318196035,
+      "f3_min": 0.9488632443658347,
+      "f3_max": 1.0975056689342404
+    },
+    {
+      "evaluations": 80,
+      "archive_size": 13,
+      "new_since_previous": 1,
+      "removed_since_previous": 0,
+      "archive_inserted_cumulative": 15,
+      "feasible_cumulative": 30,
+      "model_infeasible_cumulative": 49,
+      "f1_min": 8694.355105073553,
+      "f1_max": 8873.075797753781,
+      "f2_min": 28403.38159048603,
+      "f2_max": 30812.289318196035,
+      "f3_min": 0.9488632443658347,
+      "f3_max": 1.0975056689342404
+    },
+    {
+      "evaluations": 100,
+      "archive_size": 13,
+      "new_since_previous": 2,
+      "removed_since_previous": 2,
+      "archive_inserted_cumulative": 22,
+      "feasible_cumulative": 37,
+      "model_infeasible_cumulative": 62,
+      "f1_min": 8694.355105073553,
+      "f1_max": 8937.767278662424,
+      "f2_min": 28403.38159048603,
+      "f2_max": 30812.289318196035,
+      "f3_min": 0.9488632443658347,
+      "f3_max": 1.0975056689342404
+    }
+  ],
+  "final_objective_ranges": {
+    "f1": {
+      "min": 8694.355105073553,
+      "max": 8937.767278662424
+    },
+    "f2": {
+      "min": 28403.38159048603,
+      "max": 30812.289318196035
+    },
+    "f3": {
+      "min": 0.9488632443658347,
+      "max": 1.0975056689342404
+    }
+  },
+  "audit": {
+    "original_passed": true,
+    "new_passed": true,
+    "original_source_verified_against_git_commit": "2abbbcab47aebd22f9b7f9908d1463bfeb615ec0",
+    "final_recomputed": 13,
+    "snapshot_rows": 55
+  },
+  "analysis_environment": {
+    "python_version": "3.11.18",
+    "matplotlib_version": "3.11.2"
+  }
+}

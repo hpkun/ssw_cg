@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+from collections import Counter
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
@@ -63,8 +64,15 @@ def static_environment_diagnostics(case: SyntheticCase,
                         for i, node in enumerate(groups[kind])] for kind in "SDA"}
     d_capacity = sum(node.capacity for node in groups["D"])
     alternatives = []
+    replacement_failure_counts = Counter()
+    replacement_combinations = Counter()
+    feasible_replacements = 0
     for target in range(len(case.targets)):
         valid = 0
+        target_failures = Counter()
+        target_combinations = Counter()
+        target_feasible = 0
+        candidates = []
         for d in range(len(groups["D"])):
             if d == certificate.command_by_target[target]:
                 continue
@@ -72,11 +80,28 @@ def static_environment_diagnostics(case: SyntheticCase,
             commands[target] = d
             evaluation = evaluate_solution(case, ConstructionSolution(
                 certificate.sensor_by_target, tuple(commands), certificate.attackers_by_target))
-            if not any(item["code"] in ("SOLUTION_R_LINK", "SOLUTION_C_LINK", "SOLUTION_CAPACITY")
-                       for item in evaluation.violations):
+            reasons = tuple(sorted({item["code"] for item in evaluation.violations}))
+            structural = not any(code in ("SOLUTION_R_LINK", "SOLUTION_C_LINK",
+                                          "SOLUTION_CAPACITY") for code in reasons)
+            if structural:
                 valid += 1
+            if evaluation.feasible:
+                target_feasible += 1
+                feasible_replacements += 1
+            for code in reasons:
+                target_failures[code] += 1
+                replacement_failure_counts[code] += 1
+            combination = "+".join(reasons) if reasons else "FEASIBLE"
+            target_combinations[combination] += 1
+            replacement_combinations[combination] += 1
+            candidates.append({"replacement_d_id": groups["D"][d].resource_id,
+                               "violation_codes": list(reasons), "feasible": evaluation.feasible})
         alternatives.append({"target_id": case.targets[target].target_id,
-                             "structural_d_replacements": valid})
+                             "structural_d_replacements": valid,
+                             "fully_feasible_replacements": target_feasible,
+                             "failure_counts_by_code": dict(sorted(target_failures.items())),
+                             "failure_combinations": dict(sorted(target_combinations.items())),
+                             "candidates": candidates})
     feasible_swaps = 0
     for first in range(len(case.targets)):
         for second in range(first + 1, len(case.targets)):
@@ -105,6 +130,11 @@ def static_environment_diagnostics(case: SyntheticCase,
             "single_d_replacements": alternatives,
             "single_d_replacements_total": sum(item["structural_d_replacements"]
                                                for item in alternatives),
+            "single_d_replacement_candidates_total": sum(len(item["candidates"])
+                                                         for item in alternatives),
+            "single_d_replacements_fully_feasible_total": feasible_replacements,
+            "single_d_replacement_failure_counts_by_code": dict(sorted(replacement_failure_counts.items())),
+            "single_d_replacement_failure_combinations": dict(sorted(replacement_combinations.items())),
             "feasible_two_target_d_swaps": feasible_swaps,
             "certificate_target_probabilities": [
                 {"target_id": target.target_id, "probability": witness.target_probabilities[j],

@@ -23,6 +23,27 @@ def _csv(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def _front_statistics(path: Path, expected_size: int) -> dict:
+    verification = _json(path / "verification.json")
+    checked, passed = verification.get("checked"), verification.get("passed")
+    if (verification.get("valid") is not True or type(checked) is not int or
+            type(passed) is not int or checked != passed or checked != expected_size):
+        raise ValueError(f"{path}: 最终第一非支配层独立复核失败或计数不一致")
+    front = _json(path / "final_front.json")
+    if len(front) != expected_size:
+        raise ValueError(f"{path}: final_front.json 与最终第一非支配层规模不一致")
+    return {
+        "verification_passed": passed, "verification_valid": verification["valid"],
+        "final_front_unique_s_assignments": len({tuple(item["solution"]["sensor_by_target"])
+                                                   for item in front}),
+        "final_front_unique_d_assignments": len({tuple(item["solution"]["command_by_target"])
+                                                   for item in front}),
+        "final_front_unique_a_assignments": len({
+            tuple(tuple(group) for group in item["solution"]["attackers_by_target"])
+            for item in front}),
+    }
+
+
 def _figures(folder: Path, runs: list[tuple[dict, Path]]) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -118,6 +139,7 @@ def run_batch(output_root: Path = ROOT / "outputs/nsga2_batches") -> Path:
     for instance in instances:
         path = run_saved_instance(instance.parent, settings, 7, folder / "runs")
         summary = _json(path / "run_summary.json")
+        front_statistics = _front_statistics(path, summary["counts"]["final_front_size"])
         runs.append((summary, path))
         rows.append({"instance_id": summary["instance_id"], "environment_seed": summary["environment_seed"],
                      "search_seed": 7, "evaluations": 500,
@@ -127,14 +149,15 @@ def run_batch(output_root: Path = ROOT / "outputs/nsga2_batches") -> Path:
                      "final_feasible": summary["counts"]["final_feasible_population"],
                      "final_front_size": summary["counts"]["final_front_size"],
                      "final_front_unique": summary["counts"]["final_front_unique_solutions"],
+                     **front_statistics,
                      "d_capacity_margin": summary["environment"]["d_capacity_margin"],
                      "d_saturated": summary["environment"]["d_saturated_in_certificate"],
                      "single_d_replacements": summary["environment"]["single_d_replacements_total"],
                      "feasible_d_swaps": summary["environment"]["feasible_two_target_d_swaps"],
-                     "verification_passed": summary["verification_evaluations"],
-                     "verification_valid": summary["status"] == "budget_exhausted",
                      "run_directory": str(path.relative_to(folder))})
     repeat = run_saved_instance(instances[0].parent, settings, 7, folder / "repeat")
+    repeat_summary = _json(repeat / "run_summary.json")
+    _front_statistics(repeat, repeat_summary["counts"]["final_front_size"])
     original_path = runs[0][1]
     reproducible = all((original_path / name).read_bytes() == (repeat / name).read_bytes()
                        for name in ("final_population.json", "final_front.json", "trace.csv",
@@ -157,6 +180,9 @@ def run_batch(output_root: Path = ROOT / "outputs/nsga2_batches") -> Path:
                       f"{row['feasible_evaluated']}/500 | {row['final_feasible']}/20 | "
                       f"{row['final_front_size']} | "
                       f"{row['final_front_unique']} | "
+                      f"{row['final_front_unique_s_assignments']} | "
+                      f"{row['final_front_unique_d_assignments']} | "
+                      f"{row['final_front_unique_a_assignments']} | "
                       f"{row['d_capacity_margin']} | {row['single_d_replacements']} | "
                       f"{row['feasible_d_swaps']} | {row['verification_passed']} |" for row in rows)
     (folder / "analysis_report.md").write_text(
@@ -164,8 +190,9 @@ def run_batch(output_root: Path = ROOT / "outputs/nsga2_batches") -> Path:
         "每个实例使用现有 L3 证书、种群20、搜索种子7、预算500 FE；未重新生成或改写实例。"
         "本批次用于环境检查，不作 MOSA/NSGA-II 性能优劣结论。\n\n"
         "| 环境种子 | 初始可行 | 过程中可行 | 最终可行 | 最终可行第一层 | 第一层唯一方案 | "
-        "D容量余量 | 单目标D替代数 | 可行双目标D交换数 | 独立复核通过 |\n"
-        "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n" + table + "\n\n"
+        "唯一S分配 | 唯一D分配 | 唯一A分配 | D容量余量 | 单目标D替代数 | "
+        "可行双目标D交换数 | 独立复核通过 |\n"
+        "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n" + table + "\n\n"
         f"环境1001重复运行的非时间输出完全一致：{reproducible}。各实例详细违反代码、"
         "资源负载和目标概率见各自的 run_summary.json；图表见本目录 PNG/SVG。"
         "单种子结果不构成正式算法比较。\n", encoding="utf-8")

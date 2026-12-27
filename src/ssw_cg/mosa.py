@@ -1,0 +1,202 @@
+"""Basic archive-based MOSA baseline; deliberately not an AMOSA reproduction."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from math import exp, isfinite
+from random import Random
+from time import perf_counter
+from typing import Callable
+
+from .evaluation import evaluate_solution
+from .models import ConstructionSolution, SyntheticCase
+from .pareto import ArchiveMember, ParetoArchive, canonical, dominates
+
+ALGORITHM_VERSION = "mosa_baseline_v1"
+Proposer = Callable[[SyntheticCase, ConstructionSolution, Random], ConstructionSolution]
+
+
+@dataclass(frozen=True)
+class MOSAConfig:
+    max_evaluations: int = 200
+    initial_temperature: float = 1.0
+    min_temperature: float = 0.001
+    cooling_factor: float = 0.95
+    proposals_per_temperature: int = 10
+    max_temperature_steps: int = 500
+    hard_limit: int = 30
+    soft_limit: int = 45
+    trace_interval: int = 20
+    mode: str = "mosa_baseline"
+
+    def validate(self) -> None:
+        for name in ("max_evaluations", "proposals_per_temperature", "max_temperature_steps",
+                     "hard_limit", "soft_limit", "trace_interval"):
+            value = getattr(self, name)
+            if type(value) is not int or value < 1:
+                raise ValueError(f"{name} must be a positive integer")
+        if self.hard_limit > self.soft_limit:
+            raise ValueError("hard_limit must not exceed soft_limit")
+        if (not all(type(x) in (int, float) and isfinite(x) for x in
+                    (self.initial_temperature, self.min_temperature, self.cooling_factor)) or
+                not 0 < self.min_temperature < self.initial_temperature or
+                not 0 < self.cooling_factor < 1):
+            raise ValueError("invalid temperature schedule")
+        if self.mode != "mosa_baseline":
+            raise ValueError("only mosa_baseline is implemented")
+
+
+@dataclass(frozen=True)
+class MOSAResult:
+    archive: tuple[ArchiveMember, ...]
+    evaluations: int
+    verification_evaluations: int
+    search_seed: int
+    status: str
+    counts: dict[str, int]
+    trace: tuple[dict, ...]
+    verification: dict
+    elapsed_seconds: float
+    config: MOSAConfig
+
+
+def propose_neighbor(case: SyntheticCase, current: ConstructionSolution, rng: Random) -> ConstructionSolution:
+    """One generic discrete assignment change; all constraints remain the evaluator's job."""
+    j = rng.randrange(len(case.targets))
+    sensors = list(current.sensor_by_target)
+    commands = list(current.command_by_target)
+    attacks = [list(group) for group in current.attackers_by_target]
+    counts = {kind: sum(node.resource_type == kind for node in case.resources) for kind in "SDA"}
+    kind = rng.choice("SDA")
+    if kind == "S" and counts["S"] > 1:
+        alternatives = [s for s in range(counts["S"]) if s != sensors[j]]
+        sensors[j] = rng.choice(alternatives)
+    elif kind == "D" and counts["D"] > 1:
+        alternatives = [d for d in range(counts["D"]) if d != commands[j]]
+        commands[j] = rng.choice(alternatives)
+    elif kind == "A":
+        available = [a for a in range(counts["A"]) if a not in attacks[j]]
+        actions = (["add"] if available else []) + (["remove"] if len(attacks[j]) > 1 else [])
+        if available and attacks[j]:
+            actions.append("replace")
+        if actions:
+            action = rng.choice(actions)
+            if action == "add":
+                attacks[j].append(rng.choice(available))
+            elif action == "remove":
+                attacks[j].remove(rng.choice(attacks[j]))
+            else:
+                attacks[j][rng.randrange(len(attacks[j]))] = rng.choice(available)
+    return ConstructionSolution(tuple(sensors), tuple(commands), tuple(tuple(sorted(group)) for group in attacks))
+
+
+def verify_archive(case: SyntheticCase, members: tuple[ArchiveMember, ...]) -> dict:
+    errors = []
+    seen = set()
+    seen_vectors = set()
+    for index, member in enumerate(members):
+        fresh = evaluate_solution(case, member.solution)
+        recorded = (member.evaluation.strike_benefit, member.evaluation.resource_cost,
+                    member.evaluation.damage_threat)
+        actual = (fresh.strike_benefit, fresh.resource_cost, fresh.damage_threat)
+        if (not fresh.feasible or not member.evaluation.feasible or
+                canonical(member.solution) != member.solution or
+                member.vector is None or len(member.vector) != 3 or
+                any(not isfinite(value) for value in member.vector) or
+                fresh.minimization_vector is None or
+                any(abs(a - b) > 1e-8 for a, b in zip(fresh.minimization_vector, member.vector)) or
+                any(value is None or not isfinite(value) for value in recorded) or
+                any(abs(a - b) > 1e-8 for a, b in zip(actual, recorded))):
+            errors.append({"index": index, "reason": "solution/objective mismatch"})
+        if member.solution in seen:
+            errors.append({"index": index, "reason": "duplicate solution"})
+        seen.add(member.solution)
+        if member.vector in seen_vectors:
+            errors.append({"index": index, "reason": "duplicate objective vector"})
+        seen_vectors.add(member.vector)
+        if (member.vector is not None and len(member.vector) == 3 and
+                all(isfinite(value) for value in member.vector) and
+                any(other.vector is not None and len(other.vector) == 3 and
+                    all(isfinite(value) for value in other.vector) and
+                    dominates(other.vector, member.vector)
+                    for j, other in enumerate(members) if j != index)):
+            errors.append({"index": index, "reason": "dominated archive member"})
+    return {"checked": len(members), "passed": len(members) - len({e["index"] for e in errors}),
+            "valid": not errors, "errors": errors}
+
+
+def run_mosa(case: SyntheticCase, config: MOSAConfig, search_seed: int,
+             initial_solution: ConstructionSolution | None,
+             proposer: Proposer = propose_neighbor) -> MOSAResult:
+    config.validate()
+    if type(search_seed) is not int:
+        raise ValueError("search_seed must be an integer")
+    if initial_solution is None:
+        raise ValueError("a verified initial solution is required")
+    start = perf_counter()
+    current_eval = evaluate_solution(case, initial_solution)
+    if not current_eval.feasible:
+        raise ValueError("initial solution is not feasible")
+    initial = canonical(initial_solution)
+    rng = Random(search_seed)
+    archive = ParetoArchive(config.hard_limit, config.soft_limit)
+    archive.insert(ArchiveMember(initial, current_eval))
+    current = initial
+    evaluations = 1  # initialization counts toward the search budget
+    counts = {"proposals": 0, "structural_invalid": 0, "model_infeasible": 0,
+              "same_proposals": 0, "feasible_proposals": 0, "accepted": 0,
+              "archive_inserted": 0}
+    trace = []
+    temperature = config.initial_temperature
+    steps = 0
+    while (evaluations < config.max_evaluations and steps < config.max_temperature_steps
+           and temperature >= config.min_temperature):
+        for _ in range(config.proposals_per_temperature):
+            if evaluations >= config.max_evaluations:
+                break
+            proposal = proposer(case, current, rng)
+            candidate_eval = evaluate_solution(case, proposal)
+            evaluations += 1
+            counts["proposals"] += 1
+            if not candidate_eval.structure_valid:
+                counts["structural_invalid"] += 1
+            elif not candidate_eval.feasible:
+                counts["model_infeasible"] += 1
+            elif canonical(proposal) == current:
+                counts["same_proposals"] += 1
+            else:
+                counts["feasible_proposals"] += 1
+                candidate = canonical(proposal)
+                if archive.insert(ArchiveMember(candidate, candidate_eval)):
+                    counts["archive_inserted"] += 1
+                vector, current_vector = candidate_eval.minimization_vector, current_eval.minimization_vector
+                if not dominates(current_vector, vector):
+                    accept = True  # improving or incomparable
+                else:
+                    deterioration = sum(max(0, (new - old) / max(1, abs(old)))
+                                        for old, new in zip(current_vector, vector))
+                    accept = rng.random() < exp(-deterioration / temperature)
+                if accept:
+                    current, current_eval = candidate, candidate_eval
+                    counts["accepted"] += 1
+            if evaluations % config.trace_interval == 0 or evaluations == config.max_evaluations:
+                trace.append({"evaluations": evaluations, "temperature": temperature,
+                              "archive_size": len(archive.members),
+                              "feasible_proposals": counts["feasible_proposals"],
+                              "model_infeasible": counts["model_infeasible"],
+                              "structural_invalid": counts["structural_invalid"]})
+        temperature *= config.cooling_factor
+        steps += 1
+    if not trace or trace[-1]["evaluations"] != evaluations:
+        trace.append({"evaluations": evaluations, "temperature": temperature,
+                      "archive_size": len(archive.members),
+                      "feasible_proposals": counts["feasible_proposals"],
+                      "model_infeasible": counts["model_infeasible"],
+                      "structural_invalid": counts["structural_invalid"]})
+    members = tuple(archive.members)
+    verification = verify_archive(case, members)
+    status = ("verification_failed" if not verification["valid"] else
+              "budget_exhausted" if evaluations == config.max_evaluations else
+              "temperature_limit")
+    counts["archive_truncations"] = archive.truncations
+    return MOSAResult(members, evaluations, len(members), search_seed, status, counts,
+                      tuple(trace), verification, perf_counter() - start, config)

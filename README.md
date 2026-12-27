@@ -1,6 +1,6 @@
 # ssw_cg：杀伤网构建合成实验环境
 
-本项目为静态单周期杀伤网构建研究生成合成实例，并提供统一的方案约束检查与三目标评价。基础规模是 10 个侦察节点 S、4 个指控节点 D、12 个打击节点 A、20 个目标 T；允许关系由两张二值矩阵 R（S×D）和 C（D×A）表示。尚未运行 MOSA、算法对比或 Pareto 结果实验。
+本项目为静态单周期杀伤网构建研究生成合成实例，并提供统一的方案约束检查、三目标评价和基础档案式 MOSA 小规模预实验。基础规模是 10 个侦察节点 S、4 个指控节点 D、12 个打击节点 A、20 个目标 T；允许关系由两张二值矩阵 R（S×D）和 C（D×A）表示。
 
 ## 第一次使用
 
@@ -17,3 +17,7 @@
 ## 方案评价接口
 
 `ConstructionSolution` 按目标记录 S、D 索引和非空 A 索引集合；也可通过 `ConstructionSolution.from_certificate(check["certificate"])` 转换第一阶段证书。调用 `evaluate_solution(case, solution)` 可得到结构合法性、可行性、逐目标成功概率、原始三目标值和最小化向量 `(-f1,f2,f3)`。结构完整但违反关系、容量或门限时仍返回目标值，并标记 `feasible=False`；结构错误时不计算目标值。详见[数据与评价口径](docs/02_数据说明.md)。
+
+## 基础 MOSA 预实验
+
+已有已验证实例时，在 PowerShell 运行 `conda run --no-capture-output -n ssw python -m ssw_cg.preexperiment --evaluations 200 --seed 7`。结果单独写入 `outputs/preexperiments/`，包含档案复核记录。该算法是基础档案式 MOSA，不是原始 AMOSA 复现；用法和统计口径见[第三阶段说明](docs/04_第三阶段说明.md)。

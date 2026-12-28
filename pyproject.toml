@@ -7,7 +7,7 @@ name = "ssw-cg"
 version = "1.0.0"
 description = "静态杀伤网合成实验实例生成与分层核验"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["numpy>=2.4,<2.5", "scipy>=1.17,<1.18", "matplotlib>=3.11,<3.12"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

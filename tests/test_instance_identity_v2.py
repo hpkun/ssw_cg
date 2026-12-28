@@ -87,6 +87,8 @@ def test_a10_infeasible_fixed_seed_fails_without_retry(config_v2):
 
 
 def test_failed_batch_records_seed_and_does_not_publish_latest(tmp_path, config_v2):
+    config_v2 = deepcopy(config_v2)
+    config_v2["seeds"] = [1001, *(seed for seed in config_v2["seeds"] if seed != 1001)][:10]
     with pytest.raises(RuntimeError, match="种子 1001"):
         generate_batch_v2(config_v2, quick=True, root=tmp_path)
     batch = next((tmp_path / "batches_v2").iterdir())

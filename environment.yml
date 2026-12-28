@@ -2,4 +2,6 @@ name: ssw
 dependencies:
   - python=3.11
   - pytest
-  - matplotlib
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - matplotlib=3.11.2

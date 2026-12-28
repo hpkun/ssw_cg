@@ -29,3 +29,9 @@
 ## V2 四层任务环境
 
 新数学模型采用四张固定任务关系矩阵、每目标多 S/D/A 节点分配和多路径概率，先以独立模块完成生成、评价与 L1/L2/L3 核验。运行 `conda run --no-capture-output -n ssw python -m ssw_cg.v2_cli quick` 可生成一份 V2 实例；将 `quick` 换为 `batch` 可生成默认十份，换为 `validate` 可复核已有 V2 实例。V2 数据保存在 `outputs/instances_v2/`，配置位于 [default_v2.json](configs/default_v2.json)。原菜单和 MOSA/NSGA-II 仍使用 V1；字段、公式和运行口径见 [V2 环境说明](docs/06_V2四层任务环境.md)。
+
+## 前四阶段：环境冻结与中性算法基准
+
+V2 固定环境已按预先声明的种子顺序完成盘点，现行十份实例及哈希见[环境冻结记录](docs/08_V2环境冻结记录.md)。算法实验使用独立的非作战中性资源分配基准，不调用 V2 任务评价器，也不改变 V1 算法。基准配置见 [benchmark_experiment.json](configs/benchmark_experiment.json)，运行和结果说明见[中性基准实验说明](docs/09_中性基准实验说明.md)。
+
+PowerShell 中运行 `./run_benchmark.ps1 -Action Smoke` 可做小规模试跑；`Pilot`、`Formal`、`Analyze` 和 `Tests` 分别执行预实验、正式实验、结果分析和测试。脚本使用 `ssw` Conda 环境并把日志与结果留在 `outputs/benchmark_experiments_v2/`。本次实际正式实验的可读摘要在[正式实验报告](outputs/benchmark_experiments_v2/formal/20261228_151615_303931/formal_report.md)。

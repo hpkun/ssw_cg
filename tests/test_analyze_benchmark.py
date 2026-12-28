@@ -1,0 +1,52 @@
+import csv
+import json
+
+import pytest
+
+from ssw_cg.analyze_benchmark import analyze, hypervolume_3d, igd_plus, normalize
+from ssw_cg.benchmark_models import (BenchmarkCandidate, evaluate_benchmark,
+                                     make_benchmark_instance)
+from ssw_cg.experiment_benchmark import load_experiment_config, run_experiment
+
+
+def test_hand_checked_hv_igd_and_normalization():
+    assert hypervolume_3d([(.2, .3, .4)], (1, 1, 1)) == pytest.approx(.336)
+    assert hypervolume_3d([(.2, .5, .5), (.5, .2, .5)], (1, 1, 1)) == pytest.approx(.275)
+    assert hypervolume_3d([(.2, .3, .4), (.2, .3, .4), (.5, .6, .7)],
+                          (1, 1, 1)) == pytest.approx(.336)
+    assert hypervolume_3d([], (1, 1, 1)) == 0
+    with pytest.raises(ValueError):
+        hypervolume_3d([(.2, .3, .4)], (.2, 1, 1))
+    assert igd_plus([(.5, .2)], [(.2, .1)]) == pytest.approx((.3 ** 2 + .1 ** 2) ** .5)
+    assert igd_plus([(.1, .1)], [(.2, .2)]) == 0
+    assert normalize((2, 3, 4), (1, 3, 0), (3, 3, 8)) == (.5, 0, .5)
+    with pytest.raises(ValueError):
+        normalize((4, 3, 4), (1, 3, 0), (3, 3, 8))
+
+
+def test_neutral_evaluator_capacity_and_objectives():
+    instance = make_benchmark_instance(4)
+    overloaded = BenchmarkCandidate((0,) * instance.decision_dimension)
+    result = evaluate_benchmark(instance, overloaded)
+    assert not result.feasible and result.violation_degree > 0
+    assert len(result.objective_vector) == 3
+
+
+def test_smoke_output_reanalysis_and_saved_front_integrity(tmp_path):
+    config = load_experiment_config()
+    folder = run_experiment("smoke", config, root=tmp_path)
+    analysis_dir = analyze(folder)
+    with (folder / "run_summary.csv").open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 2 and {row["algorithm"] for row in rows} == {"MOSA", "NSGA-II"}
+    assert all(int(row["FE"]) == 50 and row["status"] == "passed" for row in rows)
+    with (analysis_dir / "metrics_by_run.csv").open(encoding="utf-8-sig", newline="") as stream:
+        metrics = list(csv.DictReader(stream))
+    assert len(metrics) == 2 and all(float(row["HV"]) > 0 for row in metrics)
+    first = (folder / "final_fronts.jsonl").read_text(encoding="utf-8").splitlines()
+    tampered = json.loads(first[0])
+    tampered["objective_vector"][0] += 1
+    first[0] = json.dumps(tampered)
+    (folder / "final_fronts.jsonl").write_text("\n".join(first) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="independent recheck"):
+        analyze(folder)

@@ -1,0 +1,23 @@
+{
+  "schema_version": "neutral_benchmark_experiment_v1",
+  "instances": [
+    {"seed": 2001, "resources": 5, "jobs": 10},
+    {"seed": 2002, "resources": 6, "jobs": 12},
+    {"seed": 2003, "resources": 7, "jobs": 14},
+    {"seed": 2004, "resources": 8, "jobs": 16},
+    {"seed": 2005, "resources": 9, "jobs": 18},
+    {"seed": 2006, "resources": 5, "jobs": 10},
+    {"seed": 2007, "resources": 6, "jobs": 12},
+    {"seed": 2008, "resources": 7, "jobs": 14},
+    {"seed": 2009, "resources": 8, "jobs": 16},
+    {"seed": 2010, "resources": 9, "jobs": 18}
+  ],
+  "pilot_instance_seeds": [2001, 2003, 2005],
+  "pilot_fe_grid": [500, 1000, 2000],
+  "pilot_search_seeds": [7, 17, 27, 37, 47],
+  "formal_search_seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+  "formal_fe": 2000,
+  "checkpoint_count": 10,
+  "mosa": {"initial_temperature": 1.0, "cooling": 0.95, "min_temperature": 0.001, "proposals_per_temperature": 10, "archive_capacity": 50},
+  "nsga2": {"population_size": 20, "crossover_probability": 0.9, "mutation_probability": 0.08, "archive_capacity": 50}
+}

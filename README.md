@@ -35,3 +35,6 @@
 V2 固定环境已按预先声明的种子顺序完成盘点，现行十份实例及哈希见[环境冻结记录](docs/08_V2环境冻结记录.md)。算法实验使用独立的非作战中性资源分配基准，不调用 V2 任务评价器，也不改变 V1 算法。基准配置见 [benchmark_experiment.json](configs/benchmark_experiment.json)，运行和结果说明见[中性基准实验说明](docs/09_中性基准实验说明.md)。
 
 PowerShell 中运行 `./run_benchmark.ps1 -Action Smoke` 可做小规模试跑；`Pilot`、`Formal`、`Analyze` 和 `Tests` 分别执行预实验、正式实验、结果分析和测试。脚本使用 `ssw` Conda 环境并把日志与结果留在 `outputs/benchmark_experiments_v2/`。本次实际正式实验的可读摘要在[正式实验报告](outputs/benchmark_experiments_v2/formal/20261228_151615_303931/formal_report.md)。
+
+NSGA-II 标准基线核查和 9×18 至 14×28 的四档扩展对照采用独立配置，运行命令、统计口径及实际结果见[扩展规模实验说明](docs/10_NSGA-II基线核查与扩展规模实验.md)。
+本轮 240 次正式运行及分规模统计、图表见[扩展实验正式报告](outputs/benchmark_experiments_v2/formal/20261228_163813_065664/formal_report.md)。

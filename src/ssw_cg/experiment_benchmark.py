@@ -21,7 +21,9 @@ DEFAULT_EXPERIMENT_CONFIG = ROOT / "configs/benchmark_experiment.json"
 OUTPUT_ROOT = ROOT / "outputs/benchmark_experiments_v2"
 RUN_FIELDS = ("instance_id", "algorithm", "search_seed", "FE", "preprocessing_seconds",
               "search_seconds", "verification_seconds", "front_size", "feasible_rate",
-              "verification_passed", "objective_min", "objective_max", "status")
+              "verification_passed", "objective_min", "objective_max",
+              "initial_feasible", "final_population_feasible", "front_source",
+              "parameters_json", "status")
 SOURCE_NAMES = ("benchmark_models.py", "pareto_benchmark.py", "mosa_benchmark.py",
                 "nsga2_benchmark.py", "experiment_benchmark.py", "analyze_benchmark.py")
 
@@ -46,8 +48,17 @@ def load_experiment_config(path: Path = DEFAULT_EXPERIMENT_CONFIG) -> dict:
         raise ValueError("Pilot instance seed not in frozen instance list")
     for key in ("pilot_fe_grid", "pilot_search_seeds", "formal_search_seeds"):
         values = config[key]
-        if not isinstance(values, list) or not values or any(type(v) is not int or v < 1 for v in values):
+        if (not isinstance(values, list) or not values or
+                any(type(v) is not int or v < 1 for v in values) or
+                len(set(values)) != len(values)):
             raise ValueError(f"Invalid {key}")
+    if len(config["pilot_instance_seeds"]) != len(set(config["pilot_instance_seeds"])):
+        raise ValueError("Duplicate pilot instance seeds")
+    scale_groups = {(spec["resources"], spec["jobs"]) for spec in specs}
+    if scale_groups == {(9, 18), (10, 20), (12, 24), (14, 28)}:
+        if any(sum((spec["resources"], spec["jobs"]) == group for spec in specs) != 10
+               for group in scale_groups):
+            raise ValueError("Extended benchmark requires ten instances per scale")
     if config["formal_fe"] is not None and (type(config["formal_fe"]) is not int or
                                              config["formal_fe"] < 1):
         raise ValueError("Invalid formal FE")
@@ -150,6 +161,12 @@ def run_experiment(mode: str, config: dict, *, root: Path = OUTPUT_ROOT,
                                 "verification_passed": result.verification_passed,
                                 "objective_min": json.dumps(result.feasible_objective_min),
                                 "objective_max": json.dumps(result.feasible_objective_max),
+                                "initial_feasible": result.parameters.get("initial_feasible", ""),
+                                "final_population_feasible": result.parameters.get(
+                                    "final_population_feasible", ""),
+                                "front_source": result.parameters.get(
+                                    "final_front_source", "historical_pareto_archive"),
+                                "parameters_json": json.dumps(result.parameters, sort_keys=True),
                                 "status": "passed"})
                             for member in result.final_front:
                                 fronts.write(json.dumps({

@@ -90,7 +90,13 @@ def _run_key(item: dict) -> tuple[str, str, int, int]:
             int(item.get("FE_budget", item["FE"])))
 
 
-def _paired_statistics(rows: list[dict], instance_ids: list[str]) -> list[dict]:
+def _scale_id(spec: dict) -> str:
+    names = {(9, 18): "S0", (10, 20): "S1", (12, 24): "S2", (14, 28): "S3"}
+    pair = (spec["resources"], spec["jobs"])
+    return f"{names.get(pair, 'N')}_R{pair[0]}_J{pair[1]}"
+
+
+def _paired_statistics(rows: list[dict], instance_ids: list[str], scale_id: str) -> list[dict]:
     tests = []
     for metric, direction in (("HV", "higher"), ("IGD_plus", "lower"),
                               ("search_seconds", "lower")):
@@ -110,14 +116,19 @@ def _paired_statistics(rows: list[dict], instance_ids: list[str]) -> list[dict]:
         rank_sum = sum(ranks) if nonzero else 0.0
         effect = (sum(rank for rank, value in zip(ranks, nonzero) if value > 0) -
                   sum(rank for rank, value in zip(ranks, nonzero) if value < 0)) / rank_sum if rank_sum else 0.0
-        rng = Random(f"paired_bootstrap:{metric}")
+        rng = Random(f"paired_bootstrap:{scale_id}:{metric}")
         boot = [median([differences[rng.randrange(len(differences))]
                         for _ in differences]) for _ in range(2000)]
-        tests.append({"metric": metric, "direction": direction, "unit": "instance median",
+        tests.append({"scale_id": scale_id, "metric": metric, "direction": direction,
+                      "unit": "instance median",
                       "n_instances": len(pairs), "mosa_minus_nsga2_median": median(differences),
                       "ci95_low": float(np.quantile(boot, 0.025)),
                       "ci95_high": float(np.quantile(boot, 0.975)),
                       "wilcoxon_p": p, "rank_biserial_effect": effect})
+    return tests
+
+
+def _holm_adjust(tests: list[dict]) -> None:
     ordered = sorted(range(len(tests)), key=lambda index: tests[index]["wilcoxon_p"])
     corrected = [0.0] * len(tests)
     running = 0.0
@@ -126,7 +137,6 @@ def _paired_statistics(rows: list[dict], instance_ids: list[str]) -> list[dict]:
         corrected[index] = running
     for row, value in zip(tests, corrected):
         row["holm_p"] = value
-    return tests
 
 
 def _save_figure(fig: plt.Figure, folder: Path, stem: str) -> None:
@@ -170,51 +180,66 @@ def _formal_figures(folder: Path, config: dict, metrics: list[dict],
     fig.tight_layout()
     _save_figure(fig, figures, "fig01_pareto_fronts")
 
-    fig, ax = plt.subplots(figsize=(8, 5))
-    for algorithm in colors:
-        fes = sorted({row["FE"] for row in progress_metrics if row["algorithm"] == algorithm})
-        values = [[row["HV"] for row in progress_metrics
-                   if row["algorithm"] == algorithm and row["FE"] == fe] for fe in fes]
-        ax.plot(fes, [median(group) for group in values], label=algorithm,
-                color=colors[algorithm])
-        ax.fill_between(fes, [np.quantile(group, .25) for group in values],
-                        [np.quantile(group, .75) for group in values],
-                        alpha=.18, color=colors[algorithm])
-    ax.set(xlabel="Function evaluations (FE)", ylabel="Hypervolume",
-           title="HV convergence: median and IQR")
-    ax.legend()
-    ax.grid(alpha=.25)
+    scale_ids = sorted({row["scale_id"] for row in metrics})
+    columns = 2 if len(scale_ids) > 1 else 1
+    rows = (len(scale_ids) + columns - 1) // columns
+    fig, axes = plt.subplots(rows, columns, figsize=(12, 4 * rows), squeeze=False)
+    for ax, scale_id in zip(axes.flat, scale_ids):
+        for algorithm in colors:
+            fes = sorted({row["FE"] for row in progress_metrics
+                          if row["scale_id"] == scale_id and row["algorithm"] == algorithm})
+            values = [[row["HV"] for row in progress_metrics
+                       if row["scale_id"] == scale_id and row["algorithm"] == algorithm
+                       and row["FE"] == fe] for fe in fes]
+            ax.plot(fes, [median(group) for group in values], label=algorithm,
+                    color=colors[algorithm])
+            ax.fill_between(fes, [np.quantile(group, .25) for group in values],
+                            [np.quantile(group, .75) for group in values],
+                            alpha=.18, color=colors[algorithm])
+        ax.set(xlabel="Function evaluations (FE)", ylabel="Hypervolume",
+               title=f"{scale_id}: median and IQR")
+        ax.legend()
+        ax.grid(alpha=.25)
+    for ax in list(axes.flat)[len(scale_ids):]:
+        ax.set_visible(False)
+    fig.tight_layout()
     _save_figure(fig, figures, "fig02_hv_convergence")
 
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+    fig, axes = plt.subplots(1, 3, figsize=(16, 5))
     for ax, metric, label in zip(axes, ("HV", "IGD_plus", "search_seconds"),
                                  ("HV ↑", "IGD+ ↓", "Search seconds ↓")):
-        data = [[row[metric] for row in metrics if row["algorithm"] == algorithm]
-                for algorithm in colors]
-        ax.boxplot(data, tick_labels=list(colors), showmeans=False)
+        groups = [(scale_id, algorithm) for scale_id in scale_ids for algorithm in colors]
+        data = [[row[metric] for row in metrics if row["scale_id"] == scale_id and
+                 row["algorithm"] == algorithm] for scale_id, algorithm in groups]
+        boxes = ax.boxplot(data, tick_labels=[f"{s.split('_')[0]}\n{a}" for s, a in groups],
+                           showmeans=False, patch_artist=True)
+        for box, (_, algorithm) in zip(boxes["boxes"], groups):
+            box.set_facecolor(colors[algorithm])
+            box.set_alpha(.55)
         ax.set_title(label)
         ax.grid(axis="y", alpha=.2)
     fig.tight_layout()
     _save_figure(fig, figures, "fig03_metric_boxplots")
 
-    fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
-    ids = [make_benchmark_instance(spec["seed"], spec["resources"], spec["jobs"]).instance_id
-           for spec in specs]
-    for ax, metric in zip(axes, ("HV", "IGD_plus")):
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+    for ax, metric in zip(axes, ("HV", "IGD_plus", "search_seconds")):
         for algorithm in colors:
             series = [median(row[metric] for row in metrics
-                             if row["instance_id"] == instance_id and
-                             row["algorithm"] == algorithm) for instance_id in ids]
-            ax.plot(range(len(ids)), series, marker="o", label=algorithm,
+                             if row["scale_id"] == scale_id and
+                             row["algorithm"] == algorithm) for scale_id in scale_ids]
+            ax.plot(range(len(scale_ids)), series, marker="o", label=algorithm,
                     color=colors[algorithm])
         ax.set_ylabel(metric)
         ax.grid(alpha=.2)
         ax.legend()
-    axes[-1].set_xticks(range(len(ids)), [str(spec["seed"]) for spec in specs])
-    axes[-1].set_xlabel("Neutral instance seed")
+        ax.set_xticks(range(len(scale_ids)), [scale_id.split("_")[0] for scale_id in scale_ids])
+        ax.set_xlabel("Neutral scale")
     fig.tight_layout()
     _save_figure(fig, figures, "fig04_instance_comparison")
 
+    largest = max(specs, key=lambda spec: (spec["jobs"], spec["seed"]))
+    instance = make_benchmark_instance(largest["seed"], largest["resources"], largest["jobs"])
+    instance_id = instance.instance_id
     candidate_rows = [row for key, values in fronts.items()
                       if key[0] == instance_id and key[1] == "MOSA" for row in values]
     chosen = min(candidate_rows, key=lambda row: sum(row["objective_vector"]))
@@ -252,6 +277,7 @@ def analyze(folder: Path) -> Path:
     instance_specs = {make_benchmark_instance(spec["seed"], spec["resources"],
                                                spec["jobs"]).instance_id: spec
                       for spec in config["instance_specs"]}
+    scale_by_instance = {instance_id: _scale_id(spec) for instance_id, spec in instance_specs.items()}
     bounds = {}
     for instance_id in instance_specs:
         selected = [row for row in summaries if row["instance_id"] == instance_id]
@@ -292,7 +318,10 @@ def analyze(folder: Path) -> Path:
     metrics = []
     for row in summaries:
         key = _run_key(row)
-        metrics.append({"instance_id": key[0], "algorithm": key[1], "search_seed": key[2],
+        spec = instance_specs[key[0]]
+        metrics.append({"instance_id": key[0], "scale_id": scale_by_instance[key[0]],
+                        "resource_count": spec["resources"], "job_count": spec["jobs"],
+                        "algorithm": key[1], "search_seed": key[2],
                         "FE": key[3], "HV": hypervolume_3d(normalized[key], (1.1,) * 3),
                         "IGD_plus": igd_plus(normalized[key], list(references[key[0]])),
                         "search_seconds": float(row["search_seconds"]),
@@ -305,10 +334,15 @@ def analyze(folder: Path) -> Path:
         instance_id, algorithm, seed, budget, fe = key
         points = [normalize(tuple(member["objective_vector"]), *bounds[instance_id])
                   for member in members]
-        progress_metrics.append({"instance_id": instance_id, "algorithm": algorithm,
+        spec = instance_specs[instance_id]
+        progress_metrics.append({"instance_id": instance_id,
+                                 "scale_id": scale_by_instance[instance_id],
+                                 "resource_count": spec["resources"],
+                                 "job_count": spec["jobs"], "algorithm": algorithm,
                                  "search_seed": seed, "FE_budget": budget, "FE": fe,
                                  "HV": hypervolume_3d(points, (1.1,) * 3),
-                                 "IGD_plus": igd_plus(points, list(references[instance_id]))})
+                                 "IGD_plus": igd_plus(points, list(references[instance_id]))
+                                 if points else ""})
     _write_csv(analysis_dir / "progress_metrics.csv", progress_metrics)
     instance_metrics = []
     for instance_id in instance_specs:
@@ -317,40 +351,81 @@ def analyze(folder: Path) -> Path:
                         row["algorithm"] == algorithm]
             for metric in ("HV", "IGD_plus", "search_seconds", "feasible_rate", "front_size"):
                 values = [row[metric] for row in selected]
-                instance_metrics.append({"instance_id": instance_id, "algorithm": algorithm,
+                spec = instance_specs[instance_id]
+                instance_metrics.append({"instance_id": instance_id,
+                                         "scale_id": scale_by_instance[instance_id],
+                                         "resource_count": spec["resources"],
+                                         "job_count": spec["jobs"], "algorithm": algorithm,
                                          "metric": metric, "n_runs": len(values),
                                          "mean": mean(values), "std": stdev(values) if len(values) > 1 else 0.0,
                                          "median": median(values),
                                          "q25": float(np.quantile(values, .25)),
                                          "q75": float(np.quantile(values, .75))})
     _write_csv(analysis_dir / "metrics_by_instance.csv", instance_metrics)
+    scale_summary = []
+    for scale_id in sorted(set(scale_by_instance.values())):
+        for algorithm in ("MOSA", "NSGA-II"):
+            selected = [row for row in metrics if row["scale_id"] == scale_id and
+                        row["algorithm"] == algorithm]
+            for metric in ("HV", "IGD_plus", "search_seconds", "feasible_rate", "front_size"):
+                values = [float(row[metric]) for row in selected]
+                higher = metric in ("HV", "feasible_rate", "front_size")
+                scale_summary.append({"scale_id": scale_id, "resource_count": selected[0]["resource_count"],
+                                      "job_count": selected[0]["job_count"], "algorithm": algorithm,
+                                      "metric": metric,
+                                      "n_instances": len({row["instance_id"] for row in selected}),
+                                      "n_runs": len(values), "mean": mean(values),
+                                      "std": stdev(values) if len(values) > 1 else 0.0,
+                                      "variance": stdev(values) ** 2 if len(values) > 1 else 0.0,
+                                      "median": median(values), "q25": float(np.quantile(values, .25)),
+                                      "q75": float(np.quantile(values, .75)),
+                                      "best": max(values) if higher else min(values),
+                                      "worst": min(values) if higher else max(values)})
+    _write_csv(analysis_dir / "scale_summary.csv", scale_summary)
     if config["mode"] == "formal":
-        tests = _paired_statistics(metrics, list(instance_specs))
+        tests = []
+        for scale_id in sorted(set(scale_by_instance.values())):
+            ids = [instance_id for instance_id in instance_specs
+                   if scale_by_instance[instance_id] == scale_id]
+            tests.extend(_paired_statistics(metrics, ids, scale_id))
+        _holm_adjust(tests)
         _write_csv(analysis_dir / "statistical_tests.csv", tests)
         _formal_figures(folder, config, metrics, normalized, progress_metrics, fronts)
+        scale_ids = sorted(set(scale_by_instance.values()))
+        per_instance_runs = len(config["search_seeds"])
         lines = ["# 中性资源分配基准正式实验结果", "",
                  f"实际完成 {len(metrics)} 次运行；{len(instance_specs)} 个预先固定的中性实例，"
-                 f"两种算法各 {len(config['search_seeds'])} 个配对编号的搜索种子，"
+                 f"每实例每算法 {per_instance_runs} 个配对编号的搜索种子，"
                  f"每次 {config['FE_budgets'][0]} FE。全部最终前沿已从文件独立重新评价。",
-                 "", "## 运行指标", "",
+                 "NSGA-II 的最终前沿来自最后一代种群第一非支配层；过程快照来自历史档案。",
+                 "", "## 逐规模运行指标", "",
                  "每个实例使用同一经验参考前沿、归一化边界和 HV 参考点 (1.1, 1.1, 1.1)。"
                  "经验参考前沿来自两算法正式运行的最终可行非支配解，不是真实理论最优前沿。",
-                 "", "| 指标 | 算法 | mean ± std | median [Q1, Q3] |",
-                 "| --- | --- | ---: | ---: |"]
-        for metric, label in (("HV", "HV ↑"), ("IGD_plus", "IGD+ ↓"),
-                              ("search_seconds", "搜索时间（秒）↓")):
-            for algorithm in ("MOSA", "NSGA-II"):
-                values = [float(row[metric]) for row in metrics if row["algorithm"] == algorithm]
-                lines.append(f"| {label} | {algorithm} | {mean(values):.5f} ± {stdev(values):.5f} | "
-                             f"{median(values):.5f} [{np.quantile(values, .25):.5f}, "
-                             f"{np.quantile(values, .75):.5f}] |")
+                 "不同规模分别归一化，规模间 HV 的绝对差异不直接代表算法能力变化。",
+                 "", "| 规模 | 指标 | 算法 | 实例数/运行数 | mean ± std | median [Q1, Q3] | 最优/最坏 |",
+                 "| --- | --- | --- | ---: | ---: | ---: | ---: |"]
+        for scale_id in scale_ids:
+            for metric, label in (("HV", "HV ↑"), ("IGD_plus", "IGD+ ↓"),
+                                  ("search_seconds", "搜索时间（秒）↓"),
+                                  ("feasible_rate", "可行评价比例 ↑"),
+                                  ("front_size", "最终前沿规模")):
+                for algorithm in ("MOSA", "NSGA-II"):
+                    row = next(item for item in scale_summary if item["scale_id"] == scale_id and
+                               item["metric"] == metric and item["algorithm"] == algorithm)
+                    lines.append(f"| {scale_id} | {label} | {algorithm} | "
+                                 f"{row['n_instances']}/{row['n_runs']} | "
+                                 f"{row['mean']:.5f} ± {row['std']:.5f} | "
+                                 f"{row['median']:.5f} [{row['q25']:.5f}, {row['q75']:.5f}] | "
+                                 f"{row['best']:.5f}/{row['worst']:.5f} |")
         lines += ["", "## 实例级配对检验", "",
-                  "先对每个实例的 10 次运行取中位数，再以 10 个实例为配对单位。"
-                  "差值定义为 MOSA − NSGA-II；置信区间为实例级 bootstrap 95% 区间。",
-                  "", "| 指标 | 中位差 | 95% CI | Wilcoxon p | Holm p | 秩双列效应量 |",
-                  "| --- | ---: | ---: | ---: | ---: | ---: |"]
+                  f"每档规模先对每实例的 {per_instance_runs} 次运行取中位数，再以该档环境实例为配对单位。"
+                  f"共 {len(tests)} 项检验统一做 Holm 校正。差值定义为 MOSA − NSGA-II；"
+                  "置信区间为实例级 bootstrap 95% 区间。",
+                  "", "| 规模 | 指标 | 实例数 | 中位差 | 95% CI | Wilcoxon p | Holm p | 秩双列效应量 |",
+                  "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
         for row in tests:
-            lines.append(f"| {row['metric']} | {row['mosa_minus_nsga2_median']:.5f} | "
+            lines.append(f"| {row['scale_id']} | {row['metric']} | {row['n_instances']} | "
+                         f"{row['mosa_minus_nsga2_median']:.5f} | "
                          f"[{row['ci95_low']:.5f}, {row['ci95_high']:.5f}] | "
                          f"{row['wilcoxon_p']:.5f} | {row['holm_p']:.5f} | "
                          f"{row['rank_biserial_effect']:.3f} |")
@@ -362,6 +437,7 @@ def analyze(folder: Path) -> Path:
                   "- [图 5：中性分配矩阵与负载](figures/fig05_neutral_assignment_heatmap.png)",
                   "- [逐次运行指标](analysis/metrics_by_run.csv)、"
                   "[逐实例指标](analysis/metrics_by_instance.csv)、"
+                  "[逐规模汇总](analysis/scale_summary.csv)、"
                   "[配对统计](analysis/statistical_tests.csv)",
                   "- [原始运行摘要](run_summary.csv)、[最终前沿](final_fronts.jsonl)、"
                   "[检查点前沿](progress_fronts.jsonl)、[运行配置](run_config.json)",
@@ -370,16 +446,26 @@ def analyze(folder: Path) -> Path:
     elif config["mode"] == "pilot":
         lines = ["# 中性基准预实验预算报告", "", "以下结果来自实际预实验运行。HV 越大越好，IGD+ 越小越好。",
                  "候选预算只依据本报告确定，正式实验前需写入配置并冻结。", "",
-                 "| FE | 算法 | 运行数 | HV 中位数 | IGD+ 中位数 | 搜索秒数中位数 |",
-                 "| ---: | --- | ---: | ---: | ---: | ---: |"]
-        for fe in config["FE_budgets"]:
-            for algorithm in ("MOSA", "NSGA-II"):
-                selected = [row for row in metrics if row["FE"] == fe and row["algorithm"] == algorithm]
-                lines.append(f"| {fe} | {algorithm} | {len(selected)} | "
-                             f"{median(row['HV'] for row in selected):.5f} | "
-                             f"{median(row['IGD_plus'] for row in selected):.5f} | "
-                             f"{median(row['search_seconds'] for row in selected):.4f} |")
-        lines += ["", "同一实例采用共同经验参考集和统一归一化边界；预实验结果不作为正式性能结论。"]
+                 "| 规模 | FE | 算法 | 运行数 | HV 中位数 | IGD+ 中位数 | 搜索秒数中位数 | 初始/最终种群可行数 |",
+                 "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |"]
+        for scale_id in sorted(set(scale_by_instance.values())):
+            for fe in config["FE_budgets"]:
+                for algorithm in ("MOSA", "NSGA-II"):
+                    selected = [row for row in metrics if row["scale_id"] == scale_id and
+                                row["FE"] == fe and row["algorithm"] == algorithm]
+                    diagnoses = [row for row in summaries if
+                                 scale_by_instance[row["instance_id"]] == scale_id and
+                                 int(row["FE"]) == fe and row["algorithm"] == algorithm]
+                    counts = (f"{diagnoses[0].get('initial_feasible', '')}/"
+                              f"{diagnoses[0].get('final_population_feasible', '')}") if (
+                                  algorithm == "NSGA-II" and diagnoses) else "—"
+                    lines.append(f"| {scale_id} | {fe} | {algorithm} | {len(selected)} | "
+                                 f"{median(row['HV'] for row in selected):.5f} | "
+                                 f"{median(row['IGD_plus'] for row in selected):.5f} | "
+                                 f"{median(row['search_seconds'] for row in selected):.4f} | "
+                                 f"{counts} |")
+        lines += ["", "同一实例采用共同经验参考集和统一归一化边界；"
+                  "预实验结果不作为正式性能结论。过程快照为历史档案，NSGA-II 最终前沿来自最后一代种群。"]
         (folder / "pilot_budget_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     inputs = ("run_config.json", "run_summary.csv", "final_fronts.jsonl",
               "progress_fronts.jsonl")

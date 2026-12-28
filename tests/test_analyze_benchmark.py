@@ -1,4 +1,5 @@
 import csv
+from copy import deepcopy
 import json
 
 import pytest
@@ -40,6 +41,10 @@ def test_smoke_output_reanalysis_and_saved_front_integrity(tmp_path):
         rows = list(csv.DictReader(stream))
     assert len(rows) == 2 and {row["algorithm"] for row in rows} == {"MOSA", "NSGA-II"}
     assert all(int(row["FE"]) == 50 and row["status"] == "passed" for row in rows)
+    nsga = next(row for row in rows if row["algorithm"] == "NSGA-II")
+    assert nsga["front_source"] == "last_population_first_front"
+    assert int(nsga["final_population_feasible"]) >= int(nsga["front_size"])
+    assert json.loads(nsga["parameters_json"])["initial_feasible"] == int(nsga["initial_feasible"])
     with (analysis_dir / "metrics_by_run.csv").open(encoding="utf-8-sig", newline="") as stream:
         metrics = list(csv.DictReader(stream))
     assert len(metrics) == 2 and all(float(row["HV"]) > 0 for row in metrics)
@@ -50,3 +55,26 @@ def test_smoke_output_reanalysis_and_saved_front_integrity(tmp_path):
     (folder / "final_fronts.jsonl").write_text("\n".join(first) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match="independent recheck"):
         analyze(folder)
+
+
+def test_small_formal_analysis_groups_scales_and_dynamic_counts(tmp_path):
+    config = deepcopy(load_experiment_config())
+    config["instances"] = [spec for spec in config["instances"]
+                           if spec["seed"] in (2001, 2002, 2006, 2007)]
+    config["formal_search_seeds"] = [101]
+    config["formal_fe"] = 100
+    folder = run_experiment("formal", config, root=tmp_path)
+    analysis_dir = analyze(folder)
+    with (analysis_dir / "scale_summary.csv").open(encoding="utf-8-sig", newline="") as stream:
+        summary = list(csv.DictReader(stream))
+    assert len(summary) == 2 * 2 * 5
+    assert {row["n_instances"] for row in summary} == {"2"}
+    with (analysis_dir / "statistical_tests.csv").open(encoding="utf-8-sig", newline="") as stream:
+        tests = list(csv.DictReader(stream))
+    assert len(tests) == 2 * 3
+    assert all(0 <= float(row["holm_p"]) <= 1 for row in tests)
+    report = (folder / "formal_report.md").read_text(encoding="utf-8")
+    assert "4 个预先固定的中性实例" in report
+    assert "每实例每算法 1 个" in report
+    assert "10 次运行" not in report
+    assert len(list((folder / "figures").glob("*.png"))) == 5

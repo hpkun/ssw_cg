@@ -1,7 +1,9 @@
 param(
     [ValidateSet('Smoke', 'Pilot', 'Formal', 'Analyze', 'Audit', 'Tests')]
     [string]$Action = 'Smoke',
-    [string]$RunDir = ''
+    [string]$RunDir = '',
+    [string]$ConfigPath = 'configs/benchmark_experiment.json',
+    [string]$ResumeDir = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -27,20 +29,33 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Conda ssw preflight failed.' }
 
     if ($Action -in @('Smoke', 'Pilot', 'Formal')) {
-        & conda run --no-capture-output -n ssw python -c 'from ssw_cg.experiment_benchmark import load_experiment_config; load_experiment_config()'
+        $resolvedConfig = (Resolve-Path -LiteralPath $ConfigPath).Path
+        & conda run --no-capture-output -n ssw python -c 'import sys; from ssw_cg.experiment_benchmark import load_experiment_config; load_experiment_config(sys.argv[1])' $resolvedConfig
         if ($LASTEXITCODE -ne 0) { throw 'Experiment configuration preflight failed.' }
     }
     if ($Action -in @('Pilot', 'Formal')) {
         & conda run --no-capture-output -n ssw python -m pytest -q tests/test_pareto_benchmark.py tests/test_algorithms_benchmark.py tests/test_analyze_benchmark.py
         if ($LASTEXITCODE -ne 0) { throw 'Benchmark preflight tests failed.' }
-        & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark smoke
+        & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark smoke --config $resolvedConfig
         if ($LASTEXITCODE -ne 0) { throw 'Benchmark smoke run failed.' }
     }
 
     switch ($Action) {
-        'Smoke' { & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark smoke }
-        'Pilot' { & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark pilot }
-        'Formal' { & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark formal }
+        'Smoke' { & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark smoke --config $resolvedConfig }
+        'Pilot' {
+            if ($ResumeDir) {
+                & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark pilot --config $resolvedConfig --resume $ResumeDir
+            } else {
+                & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark pilot --config $resolvedConfig
+            }
+        }
+        'Formal' {
+            if ($ResumeDir) {
+                & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark formal --config $resolvedConfig --resume $ResumeDir
+            } else {
+                & conda run --no-capture-output -n ssw python -m ssw_cg.experiment_benchmark formal --config $resolvedConfig
+            }
+        }
         'Analyze' {
             if (-not $RunDir) { throw 'Analyze requires -RunDir pointing to a completed run.' }
             & conda run --no-capture-output -n ssw python -m ssw_cg.analyze_benchmark $RunDir
@@ -52,8 +67,10 @@ try {
     if ($Action -in @('Smoke', 'Pilot', 'Formal')) {
         $mode = $Action.ToLower()
         $modeDir = Join-Path $workspace "outputs\benchmark_experiments_v2\$mode"
-        $latestRun = Get-ChildItem -LiteralPath $modeDir -Directory |
-            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        $latestRun = if ($ResumeDir) { Get-Item -LiteralPath $ResumeDir } else {
+            Get-ChildItem -LiteralPath $modeDir -Directory |
+                Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        }
         if (-not $latestRun) { throw "No $mode run directory was created." }
         & conda run --no-capture-output -n ssw python -m ssw_cg.analyze_benchmark $latestRun.FullName
         if ($LASTEXITCODE -ne 0) { throw "$Action analysis failed with exit code $LASTEXITCODE." }

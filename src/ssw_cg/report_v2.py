@@ -25,7 +25,7 @@ def summarize_case_v2(case: SyntheticCaseV2, check: CheckReportV2) -> str:
 
 def summarize_batch_v2(rows: list[dict]) -> str:
     table = "\n".join(
-        f"{row['seed']}：重试 {row['retry_count']}，Q最小 {row['min_potential_paths']}，"
+        f"{row['seed']}：Q最小 {row['min_potential_paths']}，"
         f"总容量 S/D/A={row['capacity_S']}/{row['capacity_D']}/{row['capacity_A']}，"
         f"局部候选 {row['local_candidates_total']}（截断={row['candidate_truncated']}），"
         f"L3 节点 {row['search_nodes']}，"

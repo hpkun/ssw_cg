@@ -13,11 +13,11 @@ from datetime import datetime
 from pathlib import Path
 
 from .config import ROOT, canonical_json
-from .config_v2 import config_hash, validate_config_v2
-from .generator_v2 import GeneratedCaseV2, generate_verified_case_v2
+from .config_v2 import model_config_hash, run_config_hash, validate_config_v2
+from .generator_v2 import GeneratedCaseV2, _draw_v2, generate_verified_case_v2
 from .models_v2 import SyntheticCaseV2
 from .report_v2 import summarize_batch_v2, summarize_case_v2
-from .validator_v2 import validate_case_v2, validate_witness_v2
+from .validator_v2 import CheckReportV2, validate_case_layers_v2, validate_witness_v2
 
 OUTPUT_ROOT = ROOT / "outputs"
 SOURCE_FILES = ("config.py", "config_v2.py", "models_v2.py", "generator_v2.py",
@@ -61,9 +61,15 @@ def _verify_saved_files_v2(destination: Path, expected_instance_hash: str) -> No
         raise ValueError(f"V2 manifest 缺失：{destination}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if (manifest.get("instance_sha256") != expected_instance_hash or
-            manifest.get("schema_version") != "synthetic_case_v2" or
+            manifest.get("schema_version") != "synthetic_case_v2g1" or
             manifest.get("model_version") != "construction_v2"):
         raise ValueError("V2 manifest 版本或实例哈希不一致")
+    snapshot = manifest.get("run_config_snapshot")
+    if (not isinstance(snapshot, dict) or
+            manifest.get("run_config_hash") != run_config_hash(snapshot) or
+            manifest.get("model_config_hash") != model_config_hash(snapshot) or
+            manifest.get("generation_version") != snapshot.get("generation_version")):
+        raise ValueError("V2 manifest 生成配置或哈希不一致")
     hashes = manifest.get("files_sha256")
     if not isinstance(hashes, dict) or set(hashes) != set(INSTANCE_FILES):
         raise ValueError("V2 manifest 文件哈希清单不完整")
@@ -104,8 +110,8 @@ def save_case_v2(record: GeneratedCaseV2, config: dict,
                  root: Path = OUTPUT_ROOT) -> tuple[Path, bool]:
     validate_config_v2(config)
     case = record.case
-    if not validate_case_v2(case, config).layers["L3"]:
-        raise ValueError("V2 实例未通过 L1/L2/L3，不能保存")
+    if not validate_case_layers_v2(case, config).layers["L2"]:
+        raise ValueError("V2 实例未通过 L1/L2，不能保存")
     instances_root = root / "instances_v2"
     instances_root.mkdir(parents=True, exist_ok=True)
     destination = instances_root / case.instance_id
@@ -114,13 +120,10 @@ def save_case_v2(record: GeneratedCaseV2, config: dict,
     payload = canonical_json(case.to_dict())
     instance_hash = hashlib.sha256(payload).hexdigest()
     if destination.exists():
-        if not (destination / "instance.json").is_file() or (destination / "instance.json").read_bytes() != payload:
-            raise FileExistsError(f"V2 同名实例与现有数据不同：{destination}")
-        _verify_saved_files_v2(destination, instance_hash)
-        saved = SyntheticCaseV2.from_dict(json.loads((destination / "instance.json").read_text(encoding="utf-8")))
-        if not validate_case_v2(saved, config).layers["L3"]:
-            raise ValueError(f"已有 V2 实例复核失败：{destination}")
+        _reuse_saved_case_v2(destination, case, config)
         return destination, True
+    if not record.check.layers["L3"] or record.check.certificate is None:
+        raise ValueError("V2 实例未通过 L3，不能保存")
 
     staging = Path(tempfile.mkdtemp(prefix=".v2_staging_", dir=instances_root))
     if not staging.resolve().is_relative_to(instances_root.resolve()):
@@ -128,9 +131,7 @@ def save_case_v2(record: GeneratedCaseV2, config: dict,
     try:
         (staging / "instance.json").write_bytes(payload)
         saved = SyntheticCaseV2.from_dict(json.loads((staging / "instance.json").read_text(encoding="utf-8")))
-        checked = validate_case_v2(saved, config)
-        if not checked.layers["L3"] or checked.certificate is None:
-            raise RuntimeError("V2 实例落盘后未通过 L3 复核")
+        checked = record.check
         witness_errors, witness_loads = validate_witness_v2(saved, checked.certificate,
                                                               checked.witness_loads)
         if witness_errors or witness_loads != checked.witness_loads:
@@ -140,10 +141,12 @@ def save_case_v2(record: GeneratedCaseV2, config: dict,
         (staging / "summary.txt").write_text(summarize_case_v2(saved, checked), encoding="utf-8")
         files = {name: _sha(staging / name) for name in INSTANCE_FILES}
         manifest = {"schema_version": case.schema_version, "model_version": case.model_version,
-                    "implementation_version": "v2_environment_v1.0", "code_sha256": _code_sha(),
+                    "implementation_version": "v2_environment_v2.0", "code_sha256": _code_sha(),
                     "instance_id": case.instance_id, "seed": case.seed,
-                    "config_hash": config_hash(config), "instance_sha256": instance_hash,
-                    "retry_count": record.retry_count,
+                    "generation_version": case.generation_version,
+                    "model_config_hash": model_config_hash(config),
+                    "run_config_hash": run_config_hash(config),
+                    "run_config_snapshot": config, "instance_sha256": instance_hash,
                     "feasibility_status": checked.feasibility_status,
                     "generated_at": datetime.now().astimezone().isoformat(),
                     "python_version": sys.version.split()[0], "platform": platform.platform(),
@@ -159,10 +162,38 @@ def save_case_v2(record: GeneratedCaseV2, config: dict,
     return destination, False
 
 
+def _reuse_saved_case_v2(destination: Path, expected: SyntheticCaseV2,
+                         config: dict) -> CheckReportV2:
+    payload = canonical_json(expected.to_dict())
+    path = destination / "instance.json"
+    if not path.is_file() or path.read_bytes() != payload:
+        raise FileExistsError(f"V2 同名实例与现有数据不同：{destination}")
+    _verify_saved_files_v2(destination, hashlib.sha256(payload).hexdigest())
+    saved = SyntheticCaseV2.from_dict(json.loads(path.read_text(encoding="utf-8")))
+    manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
+    if (manifest["instance_id"] != saved.instance_id or
+            manifest["model_config_hash"] != saved.model_config_hash or
+            manifest["generation_version"] != saved.generation_version or
+            manifest["seed"] != saved.seed):
+        raise ValueError(f"已有 V2 实例与来源 manifest 不一致：{destination}")
+    if not validate_case_layers_v2(saved, config).layers["L2"]:
+        raise ValueError(f"已有 V2 实例 L1/L2 复核失败：{destination}")
+    raw = json.loads((destination / "check.json").read_text(encoding="utf-8"))
+    report = CheckReportV2(**raw)
+    if not all(report.layers.values()) or report.certificate is None:
+        raise ValueError(f"已有 V2 实例缺少有效证书：{destination}")
+    errors, loads = validate_witness_v2(saved, report.certificate, report.witness_loads)
+    if errors or loads != report.witness_loads:
+        raise ValueError(f"已有 V2 实例证书复核失败：{destination}：{errors}")
+    return report
+
+
 def _batch_row(record: GeneratedCaseV2, destination: Path, root: Path) -> dict:
     check = record.check
     return {"instance_id": record.case.instance_id, "seed": record.case.seed,
-            "retry_count": record.retry_count, "instance_sha256": _sha(destination / "instance.json"),
+            "generation_version": record.case.generation_version,
+            "model_config_hash": record.case.model_config_hash,
+            "instance_sha256": _sha(destination / "instance.json"),
             "min_potential_paths": min(check.potential_path_counts),
             "capacity_S": sum(node.capacity for node in record.case.resources if node.resource_type == "S"),
             "capacity_D": sum(node.capacity for node in record.case.resources if node.resource_type == "D"),
@@ -183,15 +214,35 @@ def generate_batch_v2(config: dict, quick: bool = False,
     reused = 0
     try:
         for seed in seeds:
-            record = generate_verified_case_v2(config, seed)
+            candidate = _draw_v2(config, seed)
+            existing = root / "instances_v2" / candidate.instance_id
+            if existing.exists():
+                check = _reuse_saved_case_v2(existing, candidate, config)
+                record = GeneratedCaseV2(candidate, check)
+            else:
+                record = generate_verified_case_v2(config, seed)
             destination, skipped = save_case_v2(record, config, root)
             reused += skipped
             rows.append(_batch_row(record, destination, root))
         _write_csv(batch / "index.csv", rows)
+        (batch / "manifest.json").write_bytes(canonical_json({
+            "seeds": seeds, "model_config_hash": model_config_hash(config),
+            "run_config_hash": run_config_hash(config), "run_config_snapshot": config,
+            "instances": [{"seed": row["seed"], "instance_id": row["instance_id"],
+                           "instance_sha256": row["instance_sha256"], "status": "passed"}
+                          for row in rows]}))
         (batch / "summary.txt").write_text(summarize_batch_v2(rows), encoding="utf-8")
         (root / "latest_v2.txt").write_text(str(batch.relative_to(root)).replace("\\", "/") + "\n",
                                               encoding="utf-8")
     except Exception as error:
+        (batch / "manifest.json").write_bytes(canonical_json({
+            "seeds": seeds, "model_config_hash": model_config_hash(config),
+            "run_config_hash": run_config_hash(config), "run_config_snapshot": config,
+            "instances": [{"seed": row["seed"], "instance_id": row["instance_id"],
+                           "instance_sha256": row["instance_sha256"], "status": "passed"}
+                          for row in rows],
+            "failure": {"seed": seed, "status": "failed", "type": type(error).__name__,
+                        "reason": str(error)}}))
         (batch / "error.txt").write_text(f"V2 批次失败：{type(error).__name__}: {error}\n",
                                          encoding="utf-8")
         raise
@@ -206,25 +257,13 @@ def validate_existing_v2(config: dict, root: Path = OUTPUT_ROOT) -> tuple[int, i
     checked = passed = 0
     errors = []
     for path in sorted(folder.glob("*/instance.json")):
+        if not path.parent.name.startswith(f"{config['preset']}_{config['generation_version']}_"):
+            continue
         checked += 1
         try:
             case = SyntheticCaseV2.from_dict(json.loads(path.read_text(encoding="utf-8")))
             _verify_saved_files_v2(path.parent, _sha(path))
-            report = validate_case_v2(case, config)
-            if not report.layers["L3"]:
-                raise ValueError("；".join(item["message"] for item in report.errors))
-            saved = json.loads((path.parent / "check.json").read_text(encoding="utf-8"))
-            if not all(saved["layers"].values()) or saved["certificate"] is None:
-                raise ValueError("已保存的 V2 检查结果未含完整证书")
-            expected_budget = {key: config[key] for key in
-                               ("feasibility_restarts", "feasibility_node_limit",
-                                "max_local_candidates_per_target")}
-            if saved.get("search_budget") != expected_budget:
-                raise ValueError("V2 已保存搜索预算与当前配置不一致")
-            witness_errors, loads = validate_witness_v2(case, saved["certificate"],
-                                                         saved["witness_loads"])
-            if witness_errors or loads != saved["witness_loads"]:
-                raise ValueError("V2 已保存证书复核失败")
+            _reuse_saved_case_v2(path.parent, case, config)
             passed += 1
         except Exception as error:
             errors.append(f"{path.parent.name}：{error}")

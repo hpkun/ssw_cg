@@ -11,7 +11,7 @@ def hand_case() -> SyntheticCaseV2:
     resources = tuple(ResourceV2(name, name[0], 1, cost) for name, cost in
                       (("S01", 10), ("S02", 20), ("D01", 30), ("D02", 40),
                        ("A01", 50), ("A02", 60)))
-    return SyntheticCaseV2("synthetic_case_v2", "construction_v2", "manual", 0,
+    return SyntheticCaseV2("synthetic_case_v2g1", "construction_v2", "v2g1", "manual", 0,
                            "manual", "manual", resources, (TargetV2("T01", 1000, 0.5),),
                            ((0.8,), (0.7,)), ((0.9,), (0.8,)), ((0.5,), (0.4,)),
                            ((1, 1),), ((1, 0), (0, 1)), ((1, 0), (0, 1)), ((1,), (1,)))

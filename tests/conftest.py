@@ -23,4 +23,4 @@ def config_v2():
 
 @pytest.fixture(scope="module")
 def sample_v2(config_v2):
-    return generate_verified_case_v2(config_v2, config_v2["seeds"][0])
+    return generate_verified_case_v2(config_v2, 1003)

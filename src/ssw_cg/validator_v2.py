@@ -6,7 +6,7 @@ from itertools import combinations
 from math import isfinite
 from random import Random
 
-from .config_v2 import config_hash, validate_config_v2
+from .config_v2 import model_config_hash, validate_config_v2
 from .evaluation_v2 import EPS, evaluate_solution_v2, target_probability_for_sets, valid_paths_for_sets
 from .models_v2 import ConstructionSolutionV2, SyntheticCaseV2
 
@@ -149,7 +149,7 @@ def _find_witness(case: SyntheticCaseV2, candidates: list[list[_LocalCandidate]]
                  for kind in "SDA"}
     limit = config["feasibility_node_limit"]
     nodes = 0
-    rng = Random(f"v2_witness:{case.seed}:{case.config_hash}")
+    rng = Random(f"v2_witness:{case.seed}:{case.model_config_hash}")
     target_count = len(case.targets)
     for restart in range(config["feasibility_restarts"]):
         if nodes >= limit:
@@ -211,17 +211,18 @@ def _find_witness(case: SyntheticCaseV2, candidates: list[list[_LocalCandidate]]
     return None, None, nodes, config["feasibility_restarts"]
 
 
-def _validate_case_v2(case: SyntheticCaseV2, config: dict) -> CheckReportV2:
+def validate_case_layers_v2(case: SyntheticCaseV2, config: dict) -> CheckReportV2:
     validate_config_v2(config)
     counts = config["counts"]
     errors = []
-    digest = config_hash(config)
+    digest = model_config_hash(config)
     if (case.schema_version != config["schema_version"] or
             case.model_version != config["model_version"] or case.preset != config["preset"] or
-            case.config_hash != digest or type(case.seed) is not int or case.seed < 0):
+            case.generation_version != config["generation_version"] or
+            case.model_config_hash != digest or type(case.seed) is not int or case.seed < 0):
         errors.append(_issue("L1_SCHEMA", "V2 版本、种子或配置摘要不匹配"))
     if (type(case.seed) is int and case.instance_id !=
-            f"{config['preset']}_v2_seed_{case.seed:04d}_{digest[:8]}"):
+            f"{config['preset']}_{config['generation_version']}_seed_{case.seed:04d}_{digest[:8]}"):
         errors.append(_issue("L1_INSTANCE_ID", "V2 实例 ID 与种子/配置不匹配"))
     expected_resources = [(kind, f"{kind}{i:02d}") for kind in "SDA"
                           for i in range(1, counts[kind] + 1)]
@@ -285,6 +286,22 @@ def _validate_case_v2(case: SyntheticCaseV2, config: dict) -> CheckReportV2:
                              {"L1": True, "L2": False, "L3": False}, errors,
                              path_counts, [], False, [], 0, 0, None, None)
 
+    return CheckReportV2(True, True, True, "未验证",
+                         {"L1": True, "L2": True, "L3": False}, [],
+                         path_counts, [], False, [], 0, 0, None, None)
+
+
+def search_feasibility_certificate_v2(case: SyntheticCaseV2, run_config: dict) -> CheckReportV2:
+    config = run_config
+    report = validate_case_layers_v2(case, config)
+    report.search_budget = {key: config[key] for key in
+                            ("feasibility_restarts", "feasibility_node_limit",
+                             "max_local_candidates_per_target")}
+    if not report.layers["L2"]:
+        return report
+    paths_by_target = [_potential_paths(case, target) for target in range(len(case.targets))]
+    errors = report.errors
+    path_counts = report.potential_path_counts
     local = [_local_candidates(case, target, paths, config["max_local_candidates_per_target"])
              for target, paths in enumerate(paths_by_target)]
     choices = [item[0] for item in local]
@@ -295,7 +312,7 @@ def _validate_case_v2(case: SyntheticCaseV2, config: dict) -> CheckReportV2:
         return CheckReportV2(True, True, True, "未验证",
                              {"L1": True, "L2": True, "L3": False}, errors,
                              path_counts, candidate_counts, any(truncated), truncated,
-                             0, 0, None, None)
+                             0, 0, None, None, report.search_budget)
     certificate, loads, nodes, restarts = _find_witness(case, choices, config)
     if certificate is None:
         errors.append(_issue("L3_WITNESS_NOT_FOUND", "限定候选与节点预算内未找到全局证书；不能断言数学无解",
@@ -303,23 +320,20 @@ def _validate_case_v2(case: SyntheticCaseV2, config: dict) -> CheckReportV2:
         return CheckReportV2(True, True, True, "未验证",
                              {"L1": True, "L2": True, "L3": False}, errors,
                              path_counts, candidate_counts, any(truncated), truncated,
-                             nodes, restarts, None, None)
+                             nodes, restarts, None, None, report.search_budget)
     witness_errors, checked_loads = validate_witness_v2(case, certificate, loads)
     if witness_errors:
         errors.extend(witness_errors)
         return CheckReportV2(True, True, True, "未验证",
                              {"L1": True, "L2": True, "L3": False}, errors,
                              path_counts, candidate_counts, any(truncated), truncated,
-                             nodes, restarts, None, None)
+                             nodes, restarts, None, None, report.search_budget)
     return CheckReportV2(True, True, True, "已验证可行",
                          {"L1": True, "L2": True, "L3": True}, [],
                          path_counts, candidate_counts, any(truncated), truncated,
-                         nodes, restarts, certificate, checked_loads)
+                         nodes, restarts, certificate, checked_loads, report.search_budget)
 
 
 def validate_case_v2(case: SyntheticCaseV2, config: dict) -> CheckReportV2:
-    report = _validate_case_v2(case, config)
-    report.search_budget = {key: config[key] for key in
-                            ("feasibility_restarts", "feasibility_node_limit",
-                             "max_local_candidates_per_target")}
-    return report
+    """Full L1/L2/L3 check; use layers or witness APIs to avoid L3 search."""
+    return search_feasibility_certificate_v2(case, config)

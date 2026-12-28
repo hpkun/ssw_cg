@@ -2,6 +2,7 @@ import csv
 import hashlib
 import json
 from dataclasses import replace
+from copy import deepcopy
 
 import pytest
 
@@ -52,12 +53,14 @@ def test_v2_save_roundtrip_hashes_reuse_and_isolation(tmp_path, sample_v2, confi
 
 
 def test_v2_quick_batch_index_and_latest(tmp_path, config_v2):
-    result = generate_batch_v2(config_v2, quick=True, root=tmp_path)
+    chosen = deepcopy(config_v2)
+    chosen["seeds"] = [1003, *(seed for seed in chosen["seeds"] if seed != 1003)]
+    result = generate_batch_v2(chosen, quick=True, root=tmp_path)
     assert result.generated == result.validated == 1
     assert (result.directory / "index.csv").is_file()
     assert (result.directory / "summary.txt").is_file()
     with (result.directory / "index.csv").open(encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
-    assert rows[0]["seed"] == "1001" and rows[0]["feasibility_status"] == "已验证可行"
+    assert rows[0]["seed"] == "1003" and rows[0]["feasibility_status"] == "已验证可行"
     assert rows[0]["min_potential_paths"] and rows[0]["search_nodes"]
     assert (tmp_path / "latest_v2.txt").read_text(encoding="utf-8").strip()

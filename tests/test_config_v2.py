@@ -2,7 +2,8 @@ from copy import deepcopy
 
 import pytest
 
-from ssw_cg.config_v2 import config_hash, load_config_v2, validate_config_v2
+from ssw_cg.config_v2 import (load_config_v2, model_config_hash, run_config_hash,
+                              validate_config_v2)
 
 
 def test_v2_default_matches_model(config_v2):
@@ -12,7 +13,7 @@ def test_v2_default_matches_model(config_v2):
     assert config_v2["ranges"] == {"capability": [0.7, 0.9], "target_value": [600, 900],
                                    "success_threshold": [0.4, 0.6], "call_cost": [100, 800],
                                    "capacity": [2, 10]}
-    assert len(config_hash(config_v2)) == 64
+    assert len(model_config_hash(config_v2)) == len(run_config_hash(config_v2)) == 64
 
 
 @pytest.mark.parametrize("change", [

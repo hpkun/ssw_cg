@@ -20,4 +20,4 @@ def test_v2_dimensions_ranges_and_seed_determinism(config_v2, sample_v2):
                for target in case.targets)
     same = generate_verified_case_v2(config_v2, case.seed)
     assert canonical_json(same.case.to_dict()) == canonical_json(case.to_dict())
-    assert _draw_v2(config_v2, 1001, 0) != _draw_v2(config_v2, 1002, 0)
+    assert _draw_v2(config_v2, 1001) != _draw_v2(config_v2, 1002)

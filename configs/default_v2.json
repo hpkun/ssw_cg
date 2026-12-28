@@ -1,10 +1,10 @@
 {
-  "schema_version": "synthetic_case_v2",
+  "schema_version": "synthetic_case_v2g1",
   "model_version": "construction_v2",
   "preset": "base",
   "counts": {"S": 10, "D": 4, "A": 12, "T": 20},
   "seeds": [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010],
-  "max_attempts_per_seed": 100,
+  "generation_version": "v2g1",
   "feasibility_restarts": 50,
   "feasibility_node_limit": 100000,
   "max_local_candidates_per_target": 1000,

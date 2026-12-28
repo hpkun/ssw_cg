@@ -2,32 +2,52 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from math import isfinite
 from pathlib import Path
 
-from .config import ROOT, canonical_json, config_hash
+from .config import ROOT, canonical_json
 
 DEFAULT_CONFIG_V2 = ROOT / "configs/default_v2.json"
+
+
+def model_config_payload(config: dict) -> dict:
+    """Only physical model inputs are part of an instance's identity."""
+    keys = ("schema_version", "model_version", "preset", "counts",
+            "relation_generation", "ranges")
+    return {key: config[key] for key in keys}
+
+
+def model_config_hash(config: dict) -> str:
+    return hashlib.sha256(canonical_json(model_config_payload(config))).hexdigest()
+
+
+def run_config_hash(config: dict) -> str:
+    return hashlib.sha256(canonical_json(config)).hexdigest()
 
 
 def validate_config_v2(config: dict) -> None:
     if not isinstance(config, dict):
         raise ValueError("V2 配置必须是 JSON 对象")
     required = {"schema_version", "model_version", "preset", "counts", "seeds",
-                "max_attempts_per_seed", "feasibility_restarts", "feasibility_node_limit",
+                "generation_version", "feasibility_restarts", "feasibility_node_limit",
                 "max_local_candidates_per_target", "relation_generation", "ranges"}
     if set(config) != required:
         raise ValueError(f"V2 配置顶层字段不匹配：{sorted(set(config) ^ required)}")
-    if (config["schema_version"] != "synthetic_case_v2" or
+    if (config["schema_version"] != "synthetic_case_v2g1" or
             config["model_version"] != "construction_v2" or config["preset"] != "base"):
         raise ValueError("V2 版本或预设不受支持")
+    if (not isinstance(config["generation_version"], str) or
+            not config["generation_version"].startswith("v2g") or
+            not config["generation_version"][3:].isdigit()):
+        raise ValueError("V2 generation_version 格式错误")
     if config["counts"] != {"S": 10, "D": 4, "A": 12, "T": 20}:
         raise ValueError("V2 基础规模必须为 10S/4D/12A/20T")
     seeds = config["seeds"]
     if (not isinstance(seeds, list) or len(seeds) != 10 or
             any(type(seed) is not int or seed < 0 for seed in seeds) or len(set(seeds)) != 10):
         raise ValueError("V2 seeds 必须是十个互不相同的非负整数")
-    for key in ("max_attempts_per_seed", "feasibility_restarts", "feasibility_node_limit",
+    for key in ("feasibility_restarts", "feasibility_node_limit",
                 "max_local_candidates_per_target"):
         if type(config[key]) is not int or config[key] < 1:
             raise ValueError(f"{key} 必须是正整数")
@@ -55,4 +75,5 @@ def load_config_v2(path: str | Path = DEFAULT_CONFIG_V2) -> dict:
     return config
 
 
-__all__ = ["DEFAULT_CONFIG_V2", "config_hash", "load_config_v2", "validate_config_v2"]
+__all__ = ["DEFAULT_CONFIG_V2", "model_config_payload", "model_config_hash",
+           "run_config_hash", "load_config_v2", "validate_config_v2"]

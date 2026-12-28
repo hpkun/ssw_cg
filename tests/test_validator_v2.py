@@ -1,8 +1,7 @@
 from copy import deepcopy
 from dataclasses import replace
 
-from ssw_cg.config import config_hash
-from ssw_cg.validator_v2 import validate_case_v2, validate_witness_v2
+from ssw_cg.validator_v2 import validate_case_layers_v2, validate_case_v2, validate_witness_v2
 
 
 def test_v2_l1_rejects_wrong_dimensions_and_bool_matrix(sample_v2, config_v2):
@@ -40,10 +39,8 @@ def test_v2_l2_needs_paths_and_capacity_but_not_every_node_connected(sample_v2, 
     fast_config = deepcopy(config_v2)
     fast_config["max_local_candidates_per_target"] = 5
     fast_config["feasibility_node_limit"] = 1
-    digest = config_hash(fast_config)
-    unused = replace(case, A_SD=sd, A_DA=da, config_hash=digest,
-                     instance_id=f"base_v2_seed_{case.seed:04d}_{digest[:8]}")
-    assert validate_case_v2(unused, fast_config).layers["L2"]
+    unused = replace(case, A_SD=sd, A_DA=da)
+    assert validate_case_layers_v2(unused, fast_config).layers["L2"]
 
 
 def test_v2_l3_capacity_conflict_and_bounded_search(sample_v2, config_v2):
@@ -58,9 +55,6 @@ def test_v2_l3_capacity_conflict_and_bounded_search(sample_v2, config_v2):
     config = deepcopy(config_v2)
     config["max_local_candidates_per_target"] = 5
     config["feasibility_node_limit"] = 30
-    # Rebind the configuration digest so L1 assesses this modified test instance.
-    restricted = replace(restricted, config_hash=config_hash(config),
-                         instance_id=f"base_v2_seed_{case.seed:04d}_{config_hash(config)[:8]}")
     report = validate_case_v2(restricted, config)
     assert report.layers["L1"] and report.layers["L2"] and not report.layers["L3"]
     assert report.feasibility_status == "未验证" and report.search_nodes <= 30

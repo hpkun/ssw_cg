@@ -23,10 +23,11 @@ class TargetV2:
 class SyntheticCaseV2:
     schema_version: str
     model_version: str
+    generation_version: str
     instance_id: str
     seed: int
     preset: str
-    config_hash: str
+    model_config_hash: str
     resources: tuple[ResourceV2, ...]
     targets: tuple[TargetV2, ...]
     capability_S: tuple[tuple[float, ...], ...]

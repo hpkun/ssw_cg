@@ -96,6 +96,13 @@ def _save(fig, folder, stem):
     plt.close(fig)
 
 
+def _merged_plot_front(fronts, instance_id, algorithm):
+    """Merge seed fronts within one algorithm, then remove cross-run dominated points."""
+    return nondominated_vectors([p for key, values in fronts.items()
+                                 if key[0] == instance_id and key[1] == algorithm
+                                 for p in values])
+
+
 def _figures(folder, config, metrics, progress, fronts):
     directory = folder / "figures"
     directory.mkdir(exist_ok=True)
@@ -107,8 +114,7 @@ def _figures(folder, config, metrics, progress, fronts):
     fig = plt.figure(figsize=(12, 9))
     axes = [fig.add_subplot(221, projection="3d")] + [fig.add_subplot(222 + i) for i in range(3)]
     for algorithm, color in colors.items():
-        points = sorted({p for key, values in fronts.items()
-                         if key[0] == instance_id and key[1] == algorithm for p in values})
+        points = _merged_plot_front(fronts, instance_id, algorithm)
         if not points:
             continue
         array = np.asarray(points)
@@ -263,8 +269,10 @@ def analyze(folder: Path) -> Path:
                 values = [r[metric] for r in selected]
                 scale_summary.append({"scale_id": scale, "algorithm": algorithm, "metric": metric,
                                       "n_instances": len({r["instance_id"] for r in selected}),
-                                      "n_runs": len(values), "best": max(values) if metric == "HV"
-                                      else min(values), "worst": min(values) if metric == "HV"
+                                      "n_runs": len(values), "best": max(values)
+                                      if metric in ("HV", "feasible_rate")
+                                      else min(values), "worst": min(values)
+                                      if metric in ("HV", "feasible_rate")
                                       else max(values), "mean": mean(values),
                                       "variance": stdev(values) ** 2 if len(values) > 1 else 0.0,
                                       "std": stdev(values) if len(values) > 1 else 0.0})

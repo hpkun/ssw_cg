@@ -11,10 +11,12 @@ import platform
 from pathlib import Path
 import sys
 
-from .benchmark_models import make_benchmark_instance
+from .benchmark_models import (BenchmarkCandidate, BenchmarkMember, evaluate_benchmark,
+                               make_benchmark_instance)
 from .config import ROOT
 from .mosa_benchmark import run_mosa
 from .nsga2_benchmark import run_nsga2
+from .pareto_benchmark import verify_front
 
 DEFAULT_EXPERIMENT_CONFIG = ROOT / "configs/benchmark_experiment_iteration_v1.json"
 OUTPUT_ROOT = ROOT / "outputs/benchmark_iteration_experiments"
@@ -100,6 +102,108 @@ def _plans(config: dict, mode: str) -> tuple[list[dict], list[int], list[int]]:
     raise ValueError(f"Unknown experiment mode {mode}")
 
 
+def _run_key(row: dict) -> tuple[str, str, int, int]:
+    return (row["instance_id"], row["algorithm"], int(row["search_seed"]),
+            int(row["iteration_limit"] if "iteration_limit" in row else row["iteration"]))
+
+
+def _read_jsonl_for_resume(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    records = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            record = json.loads(line)
+            _run_key(record)
+        except (ValueError, KeyError, TypeError):
+            continue  # A torn final line cannot be part of a complete run.
+        records.append(record)
+    return records
+
+
+def _replace_jsonl(path: Path, records: list[dict]) -> None:
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text("".join(json.dumps(row) + "\n" for row in records), encoding="utf-8")
+    temporary.replace(path)
+
+
+def _reconcile_resume(folder: Path, specs: list[dict], limits: list[int],
+                      seeds: list[int], checkpoint_count: int) -> set[tuple[str, str, int, int]]:
+    """Keep only complete, independently rechecked runs across all three data files."""
+    instances = {make_benchmark_instance(s["seed"], s["resources"], s["jobs"]).instance_id:
+                 make_benchmark_instance(s["seed"], s["resources"], s["jobs"]) for s in specs}
+    expected = {(instance_id, algorithm, seed, limit) for instance_id in instances
+                for algorithm in ("MOSA", "NSGA-II") for seed in seeds for limit in limits}
+    summary_path = folder / "run_summary.csv"
+    summaries = []
+    if summary_path.exists():
+        with summary_path.open(encoding="utf-8-sig", newline="") as stream:
+            summaries = list(csv.DictReader(stream))
+    final_path = folder / "final_fronts.jsonl"
+    progress_path = folder / "progress_fronts.jsonl"
+    fronts = _read_jsonl_for_resume(final_path)
+    progress = _read_jsonl_for_resume(progress_path)
+    grouped = [{}, {}, {}]
+    for source, target in zip((summaries, fronts, progress), grouped):
+        for row in source:
+            try:
+                key = _run_key(row)
+            except (ValueError, KeyError, TypeError):
+                continue
+            target.setdefault(key, []).append(row)
+    complete = set()
+    for key in expected:
+        summary_rows = grouped[0].get(key, [])
+        front_rows = grouped[1].get(key, [])
+        points = grouped[2].get(key, [])
+        if len(summary_rows) != 1 or summary_rows[0].get("status") != "passed":
+            continue
+        try:
+            summary = summary_rows[0]
+            if (len(front_rows) != int(summary["front_size"]) or not front_rows or
+                    len(front_rows) != int(summary["verification_passed"])):
+                continue
+            instance = instances[key[0]]
+            members = []
+            for row in front_rows:
+                candidate = BenchmarkCandidate(tuple(row["canonical_decision"]))
+                evaluation = evaluate_benchmark(instance, candidate)
+                if (row["candidate_id"] != candidate.candidate_id or
+                        tuple(row["objective_vector"]) != evaluation.objective_vector or
+                        row["feasible"] is not True):
+                    raise ValueError("Saved final member differs from independent evaluation")
+                members.append(BenchmarkMember(candidate, evaluation))
+            if verify_front(instance, members) != len(members):
+                continue
+            marks = _checkpoints(key[3], min(key[3], checkpoint_count))
+            if len(points) != len(marks) or {int(row["iteration"]) for row in points} != set(marks):
+                continue
+            last = next(row["front"] for row in points if int(row["iteration"]) == key[3])
+            if sorted(map(tuple, last)) != sorted(member.evaluation.objective_vector
+                                                  for member in members):
+                continue
+        except (ValueError, KeyError, TypeError, IndexError):
+            continue
+        complete.add(key)
+    temporary = summary_path.with_suffix(".csv.tmp")
+    with temporary.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=RUN_FIELDS)
+        writer.writeheader()
+        writer.writerows(row for row in summaries if _safe_completed_key(row, complete))
+    temporary.replace(summary_path)
+    _replace_jsonl(final_path, [row for row in fronts if _safe_completed_key(row, complete)])
+    _replace_jsonl(progress_path, [row for row in progress if _safe_completed_key(row, complete)])
+    print(f"resume: verified={len(complete)} rerun={len(expected) - len(complete)}", flush=True)
+    return complete
+
+
+def _safe_completed_key(row: dict, complete: set) -> bool:
+    try:
+        return _run_key(row) in complete
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 def run_experiment(mode: str, config: dict, *, root: Path = OUTPUT_ROOT,
                    resume: Path | None = None) -> Path:
     specs, budgets, seeds = _plans(config, mode)
@@ -124,12 +228,8 @@ def run_experiment(mode: str, config: dict, *, root: Path = OUTPUT_ROOT,
         snapshot_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n",
                                  encoding="utf-8")
     summary_path = folder / "run_summary.csv"
-    existing = set()
-    if summary_path.exists():
-        with summary_path.open(encoding="utf-8-sig", newline="") as stream:
-            existing = {(row["instance_id"], row["algorithm"], int(row["search_seed"]),
-                         int(row["iteration"])) for row in csv.DictReader(stream)
-                        if row["status"] == "passed"}
+    existing = (_reconcile_resume(folder, specs, budgets, seeds, config["checkpoint_count"])
+                if resume is not None else set())
     failures = []
     with (summary_path.open("a", encoding="utf-8", newline="") as summaries,
           (folder / "final_fronts.jsonl").open("a", encoding="utf-8") as fronts,

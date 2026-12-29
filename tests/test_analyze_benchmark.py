@@ -5,7 +5,8 @@ import json
 import pytest
 
 from ssw_cg.analyze_benchmark import (analyze, generational_distance, hypervolume_3d,
-                                      inverted_generational_distance, normalize)
+                                      inverted_generational_distance, normalize,
+                                      _merged_plot_front)
 from ssw_cg.benchmark_models import (BenchmarkCandidate, evaluate_benchmark,
                                      make_benchmark_instance)
 from ssw_cg.experiment_benchmark import load_experiment_config, run_experiment
@@ -33,6 +34,14 @@ def test_neutral_evaluator_capacity_and_objectives():
     result = evaluate_benchmark(instance, overloaded)
     assert not result.feasible and result.violation_degree > 0
     assert len(result.objective_vector) == 3
+
+
+def test_pareto_figure_merges_runs_per_algorithm_without_dominated_points():
+    fronts = {("case", "MOSA", 7, 2): [(1.0, 2.0, 2.0)],
+              ("case", "MOSA", 17, 2): [(2.0, 3.0, 3.0), (2.0, 1.0, 2.0)],
+              ("case", "NSGA-II", 7, 2): [(0.0, 0.0, 0.0)]}
+    assert _merged_plot_front(fronts, "case", "MOSA") == (
+        (1.0, 2.0, 2.0), (2.0, 1.0, 2.0))
 
 
 def test_smoke_output_reanalysis_and_saved_front_integrity(tmp_path):
@@ -75,6 +84,9 @@ def test_small_formal_analysis_groups_scales_and_dynamic_counts(tmp_path):
         summary = list(csv.DictReader(stream))
     assert len(summary) == 2 * 2 * 4
     assert {row["n_instances"] for row in summary} == {"2"}
+    for row in summary:
+        if row["metric"] == "feasible_rate":
+            assert float(row["best"]) >= float(row["worst"])
     with (analysis_dir / "statistical_tests.csv").open(encoding="utf-8-sig", newline="") as stream:
         tests = list(csv.DictReader(stream))
     assert len(tests) == 2 * 3

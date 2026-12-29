@@ -1,4 +1,4 @@
-from ssw_cg.config import canonical_json
+from ssw_cg.common import canonical_json
 from ssw_cg.generator_v2 import _draw_v2, generate_verified_case_v2
 
 
@@ -13,10 +13,14 @@ def test_v2_dimensions_ranges_and_seed_determinism(config_v2, sample_v2):
     for kind, count in (("S", 10), ("D", 4), ("A", 12)):
         matrix = getattr(case, f"capability_{kind}")
         assert len(matrix) == count and all(len(row) == 20 and
-                                            all(0.7 <= value <= 0.9 for value in row)
+                                            all(type(value) is float and 0.7 <= value <= 0.9
+                                                for value in row)
                                             for row in matrix)
-    assert all(2 <= node.capacity <= 10 and 100 <= node.call_cost <= 800 for node in case.resources)
-    assert all(600 <= target.value <= 900 and 0.4 <= target.success_threshold <= 0.6
+    assert all(type(node.capacity) is int and 2 <= node.capacity <= 10 and
+               type(node.call_cost) is float and 100 <= node.call_cost <= 800
+               for node in case.resources)
+    assert all(type(target.value) is float and 600 <= target.value <= 900 and
+               type(target.success_threshold) is float and 0.4 <= target.success_threshold <= 0.6
                for target in case.targets)
     same = generate_verified_case_v2(config_v2, case.seed)
     assert canonical_json(same.case.to_dict()) == canonical_json(case.to_dict())

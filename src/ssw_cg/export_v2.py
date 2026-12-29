@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from .config import ROOT, canonical_json
+from .common import ROOT, canonical_json
 from .config_v2 import model_config_hash, run_config_hash, validate_config_v2
 from .generator_v2 import GeneratedCaseV2, _draw_v2, generate_verified_case_v2
 from .models_v2 import SyntheticCaseV2
@@ -20,7 +20,7 @@ from .report_v2 import summarize_batch_v2, summarize_case_v2
 from .validator_v2 import CheckReportV2, validate_case_layers_v2, validate_witness_v2
 
 OUTPUT_ROOT = ROOT / "outputs"
-SOURCE_FILES = ("config.py", "config_v2.py", "models_v2.py", "generator_v2.py",
+SOURCE_FILES = ("common.py", "config_v2.py", "models_v2.py", "generator_v2.py",
                 "evaluation_v2.py", "validator_v2.py", "export_v2.py", "report_v2.py",
                 "v2_cli.py")
 INSTANCE_FILES = ("instance.json", "resources.csv", "targets.csv", "relation_B_TS.csv",

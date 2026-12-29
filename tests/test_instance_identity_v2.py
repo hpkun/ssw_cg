@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from ssw_cg.config import canonical_json
+from ssw_cg.common import canonical_json
 from ssw_cg.config_v2 import model_config_hash, run_config_hash
 from ssw_cg.export_v2 import generate_batch_v2, save_case_v2, validate_existing_v2
 from ssw_cg.generator_v2 import _draw_v2, generate_verified_case_v2

@@ -1,4 +1,4 @@
-"""Independent V2 environment entry point; existing V1 menu remains unchanged."""
+"""Explicit commands for the V2 environment."""
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,0 @@
-﻿instance_id,scale_id,resource_count,job_count,algorithm,search_seed,FE,HV,IGD_plus,search_seconds,verification_seconds,feasible_rate,front_size
-neutral_r9_j18_seed_4001,S0_R9_J18,9,18,MOSA,7,50,1.1719261385380788,0.0,0.0014449000591412187,0.00013719999697059393,0.48,6
-neutral_r9_j18_seed_4001,S0_R9_J18,9,18,NSGA-II,7,50,0.6167063400944,0.27839516081753096,0.0010260000126436353,0.0008645000634714961,0.2,4

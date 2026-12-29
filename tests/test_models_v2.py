@@ -5,11 +5,12 @@ import pytest
 from ssw_cg.models_v2 import ConstructionSolutionV2, SyntheticCaseV2
 
 
-def test_v2_roundtrip_and_v1_rejection(sample_v2, sample):
+def test_v2_roundtrip_and_legacy_shape_rejection(sample_v2):
     payload = sample_v2.case.to_dict()
     assert SyntheticCaseV2.from_dict(json.loads(json.dumps(payload))) == sample_v2.case
     with pytest.raises(ValueError, match="V1"):
-        SyntheticCaseV2.from_dict(sample.case.to_dict())
+        SyntheticCaseV2.from_dict({key: value for key, value in payload.items()
+                                   if key != "B_AT"})
     payload["resources"][0]["exposure_risk"] = 0.3
     with pytest.raises(ValueError, match="resources"):
         SyntheticCaseV2.from_dict(payload)

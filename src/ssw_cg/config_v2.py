@@ -6,7 +6,7 @@ import hashlib
 from math import isfinite
 from pathlib import Path
 
-from .config import ROOT, canonical_json
+from .common import ROOT, canonical_json
 
 DEFAULT_CONFIG_V2 = ROOT / "configs/default_v2.json"
 
@@ -63,7 +63,7 @@ def validate_config_v2(config: dict) -> None:
         pair = ranges[name]
         if (not isinstance(pair, list) or len(pair) != 2 or
                 any(type(value) not in (int, float) or not isfinite(value) for value in pair) or
-                not bounds[0] <= pair[0] <= pair[1] <= bounds[1] or
+                tuple(pair) != bounds or
                 (name == "capacity" and any(type(value) is not int for value in pair))):
             raise ValueError(f"V2 ranges.{name} 超出模型范围或格式错误")
     canonical_json(config)  # reject non-JSON values as well as NaN/Infinity

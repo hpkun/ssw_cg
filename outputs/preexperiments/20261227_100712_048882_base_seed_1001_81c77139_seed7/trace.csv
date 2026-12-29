@@ -1,6 +1,0 @@
-﻿evaluations,temperature,archive_size,feasible_proposals,model_infeasible,structural_invalid,acceptance_rate,archive_inserted
-20,0.95,6,7,12,0,1.0,7
-40,0.8573749999999999,10,16,23,0,1.0,11
-60,0.7737809374999999,12,22,37,0,1.0,13
-80,0.6983372960937497,13,30,49,0,1.0,15
-100,0.6302494097246091,13,37,62,0,1.0,22

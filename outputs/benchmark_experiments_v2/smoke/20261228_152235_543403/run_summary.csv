@@ -1,3 +1,0 @@
-instance_id,algorithm,search_seed,FE,preprocessing_seconds,search_seconds,verification_seconds,front_size,feasible_rate,verification_passed,objective_min,objective_max,status
-neutral_r5_j10_seed_2001,MOSA,7,50,6.839993875473738e-05,0.0015625000232830644,0.00024359999224543571,10,0.88,10,"[91.0, 134.0, 0.20000000000000004]","[156.0, 162.0, 0.3600000000000001]",passed
-neutral_r5_j10_seed_2001,NSGA-II,7,50,6.839993875473738e-05,0.008587200078181922,0.0002006998984143138,9,0.76,9,"[81.0, 134.0, 0.20000000000000004]","[161.0, 160.0, 0.30000000000000004]",passed

@@ -20,6 +20,7 @@ def test_v2_default_matches_model(config_v2):
     lambda value: value.update(mu=1),
     lambda value: value["counts"].update(S=9),
     lambda value: value["ranges"].update(capability=[0.5, 0.9]),
+    lambda value: value["ranges"].update(capability=[0.75, 0.85]),
     lambda value: value["ranges"].update(capacity=[2.0, 10]),
     lambda value: value.update(feasibility_node_limit=0),
     lambda value: value["relation_generation"].update(method="fixed_degree"),

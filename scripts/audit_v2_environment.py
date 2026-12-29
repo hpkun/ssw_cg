@@ -8,7 +8,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from ssw_cg.config import canonical_json
+from ssw_cg.common import canonical_json
 from ssw_cg.config_v2 import load_config_v2, model_config_hash, run_config_hash
 from ssw_cg.export_v2 import OUTPUT_ROOT, save_case_v2
 from ssw_cg.generator_v2 import GeneratedCaseV2, _draw_v2
@@ -21,7 +21,7 @@ def audit(start: int = 1001, stop: int = 1031, wanted: int = 10,
         raise ValueError("Invalid predeclared seed range or selection count")
     config = load_config_v2()
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    folder = root / "benchmark_experiments_v2" / "environment_audits" / stamp
+    folder = root / "environment_audits_v2" / stamp
     folder.mkdir(parents=True, exist_ok=False)
     rows: list[dict] = []
     selected: list[int] = []

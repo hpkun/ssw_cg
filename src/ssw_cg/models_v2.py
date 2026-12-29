@@ -1,4 +1,4 @@
-"""V2 four-relation, multi-node construction data; V1 types remain untouched."""
+"""V2 four-relation, multi-node construction data."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, fields

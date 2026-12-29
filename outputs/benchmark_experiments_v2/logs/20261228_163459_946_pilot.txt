@@ -1,0 +1,50 @@
+**********************
+PowerShell transcript start
+Start time: 20261228163459
+Username: LAPTOP-P2BAR9BC\HPK
+RunAs User: LAPTOP-P2BAR9BC\HPK
+Configuration Name: 
+Machine: LAPTOP-P2BAR9BC (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Users\HPK\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+.\run_benchmark.ps1 -Action Pilot -ConfigPath configs/benchmark_experiment_scale_v2.json
+Process ID: 132116
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Log: C:\Users\HPK\Desktop\ssw_cg\outputs\benchmark_experiments_v2\logs\20261228_163459_946_pilot.txt
+
+
+
+
+
+
+Readable result: C:\Users\HPK\Desktop\ssw_cg\outputs\benchmark_experiments_v2\pilot\20261228_163515_996190
+# 中性基准预实验预算报告
+
+以下结果来自实际预实验运行。HV 越大越好，IGD+ 越小越好。
+候选预算只依据本报告确定，正式实验前需写入配置并冻结。
+
+| 规模 | FE | 算法 | 运行数 | HV 中位数 | IGD+ 中位数 | 搜索秒数中位数 | 初始/最终种群可行数 |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| S0_R9_J18 | 240200 | MOSA | 1 | 0.88007 | 0.20258 | 7.1495 | — |
+| S0_R9_J18 | 240200 | NSGA-II | 1 | 1.16649 | 0.00111 | 19.6338 | 37/200 |
+| S1_R10_J20 | 240200 | MOSA | 1 | 1.06187 | 0.10398 | 6.7827 | — |
+| S1_R10_J20 | 240200 | NSGA-II | 1 | 1.22643 | 0.00235 | 17.4257 | 22/200 |
+| S2_R12_J24 | 240200 | MOSA | 1 | 0.87590 | 0.16010 | 8.4566 | — |
+| S2_R12_J24 | 240200 | NSGA-II | 1 | 1.12748 | 0.00000 | 19.0398 | 38/200 |
+| S3_R14_J28 | 240200 | MOSA | 1 | 0.93163 | 0.18129 | 8.3785 | — |
+| S3_R14_J28 | 240200 | NSGA-II | 1 | 1.20267 | 0.00000 | 17.6054 | 0/200 |
+
+同一实例采用共同经验参考集和统一归一化边界；预实验结果不作为正式性能结论。过程快照为历史档案，NSGA-II 最终前沿来自最后一代种群。
+Pilot completed. Output remains under outputs/benchmark_experiments_v2/.
+**********************
+PowerShell transcript end
+End time: 20261228163704
+**********************

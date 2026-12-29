@@ -1,0 +1,15 @@
+{
+  "analysis_source_sha256": "b72232473b1ffce6ee7b0b07e0b53ff5c74a233ec907514bab2227a6a4e191dd",
+  "inputs_sha256": {
+    "run_config.json": "e95cf3caa93305189361971424d31461af69a41ea05663684cd4173dd887c5c3",
+    "run_summary.csv": "8f7666269fe91f3f85829ac53c7e01fc486d9fbe744260176abb669fb47a7a3c",
+    "final_fronts.jsonl": "05b90787837fb948142900af3107fb2c3e6efdad817c76ae13fe5ff2f8312544",
+    "progress_fronts.jsonl": "ad034789dd1a1adc447382e34d876edd57a689161e32ba1d430bdca2bc25b98b"
+  },
+  "reference_type": "empirical final fronts",
+  "HV_reference": [
+    1.1,
+    1.1,
+    1.1
+  ]
+}

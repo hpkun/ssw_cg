@@ -1,0 +1,16 @@
+{
+  "analysis_source_sha256": "3055c549df6987c6009849c44fa99b2e97cfa83e63dd7eae4e6f435c46bf842d",
+  "inputs_sha256": {
+    "run_config.json": "73607514f01bde07dd9962f02c33fbbc02b30759f3387445d5baa6b2e28d61e1",
+    "run_summary.csv": "69238bd875f115b8a1ec4e6aea8ed42d138c083eadd6154909764eeb905f34d4",
+    "final_fronts.jsonl": "e0e35370decbe2becfcc05e06127a4876f6e95775430e0698a1bdbf15449d11c",
+    "progress_fronts.jsonl": "475c81219846ac84e3450a3be943f688fc470a88819d5be473d06daa8fe3830b"
+  },
+  "reference_type": "empirical formal final fronts",
+  "normalization_rule": "per instance, all feasible evaluations",
+  "HV_reference": [
+    1.1,
+    1.1,
+    1.1
+  ]
+}

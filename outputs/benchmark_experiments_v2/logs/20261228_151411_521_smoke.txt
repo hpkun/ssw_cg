@@ -1,0 +1,27 @@
+**********************
+PowerShell transcript start
+Start time: 20261228151411
+Username: LAPTOP-P2BAR9BC\HPK
+RunAs User: LAPTOP-P2BAR9BC\HPK
+Configuration Name: 
+Machine: LAPTOP-P2BAR9BC (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Users\HPK\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+.\run_benchmark.ps1 -Action Smoke
+Process ID: 133000
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Log: C:\Users\HPK\Desktop\ssw_cg\outputs\benchmark_experiments_v2\logs\20261228_151411_521_smoke.txt
+
+ERROR: Conda ssw preflight failed.
+**********************
+PowerShell transcript end
+End time: 20261228151413
+**********************

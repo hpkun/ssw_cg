@@ -1,0 +1,22 @@
+{
+  "predeclared_seed_range": [
+    1001,
+    1031
+  ],
+  "wanted": 10,
+  "selected_seeds": [
+    1003,
+    1004,
+    1005,
+    1006,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014
+  ],
+  "complete": true,
+  "model_config_hash": "12e37d803cd5cf3989193d8e6ca804bdd644bd0e9b04ab48f9af0d3c368a5142",
+  "run_config_hash": "fb6206b67407c814d001aef50d5533cf4b5139c0c60a2d6273521890e8970849"
+}

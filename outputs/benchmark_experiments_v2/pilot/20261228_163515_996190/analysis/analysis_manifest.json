@@ -1,0 +1,16 @@
+{
+  "analysis_source_sha256": "3055c549df6987c6009849c44fa99b2e97cfa83e63dd7eae4e6f435c46bf842d",
+  "inputs_sha256": {
+    "run_config.json": "d117dff35ee51011ec22e3d019b8ea28997d400c9fb63370b2ccd9bc6255c4cf",
+    "run_summary.csv": "80d9d4f84365149e1998a09c6bc6ec31281df8b1e542755a59f3905943f12ea8",
+    "final_fronts.jsonl": "459a114896c3e64caaa8c19c3d949f9a5d8fd5c0722531c1d8fa82df48ae1569",
+    "progress_fronts.jsonl": "df38bb3de60a1fd5adf5b8fb06641a5bd7b0173ae811521fa977a2f2f01c8844"
+  },
+  "reference_type": "empirical within-run batch",
+  "normalization_rule": "per instance, all feasible evaluations",
+  "HV_reference": [
+    1.1,
+    1.1,
+    1.1
+  ]
+}

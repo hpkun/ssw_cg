@@ -1,0 +1,37 @@
+**********************
+PowerShell transcript start
+Start time: 20261228163050
+Username: LAPTOP-P2BAR9BC\HPK
+RunAs User: LAPTOP-P2BAR9BC\HPK
+Configuration Name: 
+Machine: LAPTOP-P2BAR9BC (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Users\HPK\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+.\run_benchmark.ps1 -Action Smoke -ConfigPath configs/benchmark_experiment_scale_v2.json
+Process ID: 46348
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Log: C:\Users\HPK\Desktop\ssw_cg\outputs\benchmark_experiments_v2\logs\20261228_163050_630_smoke.txt
+
+
+
+
+Readable result: C:\Users\HPK\Desktop\ssw_cg\outputs\benchmark_experiments_v2\smoke\20261228_163056_171912
+
+algorithm FE HV                 IGD_plus
+--------- -- --                 --------
+MOSA      50 1.1719261385380788 0.0
+NSGA-II   50 0.6167063400944    0.27839516081753096
+
+Smoke completed. Output remains under outputs/benchmark_experiments_v2/.
+**********************
+PowerShell transcript end
+End time: 20261228163059
+**********************

@@ -2,7 +2,7 @@ param(
     [ValidateSet('Smoke', 'Pilot', 'Formal', 'Analyze', 'Audit', 'Tests')]
     [string]$Action = 'Smoke',
     [string]$RunDir = '',
-    [string]$ConfigPath = 'configs/benchmark_experiment.json',
+    [string]$ConfigPath = 'configs/benchmark_experiment_iteration_v1.json',
     [string]$ResumeDir = ''
 )
 
@@ -15,7 +15,7 @@ Push-Location -LiteralPath $workspace
 try {
     $src = Join-Path $workspace 'src'
     $env:PYTHONPATH = if ($oldPythonPath) { "$src;$oldPythonPath" } else { $src }
-    $logDir = Join-Path $workspace 'outputs\benchmark_experiments_v2\logs'
+    $logDir = Join-Path $workspace 'outputs\benchmark_iteration_experiments\logs'
     New-Item -ItemType Directory -Force -Path $logDir | Out-Null
     $log = Join-Path $logDir ("{0}_{1}.txt" -f (Get-Date -Format 'yyyyMMdd_HHmmss_fff'), $Action.ToLower())
     Start-Transcript -Path $log | Out-Null
@@ -66,7 +66,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "$Action failed with exit code $LASTEXITCODE." }
     if ($Action -in @('Smoke', 'Pilot', 'Formal')) {
         $mode = $Action.ToLower()
-        $modeDir = Join-Path $workspace "outputs\benchmark_experiments_v2\$mode"
+        $modeDir = Join-Path $workspace "outputs\benchmark_iteration_experiments\$mode"
         $latestRun = if ($ResumeDir) { Get-Item -LiteralPath $ResumeDir } else {
             Get-ChildItem -LiteralPath $modeDir -Directory |
                 Sort-Object LastWriteTime -Descending | Select-Object -First 1
@@ -76,17 +76,17 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "$Action analysis failed with exit code $LASTEXITCODE." }
         Write-Host "Readable result: $($latestRun.FullName)"
         if ($Action -eq 'Pilot') {
-            Get-Content -LiteralPath (Join-Path $latestRun.FullName 'pilot_budget_report.md') -Encoding UTF8
+            Get-Content -LiteralPath (Join-Path $latestRun.FullName 'pilot_iteration_report.md') -Encoding UTF8
         }
         elseif ($Action -eq 'Formal') {
             Get-Content -LiteralPath (Join-Path $latestRun.FullName 'formal_report.md') -Encoding UTF8
         }
         else {
             Import-Csv -LiteralPath (Join-Path $latestRun.FullName 'analysis\metrics_by_run.csv') |
-                Select-Object algorithm,FE,HV,IGD_plus | Format-Table -AutoSize
+                Select-Object algorithm,iteration,HV,GD,IGD | Format-Table -AutoSize
         }
     }
-    Write-Host "$Action completed. Output remains under outputs/benchmark_experiments_v2/."
+    Write-Host "$Action completed. Output remains under outputs/benchmark_iteration_experiments/."
 }
 catch {
     Write-Host "ERROR: $_" -ForegroundColor Red

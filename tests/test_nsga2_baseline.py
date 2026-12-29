@@ -77,11 +77,12 @@ def test_final_front_uses_last_population_and_deduplicates_equal_vectors():
     assert set(front) != set(archive.members)
 
 
-def test_nsga2_diagnostics_exact_fe_and_seed_repeatability():
+def test_nsga2_iteration_diagnostics_and_seed_repeatability():
     instance = make_benchmark_instance(4001, 9, 18)
-    first = run_nsga2(instance, 237, 7, population_size=20, checkpoints=(20, 237))
-    second = run_nsga2(instance, 237, 7, population_size=20, checkpoints=(20, 237))
-    assert first.fe == second.fe == 237
+    first = run_nsga2(instance, 3, 7, population_size=20, checkpoints=(1, 3))
+    second = run_nsga2(instance, 3, 7, population_size=20, checkpoints=(1, 3))
+    assert first.iterations == second.iterations == 3
+    assert first.search_candidates == 60
     assert first.final_front == second.final_front and first.trace == second.trace
     assert first.parameters["initial_feasible"] >= 0
     assert first.parameters["final_population_feasible"] >= len(first.final_front)
@@ -89,9 +90,9 @@ def test_nsga2_diagnostics_exact_fe_and_seed_repeatability():
 
 
 def test_all_extended_scales_generate_valid_deterministic_instances():
-    config = load_experiment_config("configs/benchmark_experiment_scale_v2.json")
+    config = load_experiment_config("configs/benchmark_experiment_iteration_v1.json")
     assert len(config["instances"]) == 40
-    assert config["formal_fe"] == 200 + 1200 * 200
+    assert config["pilot_iterations"] == 1200
     for spec in config["instances"]:
         instance = make_benchmark_instance(spec["seed"], spec["resources"], spec["jobs"])
         assert instance == make_benchmark_instance(spec["seed"], spec["resources"], spec["jobs"])
@@ -107,7 +108,7 @@ def test_all_extended_scales_generate_valid_deterministic_instances():
 def test_extended_config_rejects_duplicate_search_seed_or_missing_scale_instance(tmp_path):
     import json
     import pytest
-    source = load_experiment_config("configs/benchmark_experiment_scale_v2.json")
+    source = load_experiment_config("configs/benchmark_experiment_iteration_v1.json")
     for changed in (lambda c: c["formal_search_seeds"].append(101),
                     lambda c: c["instances"].pop()):
         config = deepcopy(source)

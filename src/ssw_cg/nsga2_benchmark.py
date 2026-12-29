@@ -3,13 +3,12 @@ from __future__ import annotations
 
 from math import isfinite
 from random import Random
-from time import perf_counter
 import numpy as np
 
 from .benchmark_models import (BenchmarkCandidate, BenchmarkEvaluation, BenchmarkInstance,
                                BenchmarkMember, BenchmarkRunResult, evaluate_benchmark,
                                random_candidate)
-from .pareto_benchmark import ParetoArchive, crowding_distances, dominates, verify_front
+from .pareto_benchmark import crowding_distances, dominates, verify_front
 
 
 def constrained_dominates(left: BenchmarkEvaluation, right: BenchmarkEvaluation) -> bool:
@@ -118,79 +117,69 @@ def _final_population_front(population: list[BenchmarkMember]) -> tuple[Benchmar
     return tuple(representatives[key] for key in sorted(representatives))
 
 
-def run_nsga2(instance: BenchmarkInstance, fe_budget: int, search_seed: int,
+def run_nsga2(instance: BenchmarkInstance, max_iterations: int, search_seed: int,
               *, population_size: int = 20, crossover_probability: float = 0.9,
-              mutation_probability: float | None = None, archive_capacity: int = 50,
+              mutation_probability: float | None = None,
               checkpoints: tuple[int, ...] = ()) -> BenchmarkRunResult:
     if mutation_probability is None:
         mutation_probability = 1 / instance.decision_dimension
-    if (type(fe_budget) is not int or fe_budget < 1 or type(search_seed) is not int or
+    if (type(max_iterations) is not int or max_iterations < 1 or type(search_seed) is not int or
             type(population_size) is not int or population_size < 2 or
             not isfinite(crossover_probability) or not 0 <= crossover_probability <= 1 or
             not isfinite(mutation_probability) or not 0 <= mutation_probability <= 1):
         raise ValueError("Invalid NSGA-II parameters")
-    marks = set(checkpoints) | {fe_budget}
-    if any(type(mark) is not int or not 1 <= mark <= fe_budget for mark in marks):
-        raise ValueError("Invalid FE checkpoint")
+    marks = set(checkpoints) | {0, max_iterations}
+    if any(type(mark) is not int or not 0 <= mark <= max_iterations for mark in marks):
+        raise ValueError("Invalid iteration checkpoint")
     rng = Random(f"neutral_nsga2:{instance.instance_id}:{search_seed}")
-    archive = ParetoArchive(archive_capacity)
     population: list[BenchmarkMember] = []
     trace = []
-    fe = feasible = 0
+    feasible = 0
     initial_feasible = 0
     objective_min = [float("inf")] * 3
     objective_max = [float("-inf")] * 3
-    start = perf_counter()
-
-    def evaluate(candidate: BenchmarkCandidate) -> BenchmarkMember:
-        nonlocal fe, feasible
+    def evaluate(candidate: BenchmarkCandidate, *, offspring: bool) -> BenchmarkMember:
+        nonlocal feasible
         result = evaluate_benchmark(instance, candidate)
-        fe += 1
-        feasible += int(result.feasible)
-        archive.add(candidate, result)
+        if offspring:
+            feasible += int(result.feasible)
         if result.feasible:
             for dimension, value in enumerate(result.objective_vector):
                 objective_min[dimension] = min(objective_min[dimension], value)
                 objective_max[dimension] = max(objective_max[dimension], value)
-        if fe in marks:
-            trace.append({"FE": fe, "front": [
-                {"candidate_id": item.candidate.candidate_id,
-                 "objective_vector": item.evaluation.objective_vector,
-                 "canonical_decision": item.candidate.canonical_decision}
-                for item in archive.members]})
         return BenchmarkMember(candidate, result)
 
-    while len(population) < min(population_size, fe_budget):
-        population.append(evaluate(random_candidate(instance, rng)))
+    while len(population) < population_size:
+        population.append(evaluate(random_candidate(instance, rng), offspring=False))
     initial_feasible = sum(member.evaluation.feasible for member in population)
-    while fe < fe_budget:
+    def snapshot(iteration: int) -> None:
+        trace.append({"iteration": iteration, "front": [
+            member.evaluation.objective_vector for member in _final_population_front(population)]})
+    snapshot(0)
+    for generation in range(1, max_iterations + 1):
         rank, crowding = _rank_crowding(population)
         offspring: list[BenchmarkMember] = []
-        target_size = min(population_size, fe_budget - fe)
-        while len(offspring) < target_size:
+        while len(offspring) < population_size:
             left = population[_tournament_index(rank, crowding, rng)].candidate
             right = population[_tournament_index(rank, crowding, rng)].candidate
             children = _breed_pair(instance, left, right, rng,
                                    crossover_probability, mutation_probability)
-            for child in children[:target_size - len(offspring)]:
-                offspring.append(evaluate(child))
-        population = environmental_select(population + offspring,
-                                          min(population_size, len(population) + len(offspring)))
-    elapsed = perf_counter() - start
-    verify_start = perf_counter()
+            for child in children[:population_size - len(offspring)]:
+                offspring.append(evaluate(child, offspring=True))
+        population = environmental_select(population + offspring, population_size)
+        if generation in marks:
+            snapshot(generation)
     final_population_feasible = sum(member.evaluation.feasible for member in population)
     front = _final_population_front(population)
     if not front:
         raise ValueError("NSGA-II final population has no feasible member")
     passed = verify_front(instance, front)
-    verification_seconds = perf_counter() - verify_start
-    return BenchmarkRunResult(instance.instance_id, "NSGA-II", search_seed, fe,
-                              elapsed, verification_seconds, feasible, passed,
+    return BenchmarkRunResult(instance.instance_id, "NSGA-II", search_seed, max_iterations,
+                              feasible, max_iterations * population_size, passed,
                               front, tuple(trace),
                               {"population_size": population_size,
                                "crossover_probability": crossover_probability,
                                "mutation_probability": mutation_probability,
-                               "archive_capacity": archive_capacity,
                                "initial_feasible": initial_feasible,
                                "final_population_feasible": final_population_feasible,
                                "final_front_source": "last_population_first_front"},

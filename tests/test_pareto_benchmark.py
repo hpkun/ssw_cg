@@ -6,13 +6,15 @@ import pytest
 from ssw_cg.benchmark_models import (BenchmarkCandidate, BenchmarkEvaluation,
                                      evaluate_benchmark, make_benchmark_instance,
                                      random_feasible_candidate)
-from ssw_cg.pareto_benchmark import (ParetoArchive, crowding_distances, dominates,
+from ssw_cg.pareto_benchmark import (ParetoArchive, coverage_rate, crowding_distances, dominates,
                                     nondominated_vectors, verify_front)
 
 
 def test_strict_pareto_and_identical_crowding():
     assert dominates((1, 2, 3), (2, 2, 4))
     assert not dominates((1, 2, 3), (1, 2, 3))
+    assert coverage_rate(((1, 1), (3, 0)), ((2, 2), (1, 1), (4, 1))) == pytest.approx(200 / 3)
+    assert coverage_rate(((2, 2),), ((1, 1),)) == 0
     assert not dominates((1, 3, 2), (2, 2, 3))
     assert nondominated_vectors(((1, 2, 3), (1, 2, 3), (2, 3, 4), (2, 1, 3))) == (
         (1, 2, 3), (2, 1, 3))

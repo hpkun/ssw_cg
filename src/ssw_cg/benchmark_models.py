@@ -67,10 +67,9 @@ class BenchmarkRunResult:
     instance_id: str
     algorithm: str
     search_seed: int
-    fe: int
-    elapsed_seconds: float
-    verification_seconds: float
-    feasible_evaluations: int
+    iterations: int
+    feasible_candidates: int
+    search_candidates: int
     verification_passed: int
     final_front: tuple[BenchmarkMember, ...]
     trace: tuple[dict, ...]

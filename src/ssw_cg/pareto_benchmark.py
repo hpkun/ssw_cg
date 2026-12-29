@@ -31,6 +31,16 @@ def nondominated_vectors(vectors: Sequence[Sequence[float]]) -> tuple[tuple[floa
                  if not any(dominates(other, vector) for other in unique if other != vector))
 
 
+def coverage_rate(left: Sequence[Sequence[float]], right: Sequence[Sequence[float]]) -> float:
+    """Percentage of right vectors strictly dominated by at least one left vector."""
+    a, b = tuple(map(_vector, left)), tuple(map(_vector, right))
+    if not b:
+        raise ValueError("Coverage denominator must be nonempty")
+    if any(len(point) != len(b[0]) for point in (*a, *b)):
+        raise ValueError("Objective vector dimensions differ")
+    return 100.0 * sum(any(dominates(x, y) for x in a) for y in b) / len(b)
+
+
 def crowding_distances(vectors: Sequence[Sequence[float]]) -> tuple[float, ...]:
     points = tuple(_vector(vector) for vector in vectors)
     if not points:
